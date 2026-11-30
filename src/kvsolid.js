@@ -214,7 +214,9 @@ function buildTools(){
       else { const tor=new THREE.Mesh(new THREE.TorusGeometry(r-rc,rc,12,32),mat); tor.position.z=rc; g.add(tor); const disk=new THREE.Mesh(new THREE.CircleGeometry(r-rc,32),mat); disk.rotation.x=Math.PI; g.add(disk); } }
     const sh=new THREE.Mesh(new THREE.CylinderGeometry(r*0.95,r*0.95,Lt-fl,24),new THREE.MeshPhongMaterial({color:0x8d96a0,shininess:80})); sh.rotation.x=Math.PI/2; sh.position.z=fl+(Lt-fl)/2; g.add(sh);
     g.visible=false; toolGrp.add(g); return g; });
+  applyToolLook();
 }
+function applyToolLook(){ if(!toolGrp) return; toolGrp.visible=!ST.toolHidden; toolGrp.traverse(o=>{ if(o.material&&o.material.transparent!==undefined&&o.material.color&&o.material.opacity!==undefined){ if(o.material.userData.op0===undefined) o.material.userData.op0=o.material.opacity; o.material.transparent=true; o.material.opacity=ST.toolGlass? 0.3 : (o.material.userData.op0===1?1:o.material.userData.op0); o.material.needsUpdate=true; } }); }
 
 /* ---------------- výpočet ---------------- */
 function rebuild(){
@@ -223,7 +225,7 @@ function rebuild(){
   ST.text=editorText(); ST.lines=ST.text.split(/\r\n|\n|\r/);
   ST.tools=toolInfo(n,ST.lines);
   ST.geom=buildGeom(n,ST.lines,ST.tools);
-  let st=n.stock && n.stock.type==='box' && n.stock.min ? {min:n.stock.min.slice(), max:n.stock.max.slice()} : null; ST.guessStock=false;
+  let st=ST.stockOverride? {min:ST.stockOverride.min.slice(), max:ST.stockOverride.max.slice()} : n.stock && n.stock.type==='box' && n.stock.min ? {min:n.stock.min.slice(), max:n.stock.max.slice()} : null; ST.guessStock=false;
   if(!st){ const b=n.pathBounds||n.bounds; if(b){ const R=Math.max(1,...ST.tools.map(t=>t.D/2)); st={min:[b.min[0]-R-2,b.min[1]-R-2,Math.min(b.min[2]-5,-5)], max:[b.max[0]+R+2,b.max[1]+R+2,0]}; ST.guessStock=true; } }
   ST.stock= st? new Stock(st.min,st.max,+$('#kvs-res').value||110000) : null;
   ST.collisions=new Set(); ST.done={k:0,f:0}; ST.lastKey='';
@@ -287,7 +289,7 @@ function bounds(){ const b=new THREE.Box3(); if(ST.stock){ b.expandByPoint(new T
 function view(v){
   if(!ST.gl) return; const b=bounds(), c=b.getCenter(new THREE.Vector3()), r=b.getSize(new THREE.Vector3()).length()/2;
   const dist=r/Math.sin(camera.fov*Math.PI/360)*(camera.aspect<1?1.5:1.05); const cur=camera.position.clone().sub(controls.target);
-  let dir= v==='iso'? new THREE.Vector3(0.75,-1.15,0.95) : v==='top'? new THREE.Vector3(0,-0.0001,1) : v==='front'? new THREE.Vector3(0,-1,0.0001) : v==='right'? new THREE.Vector3(1,0,0.0001) : v==='left'? new THREE.Vector3(-1,0,0.0001) : (cur.lengthSq()>0? cur : new THREE.Vector3(0.75,-1.15,0.95));
+  let dir= v==='iso'? new THREE.Vector3(0.75,-1.15,0.95) : v==='top'? new THREE.Vector3(0,-0.0001,1) : v==='front'? new THREE.Vector3(0,-1,0.0001) : v==='right'? new THREE.Vector3(1,0,0.0001) : v==='left'? new THREE.Vector3(-1,0,0.0001) : v==='back'? new THREE.Vector3(0,1,0.0001) : v==='bottom'? new THREE.Vector3(0,0.0001,-1) : (cur.lengthSq()>0? cur : new THREE.Vector3(0.75,-1.15,0.95));
   dir.normalize(); controls.target.copy(c); camera.position.copy(c).add(dir.multiplyScalar(dist)); camera.near=Math.max(0.05,dist/1000); camera.far=dist*20; camera.updateProjectionMatrix(); controls.update();
   axes.scale.setScalar(Math.max(5,r*0.15));
 }
@@ -349,6 +351,9 @@ function boot(){
   if(window.__kvLast) ST.n=window.__kvLast;
   if(ls.get(LS_ON,false)) setOn(true);
 }
-window.KlarViewSolid={ get state(){ return ST; }, setOn, view, rebuild:()=>{ ST.pending=true; } };
+window.KlarViewSolid={ get state(){ return ST; }, setOn, view, rebuild:()=>{ ST.pending=true; },
+  stockNow(){ const S=ST.stock; if(S) return {min:S.min.slice(),max:S.max.slice(),guess:!!ST.guessStock}; return null; },
+  setStock(o){ ST.stockOverride=o||null; ST.pending=true; },
+  setToolLook(hidden,glass){ ST.toolHidden=!!hidden; ST.toolGlass=!!glass; applyToolLook(); } };
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
 })();

@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Sestaví CNC Edit: vezme sestavený KlarView index.html, přejmenuje ho na CNC Edit,
 přidá vzhled ve stylu CIMCO (titulkový pruh, ribbon, okno backplotu) a modul Solid (úběr materiálu).
-Použití: build.py <vstup index.html> <three.min.js> <OrbitControls.js> <kvsolid.js> <cncedit.js> <výstup>"""
+Použití: build.py <vstup index.html> <three.min.js> <OrbitControls.js> <kvsolid.js> <cncedit.js> <ncfunc.js> <výstup>"""
 import sys
-src, three, orbit, mod, ce, out = sys.argv[1:7]
+src, three, orbit, mod, ce, ncf, out = sys.argv[1:8]
 s = open(src, encoding='utf-8').read()
 def rep(a, b, cnt=1):
     global s
@@ -52,7 +52,12 @@ DLG = """<dialog id="dlg-kvs-tools" class="dlg">
 rep('<footer id="status">', DLG)
 # zpřístupnit výsledek parseru
 rep('function zd(n){', 'function zd(n){window.__kvLast=n;try{window.dispatchEvent(new CustomEvent("kv:parsed",{detail:n}))}catch(e){}')
-rep('Nd="1.0.0"', 'Nd="1.1.0"')
+rep('Nd="1.0.0"', 'Nd="1.2.0"')
+# zpřístupnit příkazy a interní funkce pro vrstvu ncfunc.js
+rep('var cb={new:ib,', 'var cb=window.__kvCmd={_tab:(n,u)=>Bd(n,u),_mt:()=>Mt,_load:(b,n)=>Ws(b,n),_toast:(m,b)=>jt(m,b),_simTo:n=>{ei();Di=Kt[n]||0;rn(n)},new:ib,')
+rep('"view-right":()=>Mt.setView("right"),', '"view-right":()=>Mt.setView("right"),"view-left":()=>Mt.setView("left"),"view-back":()=>Mt.setView("back"),"view-bottom":()=>Mt.setView("bottom"),')
+rep('back:[180,90]}', 'back:[180,90],bottom:[0,180]}')
+rep('function Ws(n,t,e={}){', 'function Ws(n,t,e={}){setTimeout(()=>window.dispatchEvent(new CustomEvent("kv:loaded")),0);')
 # ---------------------------------------------------------------- CNC Edit
 rep('<title>KlarView</title>', '<title>CNC Edit</title>')
 rep('<a class="brand" id="brand" title="KlarView"><span class="logo"></span>KlarView <small id="ver"></small></a>',
@@ -90,6 +95,7 @@ CE_CSS = """
 .tab.on { font-weight: 400; color: var(--accent); background: var(--tab-on); }
 .tab.file { margin: 0 4px 0 0; border-radius: 0; padding: 5px 16px 4px; font-weight: 400; }
 .tab.file:hover { color: #fff; filter: brightness(1.1); }
+.tab.file, .tab.file.on { background: var(--file-tab); color: #fff; border-color: var(--file-tab); }
 .rpanel { min-height: 82px; padding: 3px 2px 1px; }
 .rgroup { padding: 0 5px; }
 .rcap { font-size: 11px; padding: 1px 0 2px; }
@@ -100,13 +106,46 @@ CE_CSS = """
 .doc { border-radius: 0; background: var(--file-tab); color: #fff; border-color: var(--file-tab); padding: 2px 10px; }
 .doc-ico { background: #fff; color: var(--file-tab); }
 #ce-clock { margin-left: 8px; font-variant-numeric: tabular-nums; }
+.rbtns button > span { pointer-events: none; }
+.rbtns .ce-col { display: flex; flex-direction: column; gap: 0; justify-content: flex-start; }
+.rbtns .ce-col button { flex-direction: row; min-width: 0; width: 100%; justify-content: flex-start; padding: 1px 6px 1px 3px; gap: 5px; font-size: 11.5px; line-height: 20px; }
+.rbtns .ce-col button svg { width: 16px; height: 16px; }
+.rbtns button.kvs-on, .rbtns .ce-col button.kvs-on { background: var(--toggle-on); border-color: var(--toggle-on-bd); }
+.ce-dlg.ce-wide { width: min(760px, calc(100vw - 24px)); }
+.ce-dlg textarea, .ce-dlg select, .ce-dlg input:not([type=checkbox]):not([type=radio]):not([type=range]) { background: var(--input-bg); color: var(--fg); border: 1px solid var(--line); border-radius: 4px; padding: 4px 6px; }
+.ce-params { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 4px 0 10px; }
+.ce-params label, .ce-dlg .opts label, .ce-dlg .scope label { display: inline-flex !important; flex-direction: row !important; align-items: center; gap: 5px; }
+.ce-keys { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 4px 18px; max-height: 60dvh; overflow: auto; }
+.ce-keys h3 { font-size: 13px; margin: 10px 0 4px; color: var(--accent); } .ce-keys table { border-collapse: collapse; font-size: 12.5px; width: 100%; } .ce-keys td { padding: 2px 6px 2px 0; vertical-align: top; }
+.ce-keys kbd { font: 11.5px ui-monospace, monospace; background: var(--panel2); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; white-space: nowrap; }
+.ce-pct { display: flex; align-items: center; gap: 12px; margin: 6px 0 10px; flex-wrap: wrap; } .ce-pct input[type=range] { flex: 1; min-width: 160px; }
+.ce-prev { background: var(--panel2); border: 1px solid var(--line); padding: 6px 8px; max-height: 180px; overflow: auto; font-size: 12px; margin: 8px 0 0; white-space: pre; }
+.ce-tbl { max-height: 50dvh; overflow: auto; } .ce-tbl table, table.ce-stock { border-collapse: collapse; width: 100%; font-size: 12.5px; }
+.ce-tbl th, .ce-tbl td { text-align: left; padding: 3px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; } .ce-tbl td:last-child { white-space: normal; }
+table.ce-stock td, table.ce-stock th { padding: 3px 6px; } table.ce-stock input { width: 100%; }
+.ce-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+.ce-calc-out { font: 600 20px/1.4 monospace; margin: 8px 0; } .ce-calc-h { font: 12px monospace; color: var(--muted); max-height: 120px; overflow: auto; }
+.ce-warn { font-size: 12px; color: var(--muted); max-height: 110px; overflow: auto; margin-top: 6px; }
+.ce-prog { height: 8px; background: var(--panel2); border-radius: 4px; overflow: hidden; } #pg-bar { height: 100%; width: 0; background: var(--accent); transition: width .2s; }
+#ce-hud, #ce-bb { position: absolute; left: 8px; top: 8px; max-width: calc(100% - 16px); padding: 6px 10px; border-radius: 6px; background: var(--overlay); color: var(--overlay-fg); font-size: 12px; z-index: 3; pointer-events: none; }
+#ce-bb { top: auto; bottom: 8px; left: auto; right: 8px; } #ce-bb table { border-collapse: collapse; font: 12px monospace; } #ce-bb td { padding: 0 6px; text-align: right; } #ce-hud[hidden], #ce-bb[hidden] { display: none; }
+#dro[hidden] { display: none; }
+#simbar .simbtns button.ce-sb svg { width: 18px; height: 18px; }
+#ce-cmp { position: absolute; inset: 0; z-index: 20; display: flex; flex-direction: column; background: var(--ed-bg); }
+#main { position: relative; }
+.ce-cmp-bar { display: flex; align-items: center; gap: 6px; padding: 4px 8px; background: var(--panel2); border-bottom: 1px solid var(--line); flex-wrap: wrap; font-size: 12.5px; }
+.ce-cmp-bar .sp { flex: 1; } .ce-cmp-bar button { display: inline-flex; align-items: center; gap: 4px; border: 1px solid var(--line); background: var(--panel); border-radius: 3px; padding: 2px 8px; cursor: pointer; font-size: 12px; } .ce-cmp-bar button svg { width: 16px; height: 16px; }
+.ce-cmp-body { flex: 1; display: flex; min-height: 0; } .ce-cmp-pane { flex: 1; overflow: auto; font: var(--ed-font)/1.5 ui-monospace, "Cascadia Mono", Consolas, monospace; border-right: 1px solid var(--line); }
+.ce-r { white-space: pre; padding-right: 12px; min-height: 1.5em; } .ce-r i { display: inline-block; width: 4.2em; color: var(--ed-gutter-fg); font-style: normal; text-align: right; padding-right: 10px; background: var(--ed-gutter); user-select: none; }
+.ce-r.diff { background: rgba(229,72,77,.12); } .ce-r.diff.cur { background: rgba(229,72,77,.28); } .ce-r.ce-gap { background: repeating-linear-gradient(45deg, transparent 0 6px, rgba(128,128,128,.12) 6px 12px); } .ce-r.ce-gap.cur { outline: 1px solid rgba(229,72,77,.5); }
+.ce-r mark { background: rgba(229,72,77,.45); color: inherit; border-radius: 2px; }
 body.ce-noplot #viewPane, body.ce-noplot #divider { display: none; }
 body.ce-noplot #editorPane { flex: 1 1 auto; }
 @media (max-width: 760px) { #ce-title .ce-qa:nth-of-type(n+4), #ce-clock { display: none; } #ce-title-text { max-width: calc(100% - 170px); } }
 """
 rep('</style>\n</head>', CE_CSS + '</style>\n</head>')
-t = open(three, encoding='utf-8').read(); o = open(orbit, encoding='utf-8').read(); m = open(mod, encoding='utf-8').read(); c = open(ce, encoding='utf-8').read()
-for x in (t, o, m, c): assert '</script' not in x
-rep('</body>', f'<script>/* three.js r128, MIT licence (c) 2010-2021 three.js authors */\n{t}</script>\n<script>{o}</script>\n<script>{m}</script>\n<script>{c}</script>\n</body>')
+t = open(three, encoding='utf-8').read(); o = open(orbit, encoding='utf-8').read(); m = open(mod, encoding='utf-8').read(); c = open(ce, encoding='utf-8').read(); nf = open(ncf, encoding='utf-8').read()
+for x in (t, o, m, c, nf): assert '</script' not in x
+rep('</body>', f'<script>/* three.js r128, MIT licence (c) 2010-2021 three.js authors */\n{t}</script>\n<script>{o}</script>\n<script>{m}</script>\n<script>{c}</script>\n<script>{nf}</script>\n</body>')
 open(out, 'w', encoding='utf-8').write(s)
 print('OK', len(s))
