@@ -52,7 +52,7 @@ DLG = """<dialog id="dlg-kvs-tools" class="dlg">
 rep('<footer id="status">', DLG)
 # zpřístupnit výsledek parseru
 rep('function zd(n){', 'function zd(n){window.__kvLast=n;try{window.dispatchEvent(new CustomEvent("kv:parsed",{detail:n}))}catch(e){}')
-rep('Nd="1.0.0"', 'Nd="1.2.0"')
+rep('Nd="1.0.0"', 'Nd="1.3.0"')
 # zpřístupnit příkazy a interní funkce pro vrstvu ncfunc.js
 rep('var cb={new:ib,', 'var cb=window.__kvCmd={_tab:(n,u)=>Bd(n,u),_mt:()=>Mt,_load:(b,n)=>Ws(b,n),_toast:(m,b)=>jt(m,b),_simTo:n=>{ei();Di=Kt[n]||0;rn(n)},new:ib,')
 rep('"view-right":()=>Mt.setView("right"),', '"view-right":()=>Mt.setView("right"),"view-left":()=>Mt.setView("left"),"view-back":()=>Mt.setView("back"),"view-bottom":()=>Mt.setView("bottom"),')
@@ -126,6 +126,11 @@ table.ce-stock td, table.ce-stock th { padding: 3px 6px; } table.ce-stock input 
 .ce-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
 .ce-calc-out { font: 600 20px/1.4 monospace; margin: 8px 0; } .ce-calc-h { font: 12px monospace; color: var(--muted); max-height: 120px; overflow: auto; }
 .ce-warn { font-size: 12px; color: var(--muted); max-height: 110px; overflow: auto; margin-top: 6px; }
+.ce-log summary { cursor: pointer; font-size: 12px; color: var(--muted); margin-top: 6px; } .ce-log pre { max-height: 180px; overflow: auto; font: 11px/1.35 ui-monospace, Consolas, monospace; background: var(--panel2); padding: 6px 8px; border-radius: 4px; margin: 4px 0 0; white-space: pre-wrap; word-break: break-all; }
+.ce-lsv { display: flex; flex-direction: column; gap: 6px; margin-bottom: 8px; } .ce-lsv-bar { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; } .ce-lsv-bar input { flex: 1; min-width: 120px; font-family: ui-monospace, Consolas, monospace; } .ce-lsv-bar label { display: inline-flex !important; flex-direction: row !important; align-items: center; gap: 6px; flex: 1; }
+.ce-lsv-list { height: 240px; overflow: auto; border: 1px solid var(--line); border-radius: 4px; } .ce-lsv-list table { width: 100%; border-collapse: collapse; font-size: 12px; } .ce-lsv-list th { position: sticky; top: 0; background: var(--panel2); text-align: left; font-weight: 600; padding: 3px 8px; } .ce-lsv-list td { padding: 2px 8px; white-space: nowrap; cursor: default; } .ce-lsv-list td:nth-child(2) { text-align: right; } .ce-lsv-list tr.on td { background: var(--accent); color: #fff; } .ce-lsv-list tr.dir td:first-child { font-weight: 600; }
+.ce-dncsel { flex-direction: column !important; align-items: flex-start !important; justify-content: center; gap: 4px; padding: 0 6px; } .ce-dncsel label { display: flex; align-items: center; gap: 6px; font-size: 12px; } .ce-dncsel select { max-width: 330px; font-size: 12px; } .ce-dncsel .muted { font-size: 11px; }
+.ce-dlg fieldset { border: 0; padding: 0; margin: 0; } .ce-dlg fieldset:disabled { opacity: .65; }
 .ce-prog { height: 8px; background: var(--panel2); border-radius: 4px; overflow: hidden; } #pg-bar { height: 100%; width: 0; background: var(--accent); transition: width .2s; }
 #ce-hud, #ce-bb { position: absolute; left: 8px; top: 8px; max-width: calc(100% - 16px); padding: 6px 10px; border-radius: 6px; background: var(--overlay); color: var(--overlay-fg); font-size: 12px; z-index: 3; pointer-events: none; }
 #ce-bb { top: auto; bottom: 8px; left: auto; right: 8px; } #ce-bb table { border-collapse: collapse; font: 12px monospace; } #ce-bb td { padding: 0 6px; text-align: right; } #ce-hud[hidden], #ce-bb[hidden] { display: none; }

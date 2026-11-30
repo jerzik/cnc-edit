@@ -313,6 +313,11 @@ table.ce-stock td, table.ce-stock th { padding: 3px 6px; } table.ce-stock input 
 .ce-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
 .ce-calc-out { font: 600 20px/1.4 monospace; margin: 8px 0; } .ce-calc-h { font: 12px monospace; color: var(--muted); max-height: 120px; overflow: auto; }
 .ce-warn { font-size: 12px; color: var(--muted); max-height: 110px; overflow: auto; margin-top: 6px; }
+.ce-log summary { cursor: pointer; font-size: 12px; color: var(--muted); margin-top: 6px; } .ce-log pre { max-height: 180px; overflow: auto; font: 11px/1.35 ui-monospace, Consolas, monospace; background: var(--panel2); padding: 6px 8px; border-radius: 4px; margin: 4px 0 0; white-space: pre-wrap; word-break: break-all; }
+.ce-lsv { display: flex; flex-direction: column; gap: 6px; margin-bottom: 8px; } .ce-lsv-bar { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; } .ce-lsv-bar input { flex: 1; min-width: 120px; font-family: ui-monospace, Consolas, monospace; } .ce-lsv-bar label { display: inline-flex !important; flex-direction: row !important; align-items: center; gap: 6px; flex: 1; }
+.ce-lsv-list { height: 240px; overflow: auto; border: 1px solid var(--line); border-radius: 4px; } .ce-lsv-list table { width: 100%; border-collapse: collapse; font-size: 12px; } .ce-lsv-list th { position: sticky; top: 0; background: var(--panel2); text-align: left; font-weight: 600; padding: 3px 8px; } .ce-lsv-list td { padding: 2px 8px; white-space: nowrap; cursor: default; } .ce-lsv-list td:nth-child(2) { text-align: right; } .ce-lsv-list tr.on td { background: var(--accent); color: #fff; } .ce-lsv-list tr.dir td:first-child { font-weight: 600; }
+.ce-dncsel { flex-direction: column !important; align-items: flex-start !important; justify-content: center; gap: 4px; padding: 0 6px; } .ce-dncsel label { display: flex; align-items: center; gap: 6px; font-size: 12px; } .ce-dncsel select { max-width: 330px; font-size: 12px; } .ce-dncsel .muted { font-size: 11px; }
+.ce-dlg fieldset { border: 0; padding: 0; margin: 0; } .ce-dlg fieldset:disabled { opacity: .65; }
 .ce-prog { height: 8px; background: var(--panel2); border-radius: 4px; overflow: hidden; } #pg-bar { height: 100%; width: 0; background: var(--accent); transition: width .2s; }
 #ce-hud, #ce-bb { position: absolute; left: 8px; top: 8px; max-width: calc(100% - 16px); padding: 6px 10px; border-radius: 6px; background: var(--overlay); color: var(--overlay-fg); font-size: 12px; z-index: 3; pointer-events: none; }
 #ce-bb { top: auto; bottom: 8px; left: auto; right: 8px; } #ce-bb table { border-collapse: collapse; font: 12px monospace; } #ce-bb td { padding: 0 6px; text-align: right; } #ce-hud[hidden], #ce-bb[hidden] { display: none; }
@@ -691,7 +696,7 @@ body.ce-noplot #editorPane { flex: 1 1 auto; }
 56 L  Z+2 R0 FMAX\r
 57 LBL 0\r
 58 END PGM DEMO MM\r
-`;var Nd="1.2.0",$=n=>document.querySelector(n),ii=n=>[...document.querySelectorAll(n)],Fs={get(n,t){try{let e=localStorage.getItem("klarview."+n);return e==null?t:JSON.parse(e)}catch{return t}},set(n,t){try{localStorage.setItem("klarview."+n,JSON.stringify(t))}catch{}}},ti=n=>String(n).replace(/[&<>"]/g,t=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[t]),z1={new:'<path d="M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/><path d="M14 2v5h5M12 11v6M9 14h6"/>',open:'<path d="M3 7V5a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v2"/><path d="M3 19l2.6-7.8A2 2 0 0 1 7.5 10H22l-2.6 8.6a2 2 0 0 1-1.9 1.4H5a2 2 0 0 1-2-2V7"/>',save:'<path d="M5 3h11l5 5v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M7 3v5h8V3M7 21v-7h10v7"/>',saveas:'<path d="M14 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v4"/><path d="M7 3v5h8V3M7 21v-7h5M15 21l6-6-2-2-6 6v2z"/>',share:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',undo:'<path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/>',redo:'<path d="M15 14l5-5-5-5"/><path d="M20 9H9a5 5 0 0 0 0 10h3"/>',find:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/>',replace:'<circle cx="9" cy="9" r="5.5"/><path d="M13 13l3 3M14 21h7M18 18l3 3-3 3"/>',bulk:'<path d="M4 5h9M4 10h9M4 15h6"/><path d="M14 13l3 3 5-6"/><path d="M15 5h5M15 9h3"/>',goto:'<path d="M4 12h12M12 6l6 6-6 6"/><path d="M20 4v16"/>',toolPrev:'<path d="M8 3v7M5 3h6l-1 7H6zM8 10v4"/><path d="M8 14a2 2 0 0 0 0 4"/><path d="M21 12h-7M17 8l-4 4 4 4"/>',toolNext:'<path d="M16 3v7M13 3h6l-1 7h-4zM16 10v4"/><path d="M16 14a2 2 0 0 1 0 4"/><path d="M3 12h7M7 8l4 4-4 4"/>',fontDown:'<path d="M4 18l5-12 5 12M5.7 14h6.6"/><path d="M16 12h5"/>',fontUp:'<path d="M4 18l5-12 5 12M5.7 14h6.6"/><path d="M16 12h5M18.5 9.5v5"/>',renum:'<path d="M4 6h2v5M4 11h4M5 15.5a1.5 1.5 0 0 1 3 .5c0 1.5-3 2-3 4h3M12 7h8M12 12h8M12 17h8"/>',values:'<path d="M4 7h7M4 12h5M4 17h7"/><path d="M15 9V5M13 7h4M14 17h4M20 15l-4 4"/>',iso:'<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/>',top:'<rect x="4" y="4" width="16" height="16" rx="1"/><path d="M4 9h16"/><path d="M12 14l0 0"/>',front:'<path d="M4 8l4-4h12v12l-4 4H4z"/><path d="M4 8h12v12M16 8l4-4"/>',right:'<path d="M20 8l-4-4H4v12l4 4h12z"/><path d="M20 8H8v12M8 8L4 4"/>',fit:'<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><rect x="8" y="8" width="8" height="8" rx="1"/>',rapid:'<path d="M3 18l18-12" stroke-dasharray="3 3"/><path d="M15 6h6v6"/>',stock:'<path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>',colors:'<circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" class="f"/>',focus:'<circle cx="12" cy="12" r="3"/><path d="M3 9V5a2 2 0 0 1 2-2h4M15 3h4a2 2 0 0 1 2 2v4M21 15v4a2 2 0 0 1-2 2h-4M9 21H5a2 2 0 0 1-2-2v-4"/>',theme:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',themeDark:'<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',play:'<path d="M7 4l13 8-13 8z" class="f"/>',pause:'<path d="M6 4h4v16H6zM14 4h4v16h-4z" class="f"/>',start:'<path d="M6 5v14" /><path d="M19 5l-10 7 10 7z" class="f"/>',end:'<path d="M18 5v14"/><path d="M5 5l10 7-10 7z" class="f"/>',stepPrev:'<path d="M16 5l-9 7 9 7z" class="f"/>',stepNext:'<path d="M8 5l9 7-9 7z" class="f"/>'},eh=n=>`<svg viewBox="0 0 24 24" aria-hidden="true">${z1[n]||""}</svg>`;function K1(n=document){for(let t of n.querySelectorAll("[data-icon]")){let e=t.textContent.trim();t.innerHTML=eh(t.dataset.icon)+(e?`<span>${ti(e)}</span>`:""),t.getAttribute("aria-label")||t.setAttribute("aria-label",t.title||e)}}var gt={name:"DEMO.H",handle:null,enc:"utf-8",eol:`\r
+`;var Nd="1.3.0",$=n=>document.querySelector(n),ii=n=>[...document.querySelectorAll(n)],Fs={get(n,t){try{let e=localStorage.getItem("klarview."+n);return e==null?t:JSON.parse(e)}catch{return t}},set(n,t){try{localStorage.setItem("klarview."+n,JSON.stringify(t))}catch{}}},ti=n=>String(n).replace(/[&<>"]/g,t=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[t]),z1={new:'<path d="M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/><path d="M14 2v5h5M12 11v6M9 14h6"/>',open:'<path d="M3 7V5a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v2"/><path d="M3 19l2.6-7.8A2 2 0 0 1 7.5 10H22l-2.6 8.6a2 2 0 0 1-1.9 1.4H5a2 2 0 0 1-2-2V7"/>',save:'<path d="M5 3h11l5 5v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M7 3v5h8V3M7 21v-7h10v7"/>',saveas:'<path d="M14 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v4"/><path d="M7 3v5h8V3M7 21v-7h5M15 21l6-6-2-2-6 6v2z"/>',share:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',undo:'<path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/>',redo:'<path d="M15 14l5-5-5-5"/><path d="M20 9H9a5 5 0 0 0 0 10h3"/>',find:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/>',replace:'<circle cx="9" cy="9" r="5.5"/><path d="M13 13l3 3M14 21h7M18 18l3 3-3 3"/>',bulk:'<path d="M4 5h9M4 10h9M4 15h6"/><path d="M14 13l3 3 5-6"/><path d="M15 5h5M15 9h3"/>',goto:'<path d="M4 12h12M12 6l6 6-6 6"/><path d="M20 4v16"/>',toolPrev:'<path d="M8 3v7M5 3h6l-1 7H6zM8 10v4"/><path d="M8 14a2 2 0 0 0 0 4"/><path d="M21 12h-7M17 8l-4 4 4 4"/>',toolNext:'<path d="M16 3v7M13 3h6l-1 7h-4zM16 10v4"/><path d="M16 14a2 2 0 0 1 0 4"/><path d="M3 12h7M7 8l4 4-4 4"/>',fontDown:'<path d="M4 18l5-12 5 12M5.7 14h6.6"/><path d="M16 12h5"/>',fontUp:'<path d="M4 18l5-12 5 12M5.7 14h6.6"/><path d="M16 12h5M18.5 9.5v5"/>',renum:'<path d="M4 6h2v5M4 11h4M5 15.5a1.5 1.5 0 0 1 3 .5c0 1.5-3 2-3 4h3M12 7h8M12 12h8M12 17h8"/>',values:'<path d="M4 7h7M4 12h5M4 17h7"/><path d="M15 9V5M13 7h4M14 17h4M20 15l-4 4"/>',iso:'<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/>',top:'<rect x="4" y="4" width="16" height="16" rx="1"/><path d="M4 9h16"/><path d="M12 14l0 0"/>',front:'<path d="M4 8l4-4h12v12l-4 4H4z"/><path d="M4 8h12v12M16 8l4-4"/>',right:'<path d="M20 8l-4-4H4v12l4 4h12z"/><path d="M20 8H8v12M8 8L4 4"/>',fit:'<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><rect x="8" y="8" width="8" height="8" rx="1"/>',rapid:'<path d="M3 18l18-12" stroke-dasharray="3 3"/><path d="M15 6h6v6"/>',stock:'<path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>',colors:'<circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" class="f"/>',focus:'<circle cx="12" cy="12" r="3"/><path d="M3 9V5a2 2 0 0 1 2-2h4M15 3h4a2 2 0 0 1 2 2v4M21 15v4a2 2 0 0 1-2 2h-4M9 21H5a2 2 0 0 1-2-2v-4"/>',theme:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',themeDark:'<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',play:'<path d="M7 4l13 8-13 8z" class="f"/>',pause:'<path d="M6 4h4v16H6zM14 4h4v16h-4z" class="f"/>',start:'<path d="M6 5v14" /><path d="M19 5l-10 7 10 7z" class="f"/>',end:'<path d="M18 5v14"/><path d="M5 5l10 7-10 7z" class="f"/>',stepPrev:'<path d="M16 5l-9 7 9 7z" class="f"/>',stepNext:'<path d="M8 5l9 7-9 7z" class="f"/>'},eh=n=>`<svg viewBox="0 0 24 24" aria-hidden="true">${z1[n]||""}</svg>`;function K1(n=document){for(let t of n.querySelectorAll("[data-icon]")){let e=t.textContent.trim();t.innerHTML=eh(t.dataset.icon)+(e?`<span>${ti(e)}</span>`:""),t.getAttribute("aria-label")||t.setAttribute("aria-label",t.title||e)}}var gt={name:"DEMO.H",handle:null,enc:"utf-8",eol:`\r
 `,dirty:!1},X=Object.assign({colorMode:"type",showRapid:!0,showStock:!0,rapidRate:1e4,font:14,split:42,oneFinger:"rotate",simSpeed:1,tab:"edit",focusTool:!1,bulkRows:[{find:"",replace:""},{find:"",replace:""}],bulkOpts:{},valOpts:{addr:"F",op:"mul",num:1.1}},Fs.get("settings",{})),ze=()=>Fs.set("settings",X),Je=document.documentElement.dataset.theme==="dark"?"dark":"light",U=null,Ve=-1,ko=bt.define(),$1=qt.define({create:()=>rt.none,update(n,t){n=n.map(t.changes);for(let e of t.effects)if(e.is(ko))if(!e.value)n=rt.none;else{let i=new me,s=t.state.doc;for(let r=e.value.from;r<=e.value.to&&r<=s.lines;r++)i.add(s.line(r).from,s.line(r).from,rt.line({class:"cm-picked"}));n=i.finish()}return n},provide:n=>j.decorations.from(n)}),Id=bt.define(),U1=qt.define({create:()=>rt.none,update(n,t){n=n.map(t.changes);for(let e of t.effects)if(e.is(Id)){let i=new me,s=t.state.doc;for(let r of e.value)r>=1&&r<=s.lines&&i.add(s.line(r).from,s.line(r).from,rt.line({class:"cm-warnline",attributes:{title:"Varov\xE1n\xED \u2013 viz panel Informace"}}));n=i.finish()}return n},provide:n=>j.decorations.from(n)}),Ad=0,Ld=0,Qa=!1,Za=!1,Ti=n=>()=>(n(),!0),q1=qe.highest(Pr.of([{key:"Mod-s",preventDefault:!0,run:Ti(()=>Wn(!1))},{key:"Mod-Shift-s",preventDefault:!0,run:Ti(()=>Wn(!0))},{key:"Mod-o",preventDefault:!0,run:Ti(()=>sh())},{key:"Mod-h",preventDefault:!0,run:Ti(()=>oh())},{key:"Mod-Shift-h",preventDefault:!0,run:Ti(()=>Ao())},{key:"Mod-g",preventDefault:!0,run:Ti(()=>ah())},{key:"Alt-PageDown",preventDefault:!0,run:Ti(()=>Vn(1))},{key:"Alt-PageUp",preventDefault:!0,run:Ti(()=>Vn(-1))}])),Fd=new un,_1=ld({top:!0,createPanel:n=>{let t=Cd(n,{toast:jt,bulk:(e,i)=>Ao(e,i)});return Za&&(t.dom.dataset.focus="replace"),Za=!1,t}}),Hd=()=>[q1,Wf(),Vf(),Su(),Rf(),Bf(),od(),_1,Pr.of([...fd,...td,...Au,ed]),ud,dd,Fd.of(qa(Je==="dark")),$1,U1,j.updateListener.of(n=>{if(n.docChanged){Ei(!0),clearTimeout(Ad);let t=n.state.doc.lines;Ad=setTimeout(Hs,t>5e4?900:t>5e3?450:250),clearTimeout(Ld),Ld=setTimeout(Mo,1500)}(n.selectionSet||n.docChanged)&&(Xd(),!Qa&&n.selectionSet&&!n.docChanged&&X1())})],pt=new j({parent:$("#editor"),state:wt.create({doc:"",extensions:Hd()})});function Wd(n){pt.setState(wt.create({doc:n,extensions:Hd()})),pt.scrollDOM.scrollTop=0,Xd()}var ih=()=>pt.state.doc.toString(),wo=()=>pt.state.doc.lineAt(pt.state.selection.main.head).number-1,Mt=new po($("#view"),{onPick(n){if(n<0||!U){Ve=-1,Mt.setHighlightBlock(-1),pt.dispatch({effects:ko.of(null)}),go(-1),Is();return}So(U.segBlock[n],!0)},onHover(n){n>=0?go(n,!0):go(Vd(Ve),!1)}});Mt.colorMode=X.colorMode;Mt.showRapid=X.showRapid;Mt.showStock=X.showStock;Mt.oneFinger=X.oneFinger;function Vd(n){if(!U||n<0)return-1;for(let t=0;t<U.segBlock.length;t++)if(U.segBlock[t]===n)return t;return-1}function j1(n){if(!U||n<0)return-1;for(let t=U.segBlock.length-1;t>=0;t--)if(U.segBlock[t]===n)return t;return-1}function Y1(n){if(!U)return-1;let t=-1;return U.tools.forEach((e,i)=>{e.line<=n&&(t=i)}),t}function So(n,t){if(!U||n<0||n>=U.blockStart.length)return;Ve=n,Mt.setHighlightBlock(n);let e=pt.state.doc,i=U.blockStart[n]+1,s=Math.min(U.blockEnd[n]+1,e.lines);if(i>e.lines)return;let r=e.line(i);Qa=!0,pt.dispatch({effects:[ko.of({from:i,to:s}),j.scrollIntoView(r.from,{y:"center"})],selection:{anchor:r.from}}),Qa=!1,Co(),t&&matchMedia("(pointer: fine)").matches&&pt.focus()}function X1(){if(!U)return;let n=wo();if(n>=U.lineToBlock.length)return;let t=U.lineToBlock[n];Ve=t,Mt.setHighlightBlock(t),pt.dispatch({effects:ko.of({from:U.blockStart[t]+1,to:U.blockEnd[t]+1})}),Co()}function Co(){go(Vd(Ve)),ui||Is();let n=Y1(wo());Mt.setFocusTool(X.focusTool?n:-1);let t=$("#tool-list");n>=0&&U.tools[n]&&(t.value=String(U.tools[n].line))}var fi=n=>(Math.abs(n)<5e-5?0:n).toFixed(3);function go(n,t){let e=$("#hud");if(!U||n<0){e.hidden=!0;return}let i=U.segBlock[n],s=U.blockStart[i]+1,r=pt.state.doc,o=s<=r.lines?r.line(s).text.trim():"",l=["FMAX","p\u0159\xEDmka","oblouk","cyklus"][U.segKind[n]];e.innerHTML=`<div class="hud-code">${ti(o.length>90?o.slice(0,90)+"\u2026":o)}</div><div class="hud-info">\u0159. ${s} \xB7 ${l} \xB7 d\xE9lka ${U.segLength[n].toFixed(2)}</div>`,e.classList.toggle("hover",!!t),e.hidden=!1}function Is(n,t,e){let i=(f,u)=>{$(f).textContent=u};if(!U||!U.segStart.length){for(let f of["x","y","z","ccx","ccy","r","tool","feed","s","dist","total","line"])i("#d-"+f,"");return}let s=U.segStart.length;if(n==null&&(n=Ve>=0?j1(Ve):-1,n<0&&(n=s-1)),!t){let f=(U.segStart[n]+U.segLen[n]-1)*3;t=[U.pts[f],U.pts[f+1],U.pts[f+2]]}e==null&&(e=Kt[n+1]||0),i("#d-x",fi(t[0])),i("#d-y",fi(t[1])),i("#d-z",fi(t[2]));let r=U.segArc,o=n*4,l=r&&!isNaN(r[o+3]);i("#d-ccx",l?fi(r[o]):""),i("#d-ccy",l?fi(r[o+1]):""),i("#d-r",l?fi(r[o+3]):"");let a=U.tools[U.segTool[n]];i("#d-tool",a?a.id:"\u2013"),i("#d-s",a&&a.s!=null?String(a.s):"");let h=U.segFeed[n];i("#d-feed",U.segKind[n]===0?"FMAX":h>0?String(Math.round(h*1e3)/1e3):""),i("#d-dist",e.toFixed(3)),i("#d-total",(Kt[s]||0).toFixed(3));let c=U.segBlock[n];i("#d-line",U.blockStart[c]+1+(U.blockNum[c]>=0?" / N"+U.blockNum[c]:""))}var nn=null,Ja=0,yo=!1;try{let n=URL.createObjectURL(new Blob([`(()=>{var F=Math.PI/180,wt={X:0,Y:1,Z:2},tn={Z:[0,1,2],Y:[2,0,1],X:[1,2,0]};function Fn(d){let g=!1;for(let k=0;k<d.length;k++){let Y=d[k];if(Y==='"')g=!g;else if(Y===";"&&!g)return k}return-1}function Sn(d){let g=d.split(/\\r\\n|\\n|\\r/),k=[],Y=new Int32Array(g.length),R=0;for(;R<g.length;){let G=R,w=[];for(;;){let st=g[R].replace(/\\s+$/,""),ot=!1;st.endsWith("~")&&(ot=!0,st=st.slice(0,-1));let L=Fn(st);if(w.push(L>=0?st.slice(0,L):st),Y[R]=k.length,R++,!ot||R>=g.length)break}let et=w.join(" ").trim(),it=null,tt=/^(\\d+)(?:\\s+|$)/.exec(et);tt&&(it=+tt[1],et=et.slice(tt[0].length)),k.push({start:G,end:R-1,num:it,src:et,code:et.toUpperCase().replace(/\\s+/g," ").trim()})}return{lines:g,blocks:k,lineToBlock:Y}}var zn={SIN:d=>Math.sin(d*F),COS:d=>Math.cos(d*F),TAN:d=>Math.tan(d*F),ASIN:d=>Math.asin(d)/F,ACOS:d=>Math.acos(d)/F,ATAN:d=>Math.atan(d)/F,SQRT:Math.sqrt,SQ:d=>d*d,ABS:Math.abs,INT:Math.trunc,NEG:d=>-d,FRAC:d=>d-Math.trunc(d),LN:Math.log,LOG:Math.log10,EXP:Math.exp,SGN:Math.sign},jt=/\\s*(\\d+\\.?\\d*(?:E[+-]?\\d+)?|\\.\\d+(?:E[+-]?\\d+)?|Q[LRS]?\\d+|[A-Z]+|[-+*/^()%])/y;function St(d,g){let k=[];for(jt.lastIndex=0;jt.lastIndex<d.length;){let L=jt.lastIndex,I=jt.exec(d);if(!I){if(/^\\s*$/.test(d.slice(L)))break;throw new Error("nerozpoznan\\xFD v\\xFDraz \\u201E"+d.slice(L)+"\\u201C")}k.push(I[1])}let Y=0,R=()=>k[Y],G=()=>k[Y++];function w(){let L=et();for(;R()==="+"||R()==="-";){let I=G(),D=et();L=I==="+"?L+D:L-D}return L}function et(){let L=it();for(;;){let I=R();if(I==="*"||I==="/"||I==="DIV"||I==="%"||I==="MOD"||I==="LEN"||I==="ANG"){G();let D=it();I==="*"?L*=D:I==="/"||I==="DIV"?L=L/D:I==="LEN"?L=Math.hypot(L,D):I==="ANG"?L=Math.atan2(D,L)/F:L=L%D}else return L}}function it(){let L=tt();return R()==="^"?(G(),Math.pow(L,it())):L}function tt(){let L=R();return L==="+"?(G(),tt()):L==="-"?(G(),-tt()):st()}function st(){let L=G();if(L===void 0)throw new Error("ne\\xFApln\\xFD v\\xFDraz");if(L==="("){let D=w();if(G()!==")")throw new Error("chyb\\xED \\u201E)\\u201C");return D}if(/^[\\d.]/.test(L))return parseFloat(L);if(L[0]==="Q")return g(L);if(L==="PI")return Math.PI;let I=zn[L];if(I)return I(tt());throw new Error("nezn\\xE1m\\xE1 funkce "+L)}let ot=w();if(Y<k.length)throw new Error("nadbyte\\u010Dn\\xE9 \\u201E"+k[Y]+"\\u201C");return ot}var Kn=/^([+-]?)(\\d+\\.?\\d*(?:E[+-]?\\d+)?|\\.\\d+(?:E[+-]?\\d+)?)$/,On=/^([+-]?)(Q[LR]?\\d+)$/;function vn(d,g){let k=Kn.exec(d);return k?parseFloat(k[1]+k[2]):(k=On.exec(d),k?(k[1]==="-"?-1:1)*g(k[2]):St(d,g))}var At=(d,g)=>[d[0]-g[0],d[1]-g[1],d[2]-g[2]],Ft=(d,g)=>[d[0]+g[0],d[1]+g[1],d[2]+g[2]],Lt=(d,g)=>[d[0]*g,d[1]*g,d[2]*g],_n=(d,g)=>d[0]*g[0]+d[1]*g[1]+d[2]*g[2],zt=d=>Math.hypot(d[0],d[1],d[2]),dn=d=>{let g=zt(d)||1;return[d[0]/g,d[1]/g,d[2]/g]},Bn=/^(LEN|CCA|PA|IPA|PR|IPR|F|R|MB|S|ROT|IROT|SCL)$/,$n=/^(FUNCTION|LIFTOFF|DECLARE|TCH|FN|QS|STRING|SPEC|M120|SEL TOOL|TOOL DEF|POLARKIN|FIXTURE|PRESET|WAIT|REPORT|FEED|OPEN|CLOSE|MONITORING|CALL)/;function nn(d,g={}){let k=Date.now(),{lines:Y,blocks:R,lineToBlock:G}=Sn(d),w=g.maxSteps??3e6,et=g.maxPts??8e6,it=(g.arcStepDeg??3)*F,tt=g.rapidRate??1e4,st=g.safeOffset??50,ot=new Map;for(let s=0;s<R.length;s++){let n=/^LBL\\s*"?([^"\\s]+)"?/.exec(R[s].code);n&&n[1]!=="0"&&!ot.has(n[1])&&ot.set(n[1],s)}let L=new Map,I=s=>L.get(s)??0,D=s=>vn(s,I),ct=[],Ct=[],Kt=[],Et=[],en=[],Qt=[],xt=[],lt=[],Gt=[],sn=new Set,Mt=[],O=null,on="MM",cn="",Xt=!1,Zt="Z",S=tn.Z,P={shift:[0,0,0],mirror:[1,1,1],rot:0,scale:[1,1,1]},z=[0,0,0],b=[0,0,0],v=[!1,!1,!1],T=null,nt=null,Ot=-1,yt="R0",gt=null,Wt="",Vt=null,Pt=-1,rt=0,U=-1,X=null,vt=-1/0,Z={mach:null,sl:null,contour:[],pattern:[]},qt=!1,B=null,ln=0,_t=!1;function y(s,n,t){if(t){if(sn.has(t))return;sn.add(t)}Gt.length<400&&Gt.push({block:s,line:R[s]?R[s].start:0,msg:n})}function ft(s){let n=[s[0]*P.scale[0]*P.mirror[0],s[1]*P.scale[1]*P.mirror[1],s[2]*P.scale[2]*P.mirror[2]];if(P.rot){let[t,o]=S,e=Math.cos(P.rot*F),c=Math.sin(P.rot*F),l=n[t],a=n[o];n[t]=l*e-a*c,n[o]=l*c+a*e}return[n[0]+P.shift[0],n[1]+P.shift[1],n[2]+P.shift[2]]}function Ht(s){let n=[s[0]-P.shift[0],s[1]-P.shift[1],s[2]-P.shift[2]];if(P.rot){let[t,o]=S,e=Math.cos(-P.rot*F),c=Math.sin(-P.rot*F),l=n[t],a=n[o];n[t]=l*e-a*c,n[o]=l*c+a*e}for(let t=0;t<3;t++){let o=P.scale[t]*P.mirror[t];n[t]=o?n[t]/o:n[t]}return n}let dt=()=>{b=Ht(z)},rn=()=>Math.abs(P.scale[S[0]]);function bt(s,n){if(Xt)return-1;if(ct.length+n.length>et*3)return Xt=!0,y(rt,"P\\u0159\\xEDli\\u0161 mnoho bod\\u016F dr\\xE1hy \\u2013 zobrazen\\xED bylo zkr\\xE1ceno."),-1;Ct.push(ct.length/3),Kt.push(n.length/3),Et.push(s),en.push(rt),Qt.push(Pt),xt.push(s===0?-1:Wt===""&&gt?gt:0),lt.push(NaN,NaN,NaN,NaN);for(let t=0;t<n.length;t++)ct.push(n[t]);return Ct.length-1}let W=()=>v[0]&&v[1]&&v[2],an=s=>B?3:s;function bn(s,n){let[t,o]=S,e=n[t]-s[t],c=n[o]-s[o],l=Math.hypot(e,c);l>1e-9&&(nt=[e/l,c/l])}function q(s,n,t=W()){B&&(s=s.slice(),s[S[2]]=B.c,B.penUp&&(t=!1,B.penUp=!1));let o=ft(s);if(t&&zt(At(o,z))>1e-9){let c=!1;X&&(c=Ln(o,an(n))),c||(U=bt(an(n),[z[0],z[1],z[2],o[0],o[1],o[2]])),bn(b,s)}else if(X&&t){b=s,z=o;return}X=null,b=s,z=o;let e=o[S[2]];e>vt&&(vt=e)}function fn(s,n){let t=Ht(s);W()&&zt(At(s,z))>1e-9&&(U=bt(n,[...z,...s])),X=null,b=t,z=s}function Ln(s,n){let t=X;if(X=null,U<0||Kt[U]!==2||Et[U]===2)return y(t.bi,t.type+": zaoblen\\xED/sra\\u017Een\\xED je zobrazeno jen mezi dv\\u011Bma p\\u0159\\xEDmkami.","corner-"+t.bi),!1;let o=Ct[U]*3,e=[ct[o],ct[o+1],ct[o+2]],c=z.slice(),l=At(e,c),a=At(s,c),u=zt(l),m=zt(a);if(u<1e-9||m<1e-9)return!1;let i=Lt(l,1/u),h=Lt(a,1/m),f=Math.acos(Math.max(-1,Math.min(1,_n(i,h))));if(f<1e-4||Math.PI-f<1e-4)return!1;let r,M=t.v*rn();if(t.type==="RND"?r=M/Math.tan(f/2):r=M,r>u+1e-6||r>m+1e-6)return y(t.bi,t.type+" "+t.v+" je v\\u011Bt\\u0161\\xED ne\\u017E sousedn\\xED prvky obrysu."),!1;let p=Ft(c,Lt(i,r)),C=Ft(c,Lt(h,r));ct[o+3]=p[0],ct[o+4]=p[1],ct[o+5]=p[2];let A=rt;if(rt=t.bi,t.type==="RND"){let E=Ft(c,Lt(dn(Ft(i,h)),M/Math.sin(f/2))),x=Math.max(4,Math.ceil((Math.PI-f)/it)),N=At(p,E),K=At(C,E),_=[];for(let J=0;J<=x;J++){let Q=J/x,ut=dn(Ft(Lt(N,1-Q),Lt(K,Q)));_.push(E[0]+ut[0]*M,E[1]+ut[1]*M,E[2]+ut[2]*M)}let $=bt(B?3:2,_);$>=0&&(lt[$*4]=E[0],lt[$*4+1]=E[1],lt[$*4+2]=E[2],lt[$*4+3]=M)}else bt(n===0?1:n,[...p,...C]);return rt=A,U=bt(n,[...C,...s]),!0}function Rt(s,n,t,o,e,c=W()){let[l,a,u]=S;B&&(o=o.slice(),o[u]=B.c,B.penUp&&(c=!1,B.penUp=!1)),X&&(y(X.bi,X.type+": zaoblen\\xED/sra\\u017Een\\xED je zobrazeno jen mezi dv\\u011Bma p\\u0159\\xEDmkami.","corner-"+X.bi),X=null);let m=Math.hypot(b[l]-s,b[a]-n),i=Math.hypot(o[l]-s,o[a]-n),h=Math.atan2(b[a]-n,b[l]-s),f=Math.max(2,Math.ceil(Math.abs(t)/it));if(c){let M=[z[0],z[1],z[2]];for(let p=1;p<=f;p++){let C=p/f,A;if(p===f)A=o;else{let x=h+t*C,N=m+(i-m)*C;A=[0,0,0],A[l]=s+N*Math.cos(x),A[a]=n+N*Math.sin(x),A[u]=b[u]+(o[u]-b[u])*C}let E=ft(A);M.push(E[0],E[1],E[2])}if(U=bt(B?3:e===0?0:2,M),U>=0){let p=[0,0,0];p[l]=s,p[a]=n,p[u]=b[u];let C=ft(p);lt[U*4]=C[0],lt[U*4+1]=C[1],lt[U*4+2]=C[2],lt[U*4+3]=i*rn()}}let r=h+t;return nt=t>0?[-Math.sin(r),Math.cos(r)]:[Math.sin(r),-Math.cos(r)],b=o.slice(),z=ft(o),{r0:m,r1:i}}function Tt(s,n,t,o){let[e,c]=S,l=Math.atan2(b[c]-n,b[e]-s),a=Math.atan2(t[c]-n,t[e]-s);if(Math.hypot(t[e]-b[e],t[c]-b[c])<1e-4)return o?2*Math.PI:-2*Math.PI;let u=a-l;if(o)for(;u<=1e-12;)u+=2*Math.PI;else for(;u>=-1e-12;)u-=2*Math.PI;return u}function ht(s){return s.match(/"[^"]*"|\\S+/g)||[]}function V(s,n){let t={abs:[null,null,null],inc:[null,null,null],M:[]};for(let o=0;o<s.length;o++){let e=s[o];try{Bn.test(e)&&o+1<s.length&&/^[+-]?[\\d.Q(]/.test(s[o+1])&&(e+=s[++o]);let c;if(c=/^(I?)([XYZ])(.+)$/.exec(e)){(c[1]?t.inc:t.abs)[wt[c[2]]]=D(c[3]);continue}if(c=/^(I?)(PA|PR)(.+)$/.exec(e)){t[(c[1]?"i":"")+c[2].toLowerCase()]=D(c[3]);continue}if(c=/^DR([+-])$/.exec(e)){t.dr=c[1]==="+"?1:-1;continue}if(c=/^R([0LR])$/.exec(e)){t.comp="R"+c[1];continue}if(c=/^R(.+)$/.exec(e)){t.r=D(c[1]);continue}if(e==="FMAX"){t.fmax=!0;continue}if(e==="FAUTO"){t.fauto=!0;continue}if(c=/^F([UZ]?)(.+)$/.exec(e)){t.f=D(c[2]),t.fmode=c[1];continue}if(c=/^M(\\d+)$/.exec(e)){t.M.push(+c[1]);continue}if(e==="MB"&&s[o+1]==="MAX"){t.mbmax=!0,o++;continue}if(e==="MBMAX"){t.mbmax=!0;continue}if(c=/^MB(.+)$/.exec(e)){t.mb=D(c[1]);continue}if(c=/^LEN(.+)$/.exec(e)){t.len=D(c[1]);continue}if(c=/^CCA(.+)$/.exec(e)){t.cca=D(c[1]);continue}if(c=/^CC([XYZ])(.+)$/.exec(e)){(t.cc||(t.cc=[null,null,null]))[wt[c[1]]]=D(c[2]);continue}if(c=/^S(.+)$/.exec(e)){t.s=D(c[1]);continue}if(/^I?[ABCUVW][+-]/.test(e)){t.rotary=!0;continue}}catch(c){y(n,"Nelze vyhodnotit \\u201E"+e+"\\u201C: "+c.message)}}return t}function mt(s){let n=b.slice();for(let t=0;t<3;t++)s.abs[t]!=null&&(n[t]=s.abs[t]),s.inc[t]!=null&&(n[t]+=s.inc[t]);return n}function It(s){for(let n=0;n<3;n++)(s.abs[n]!=null||s.inc[n]!=null)&&(v[n]=!0)}function Bt(s){s.f!=null?(gt=s.f,Wt=s.fmode||""):s.fauto&&Vt!=null&&(gt=Vt,Wt=""),s.comp&&(yt=s.comp)}function un(){let s=S[2];return(O?Math.max(O.max[s],O.min[s]):Math.max(0,isFinite(vt)?vt:0))+st}function pt(s,n){let t=Object.assign({},s.p,n||{});return(o,e=0)=>t[o]!==void 0?t[o]:L.has("Q"+o)?L.get("Q"+o):e}function H(s,n,t){let o=[0,0,0];return o[S[0]]=s,o[S[1]]=n,o[S[2]]=t,o}function $t(s,n){if(s.length<2)return;let t=[];for(let o of s){let e=ft(o);t.push(e[0],e[1],e[2])}bt(n,t)}function hn(s,n,t,o,e,c,l){let a=[],u=t/2,m=o/2,i=Math.max(0,Math.min(e||0,u,m)),h=Math.cos(c*F),f=Math.sin(c*F),r=[];if(i<1e-6)r.push([u,m],[-u,m],[-u,-m],[u,-m],[u,m]);else{let M=[[u-i,m-i,0],[-u+i,m-i,90],[-u+i,-m+i,180],[u-i,-m+i,270]];for(let[p,C,A]of M)for(let E=0;E<=6;E++){let x=(A+E*15)*F;r.push([p+i*Math.cos(x),C+i*Math.sin(x)])}r.push(r[0])}for(let[M,p]of r)a.push(H(s+M*h-p*f,n+M*f+p*h,l));return a}function mn(s,n,t,o){let e=[],c=Math.max(24,Math.ceil(72));for(let l=0;l<=c;l++){let a=l/c*2*Math.PI;e.push(H(s+t*Math.cos(a),n+t*Math.sin(a),o))}return e}function Yt(s,n={}){let t=pt(s,n.extra),[o,e,c]=S,l=b[o],a=b[e],u=n.surface!=null?n.surface:t(203,0),m=Math.abs(t(200,2)),i=u+m,h=u+Math.max(t(204,0),m),f=t(201,0),r=u+f,M=n.retract==="setup"?i:h,p=s.num,C=W()||v[o]&&v[e],A=v[c];v[c]=!0,A||(b=H(l,a,h),z=ft(b));let E=(x,N)=>q(H(l,a,x),N,C);if(E(i,0),p>=200&&p<=209&&p!==208||p===240||p===241){let x=r;p===240&&t(343,0)===1&&(x=u-Math.abs(t(344,0))/2),E(x,3),E(i,0)}else if(p===208){let x=Math.abs(t(335,0))/2,N=Math.abs(t(334,.5))||.5;if(x>1e-6&&C){let K=[H(l,a,i)],_=i,$=Math.min(2e3,Math.ceil((i-r)/N)),J=48;K.push(H(l+x,a,i));for(let Q=1;Q<=$*J;Q++){let ut=Q/J*2*Math.PI;_=Math.max(r,i-Q/J*N),K.push(H(l+x*Math.cos(ut),a+x*Math.sin(ut),_))}for(let Q=1;Q<=J;Q++){let ut=Q/J*2*Math.PI;K.push(H(l+x*Math.cos(ut),a+x*Math.sin(ut),r))}K.push(H(l,a,r)),$t(K,3),b=H(l,a,r),z=ft(b)}else E(r,3);E(i,0)}else if(p===251||p===256||p===253||p===252||p===257){let x,N;if(p===252||p===257){let K=Math.abs(t(223,0))/2;x=mn(l,a,K,u),N=mn(l,a,K,r)}else{let K=Math.abs(t(218,0)),_=Math.abs(t(219,0)),$=p===253?Math.min(K,_)/2:t(220,0);x=hn(l,a,K,_,$,t(224,0),u),N=hn(l,a,K,_,$,t(224,0),r)}if(C){$t(N,3),$t(x,3);let K=Math.max(1,Math.floor(x.length/4));for(let _=0;_<x.length-1;_+=K)$t([x[_],N[_]],3)}E(r,3),E(i,0)}else if(p>=20&&p<=25||p>=270&&p<=276){let x=Z.sl?pt(Z.sl):t,N=x(1,f)||f,K=x(5,u);Cn(K+N),E(i,0)}else y(s.bi,"Cyklus "+p+" se zobrazuje jen jako poloha vol\\xE1n\\xED.","cyc-"+p),E(u,3),E(i,0);M>i+1e-9&&E(M,0)}function Cn(s){let n=Z.contour;if(!n.length){y(rt,"SL cyklus bez definice obrysu (CYCL DEF 14 / CONTOUR DEF).","sl-nocontour");return}let t={ppos:b.slice(),wpos:z.slice(),known:v.slice(),lastTan:nt,pole:T,lastSeg:U,curBlock:rt,feed:gt,comp:yt};for(let o of n){let e=ot.get(String(o));if(e===void 0){y(rt,"Obrys LBL "+o+" nebyl nalezen.");continue}B={c:s,penUp:!0},v[0]=v[1]=v[2]=!0,b[S[2]]=s,z=ft(b),pn(e+1,!0),B=null}b=t.ppos,z=t.wpos,v.splice(0,3,...t.known),nt=t.lastTan,T=t.pole,U=t.lastSeg,rt=t.curBlock,gt=t.feed,yt=t.comp,X=null}function Jt(s,n,t){let[o,e,c]=S;v[c]||(v[c]=!0,b[c]=t,z=ft(b)),b[c]<t-1e-9&&q(H(b[o],b[e],t),0,W());let l=W();v[o]=v[e]=!0,q(H(s,n,b[c]),0,l)}function Nt(s,n={}){let t=Z.mach;if(!t){y(s,"Vol\\xE1n\\xED cyklu bez definice CYCL DEF.");return}if(t.num>=20&&t.num<=25||t.num>=270){Yt(t,n);return}Yt(t,n)}function xn(s,n){let t=Z.mach;if(!t){y(n,"Cyklus "+s.num+": chyb\\xED p\\u0159edchoz\\xED obr\\xE1b\\u011Bc\\xED cyklus.");return}let o=pt(s),e=o(203,0),c=Math.abs(o(200,2)),l=Math.max(o(204,0),c),a=e+(o(301,0)===1?l:c),u=[];if(s.num===220){let i=o(216,0),h=o(217,0),f=o(244,0)/2,r=Math.max(1,Math.round(o(241,1))),M=o(245,0),p=o(246,360),C=o(247,0);C||(C=Math.abs(Math.abs(p-M)%360)<1e-9?360/r:(p-M)/Math.max(1,r-1));for(let A=0;A<r;A++){let E=(M+A*C)*F;u.push([i+f*Math.cos(E),h+f*Math.sin(E)])}}else{let i=o(225,0),h=o(226,0),f=o(237,0),r=o(238,0),M=Math.max(1,Math.round(o(242,1))),p=Math.max(1,Math.round(o(243,1))),C=o(224,0)*F,A=Math.cos(C),E=Math.sin(C);for(let x=0;x<p;x++)for(let N=0;N<M;N++){let _=(x%2?M-1-N:N)*f,$=x*r;u.push([i+_*A-$*E,h+_*E+$*A])}}let m={200:c,203:e,204:o(204,0)};u.forEach(([i,h],f)=>{Jt(i,h,a),Yt(t,{extra:m,retract:f===u.length-1||o(301,0)===1?"clr2":"setup"})})}function gn(s,n){let t=Z.pattern;if(!t.length){y(s,"CYCL CALL PAT bez PATTERN DEF.");return}let o=Z.mach;if(!o){y(s,"CYCL CALL PAT bez definice cyklu.");return}let e=pt(o),c=e(203,0)+Math.max(e(204,0),Math.abs(e(200,2)));t.forEach((l,a)=>{Jt(l[0],l[1],Math.max(c,l[2]+Math.abs(e(200,2)))),Yt(o,{surface:l[2]+e(203,0),retract:(a===t.length-1,"clr2")})})}function Rn(s,n){let t=[],[o,e,c]=S,l=b.slice(),a=/(POS|CIRC|ROW)\\d+\\s*\\(([^)]*)\\)/g,u;for(;u=a.exec(s);){let m=V(ht(u[2].replace(/\\bD\\s*(?=[+-]?\\d)/,"D").replace(/\\b(NUM|START|END|ROT)\\s+/g,"$1")),n),i=(h,f)=>{let r=h.exec(u[2]);return r?D(r[1]):f};if(u[1]==="POS"){let h=l.slice();for(let f=0;f<3;f++)m.abs[f]!=null&&(h[f]=m.abs[f]),m.inc[f]!=null&&(h[f]+=m.inc[f]);t.push([h[o],h[e],m.abs[c]!=null?m.abs[c]:0]),l=h}else if(u[1]==="CIRC"){let h=m.abs[o]??0,f=m.abs[e]??0,r=m.abs[c]??0,M=i(/\\bD\\s*([+-]?[\\d.]+)/,0),p=i(/START\\s*([+-]?[\\d.]+)/,0),C=Math.round(i(/NUM\\s*([+-]?[\\d.]+)/,1)),A=i(/END\\s*([+-]?[\\d.]+)/,null),E=A==null||Math.abs(A-p)%360<1e-9?360/C:(A-p)/Math.max(1,C-1);for(let x=0;x<C;x++){let N=(p+x*E)*F;t.push([h+M/2*Math.cos(N),f+M/2*Math.sin(N),r])}}else{let h=m.abs[o]??0,f=m.abs[e]??0,r=m.abs[c]??0,M=i(/\\bD\\s*([+-]?[\\d.]+)/,0),p=Math.round(i(/NUM\\s*([+-]?[\\d.]+)/,1)),C=i(/ROT\\s*([+-]?[\\d.]+)/,0)*F;for(let A=0;A<p;A++)t.push([h+A*M*Math.cos(C),f+A*M*Math.sin(C),r])}}return/FRAME|PAT\\d|PATTERN DEF.*\\bPAT/.test(s)&&y(n,"PATTERN DEF: podporov\\xE1ny jsou POS, CIRC a ROW.","patdef"),t}function An(s,n){let t=/^CYCL DEF (\\d+)\\.(\\d+)\\s*(.*)$/.exec(s);if(t){let u=+t[1],m=+t[2],i=t[3];if(m===0){u===8&&(P._mirrorPending=!0);return}let h=ht(i);switch(u){case 7:{if(/#/.test(i)){y(n,"Posunut\\xED nulov\\xE9ho bodu z tabulky (#) nelze zobrazit.","dtab");return}let f=V(h,n);for(let r=0;r<3;r++)f.abs[r]!=null&&(P.shift[r]=f.abs[r]),f.inc[r]!=null&&(P.shift[r]+=f.inc[r]);dt();return}case 8:{let f=h.filter(r=>/^[XYZ]$/.test(r));P.mirror=[1,1,1];for(let r of f)P.mirror[wt[r]]=-1;dt();return}case 10:{let f=/(I?)ROT\\s*([^\\s]+)/.exec(i);if(f){let r=D(f[2]);P.rot=f[1]?P.rot+r:r,dt()}return}case 11:{let f=/SCL\\s*([^\\s]+)/.exec(i);if(f){let r=D(f[1]);P.scale=[r,r,r],dt()}return}case 26:{let f=V(h,n);for(let r=0;r<3;r++)f.abs[r]!=null&&(P.scale[r]=f.abs[r]);dt();return}case 14:{Z.contour=(i.match(/\\d+/g)||[]).map(String);return}case 9:case 13:case 32:return;case 19:y(n,"Cyklus 19 (naklopen\\xED roviny) nen\\xED u 3os\\xE9ho zobrazen\\xED podporov\\xE1n.","c19");return;default:y(n,"Star\\xFD cyklus "+u+" se nezobrazuje.","old-"+u);return}}if(t=/^CYCL DEF (\\d+)\\b/.exec(s),!t)return;let o=+t[1],e={},c=/\\bQ(\\d+)\\s*=\\s*([^\\s]+)/g,l;for(;l=c.exec(s);)try{let u=D(l[2]);e[+l[1]]=u,L.set("Q"+l[1],u)}catch(u){y(n,"Q"+l[1]+": "+u.message)}let a={num:o,p:e,bi:n};if(o===220||o===221){xn(a,n);return}if(o===20){Z.sl=a;return}[9,13,32,247,248,7,8,10,11,26].includes(o)||(Z.mach=a)}function En(s,n){let t=s.replace(/^CYCL CALL\\s*/,""),o=V(ht(t.replace(/^(PAT|POS)\\s*/,"")),n);if(Bt(o),/^PAT/.test(t))return gn(n),o;if(/^POS/.test(t)){let[e,c,l]=S,a=mt(o),u=o.abs[l]!=null?o.abs[l]:o.inc[l]!=null?a[l]:null,m=Z.mach,i=m?pt(m)(203,0)+Math.max(pt(m)(204,0),Math.abs(pt(m)(200,2))):b[l];return Jt(a[e],a[c],Math.max(b[l],(u??0)+(m?Math.abs(pt(m)(200,2)):0),i)),Nt(n,{surface:u}),o}return Nt(n),o}function pn(s,n){let t=[],o=new Map,e=s;for(;e<R.length&&!_t;){if(++ln>w){y(e,"P\\u0159ekro\\u010Den limit krok\\u016F (nekone\\u010Dn\\xE1 smy\\u010Dka?). Zobrazen\\xED bylo zastaveno."),_t=!0;break}if(Xt){_t=!0;break}let c=R[e],l=c.code,a=e+1;if(rt=e,!l||l[0]==="*"){e=a;continue}let u=ht(l),m=u[0],i=null,h=null;try{if(m==="L"||m==="LP"||m==="C"||m==="CR"||m==="CT"||m==="CP"||m==="CC")i=V(u.slice(1),e),yn(m,i,e),h=i;else if(m==="RND"||m==="CHF"){i=V(u.slice(1),e);let r=i.r;if(m==="CHF"){let M=u.find((p,C)=>C>0&&/^[+-]?[\\d.]|^Q/.test(p));r=M?D(M):0}r!=null&&r>0&&!(B!=null&&B.penUp)&&(X={type:m,v:r,bi:e}),i.f!=null}else if(m==="APPR"||m==="DEP")i=V(u.slice(2),e),Pn(m,u[1]||"",i,e),h=i;else if(/^F(L|LT|C|CT|POL|SELECT|LCT)$/.test(m))i=V(u.slice(1),e),Tn(m,i,e),h=i;else if(m==="LBL"){if(/^LBL\\s*"?0"?$/.test(l)){if(t.length){let r=t[t.length-1];r.remain>0?(r.remain--,a=r.target+1):(t.pop(),a=r.ret)}else if(n)return"ret"}}else if(/^CALL LBL/.test(l)){let r=/^CALL LBL\\s*"?([^"\\s]+)"?(?:\\s+REP\\s*(\\d+))?/.exec(l),M=r?ot.get(r[1]):void 0;if(M===void 0)y(e,"N\\xE1v\\u011B\\u0161t\\xED LBL "+(r?r[1]:"?")+" nenalezeno.");else{let p=r[2]!=null?+r[2]:null;if(p!=null&&M<e){let C=o.has(e)?o.get(e):p;C>0?(o.set(e,C-1),a=M+1):o.delete(e)}else{if(t.length>60){y(e,"P\\u0159\\xEDli\\u0161 hlubok\\xE9 vno\\u0159en\\xED podprogram\\u016F."),_t=!0;break}t.push({ret:e+1,target:M,remain:p||0}),a=M+1}}}else if(/^CALL PGM/.test(l))y(e,"Vol\\xE1n\\xED extern\\xEDho programu (CALL PGM) se nezobrazuje.","callpgm-"+l);else if(/^FN\\s*\\d+/.test(l)){let r=In(l,e);r!=null&&(a=r)}else if(/^Q[LR]?\\d+\\s*=/.test(l)){let r=/^(Q[LR]?\\d+)\\s*=\\s*(.*)$/.exec(l);L.set(r[1],St(r[2],I))}else if(/^IF\\s/.test(l)){let r=Mn(l,e);r!=null&&(a=r)}else if(/^TOOL CALL/.test(l))Nn(l,e);else if(!/^TOOL DEF/.test(l))if(/^BLK FORM/.test(l))kn(l,e);else if(/^CYCL DEF/.test(l))An(l,e);else if(/^CYCL CALL/.test(l))h=En(l,e);else if(/^PATTERN DEF/.test(l))Z.pattern=Rn(l,e);else if(/^CONTOUR DEF/.test(l))Z.contour=(l.match(/LBL\\s*"?(\\w+)"?/g)||[]).map(r=>r.replace(/LBL\\s*"?/,"").replace(/"/g,""));else if(/^BEGIN PGM/.test(l)){let r=/^BEGIN PGM\\s+(\\S+)\\s*(MM|INCH)?/.exec(l);r&&(cn=c.src.split(/\\s+/)[2]||r[1],r[2]&&(on=r[2]))}else if(/^END PGM/.test(l)){if(!n&&!t.length)return"end"}else if(/^TRANS DATUM/.test(l)){if(/RESET/.test(l))P.shift=[0,0,0];else if(/TABLE/.test(l))y(e,"TRANS DATUM TABLE nelze zobrazit.","tdt");else{let r=V(ht(l.replace(/^TRANS DATUM\\s*(AXIS)?/,"")),e);for(let M=0;M<3;M++)r.abs[M]!=null&&(P.shift[M]=r.abs[M]),r.inc[M]!=null&&(P.shift[M]+=r.inc[M])}dt()}else/^PLANE/.test(l)?/^PLANE RESET/.test(l)||y(e,"Funkce PLANE (naklopen\\xED) nen\\xED u 3os\\xE9ho zobrazen\\xED podporov\\xE1na.","plane"):/^(STOP|M\\d+)/.test(l)?h=V(u,e):/^SEL (PATTERN|CONTOUR|PGM|TABLE)/.test(l)?y(e,l.split(" ").slice(0,2).join(" ")+" (extern\\xED soubor) se nezobrazuje.","sel-"+u[1]):$n.test(l)||y(e,"Nezn\\xE1m\\xFD blok \\u201E"+m+"\\u201C \\u2013 p\\u0159esko\\u010Den.","unk-"+m)}catch(r){y(e,"Chyba: "+r.message)}let f=h?h.M:[];if(f.includes(99)?(qt=!1,Nt(e)):f.includes(89)?(qt=!0,Nt(e)):qt&&m==="L"&&i&&(i.abs.some(r=>r!=null)||i.inc.some(r=>r!=null))&&Nt(e),(f.includes(2)||f.includes(30))&&!n&&!t.length)return"end";e=a}return"eof"}function yn(s,n,t){Bt(n);let o=n.fmax?0:1,[e,c,l]=S;if(s==="CC"){let i=mt(n);T=[i[e],i[c]];return}if(s==="L"){if(n.M.includes(91)||n.M.includes(92)){let h=W();if(n.abs[l]!=null||n.inc[l]!=null){let f=z.slice();f[l]=un(),v[l]=!0,h?fn(f,0):(z=f,b=Ht(f))}return}let i=W();if(It(n),q(mt(n),o,i),n.M.includes(140)){let h=z.slice();h[l]=n.mb!=null&&!n.mbmax?h[l]+n.mb:Math.max(h[l],un()),fn(h,0)}return}if(s==="LP"){T||(y(t,"LP bez p\\xF3lu CC.","lp-nopole"),T=[0,0]);let i=Math.hypot(b[e]-T[0],b[c]-T[1]),h=Math.atan2(b[c]-T[1],b[e]-T[0])/F,f=n.pr!=null?n.pr:i+(n.ipr||0),r=n.pa!=null?n.pa:h+(n.ipa||0),M=b.slice();M[e]=T[0]+f*Math.cos(r*F),M[c]=T[1]+f*Math.sin(r*F),n.abs[l]!=null&&(M[l]=n.abs[l]),n.inc[l]!=null&&(M[l]+=n.inc[l]);let p=W();v[e]=v[c]=!0,q(M,o,p);return}let a=mt(n),u=W();It(n),n.dr&&(Ot=n.dr);let m=(n.dr||Ot)>0;if(s==="C"){if(!T){y(t,"Kruh C bez st\\u0159edu CC."),q(a,o,u);return}let i=Tt(T[0],T[1],a,m),{r0:h,r1:f}=Rt(T[0],T[1],i,a,o,u);Math.abs(h-f)>.01&&!B&&y(t,"Rozd\\xEDl polom\\u011Br\\u016F oblouku "+Math.abs(h-f).toFixed(3)+" (start R"+h.toFixed(3)+", konec R"+f.toFixed(3)+").");return}if(s==="CR"){let i=n.r;if(i==null){y(t,"CR bez polom\\u011Bru R."),q(a,o,u);return}let h=b[e],f=b[c],r=a[e],M=a[c],p=r-h,C=M-f,A=Math.hypot(p,C);if(A<1e-9){y(t,"CR: koncov\\xFD bod je shodn\\xFD se startem.");return}let E=Math.abs(i),x=E*E-A*A/4;x<0&&(x<-1e-4*Math.max(1,E*E)&&y(t,"CR: polom\\u011Br R"+E+" je men\\u0161\\xED ne\\u017E polovina t\\u011Btivy ("+(A/2).toFixed(3)+")."),x=0);let N=Math.sqrt(x),K=-C/A,_=p/A,$=i>0===m?1:-1,J=(h+r)/2+$*N*K,Q=(f+M)/2+$*N*_;T=T,Rt(J,Q,Tt(J,Q,a,m),a,o,u);return}if(s==="CT"){if(!nt){y(t,"CT bez p\\u0159edchoz\\xEDho prvku \\u2013 zobrazeno jako p\\u0159\\xEDmka."),q(a,o,u);return}let i=a[e]-b[e],h=a[c]-b[c],f=-nt[1],r=nt[0],M=2*(f*i+r*h);if(Math.abs(M)<1e-9){q(a,o,u);return}let p=(i*i+h*h)/M,C=b[e]+f*p,A=b[c]+r*p;Rt(C,A,Tt(C,A,a,p>0),a,o,u);return}if(s==="CP"){if(!T){y(t,"CP bez p\\xF3lu CC.");return}let i=Math.atan2(b[c]-T[1],b[e]-T[0]),h=Math.hypot(b[e]-T[0],b[c]-T[1]),f;if(n.ipa!=null)f=n.ipa*F,n.dr&&Math.sign(f)!==n.dr&&(f=Math.abs(f)*n.dr);else{let M=(n.pa??0)*F,p=b.slice();p[e]=T[0]+h*Math.cos(M),p[c]=T[1]+h*Math.sin(M),f=Tt(T[0],T[1],p,m)}let r=b.slice();r[e]=T[0]+h*Math.cos(i+f),r[c]=T[1]+h*Math.sin(i+f),n.abs[l]!=null&&(r[l]=n.abs[l]),n.inc[l]!=null&&(r[l]=b[l]+n.inc[l]),Rt(T[0],T[1],f,r,o,u)}}function Pn(s,n,t,o){Bt(t);let e=t.fmax?0:1,[c,l]=S,a=W(),u=t.abs[c]!=null||t.abs[l]!=null||t.inc[c]!=null||t.inc[l]!=null;if(s==="APPR"||u){It(t),q(mt(t),e,a),s==="APPR"&&y(o,"APPR je zobrazeno zjednodu\\u0161en\\u011B (p\\u0159\\xEDmka do startovn\\xEDho bodu).","appr");return}if(!nt)return;let m=yt==="RR"?-1:1,i=[-nt[1]*m,nt[0]*m];if(n==="LT"||n==="LN"){let h=Math.abs(t.len??0),f=n==="LT"?nt:i,r=b.slice();r[c]+=f[0]*h,r[l]+=f[1]*h,t.abs[S[2]]!=null&&(r[S[2]]=t.abs[S[2]]),q(r,e,a)}else if(n==="CT"){let h=Math.abs(t.r??0),f=(t.cca??90)*F;if(h<1e-9)return;let r=b[c]+i[0]*h,M=b[l]+i[1]*h,p=f*m,C=Math.atan2(b[l]-M,b[c]-r),A=b.slice();A[c]=r+h*Math.cos(C+p),A[l]=M+h*Math.sin(C+p),Rt(r,M,p,A,e,a)}yt="R0"}function Tn(s,n,t){Bt(n);let o=n.fmax?0:1,[e,c]=S;if(s==="FPOL"){let a=mt(n);T=[a[e],a[c]];return}let l=(n.abs[e]!=null||n.inc[e]!=null)&&(n.abs[c]!=null||n.inc[c]!=null);if((s==="FL"||s==="FLT")&&l){let a=W();It(n),q(mt(n),o,a);return}if((s==="FC"||s==="FCT")&&l&&n.cc&&n.cc[e]!=null&&n.cc[c]!=null){let a=mt(n),u=W();It(n),n.dr&&(Ot=n.dr),Rt(n.cc[e],n.cc[c],Tt(n.cc[e],n.cc[c],a,(n.dr||Ot)>0),a,o,u);return}y(t,"Voln\\xE9 programov\\xE1n\\xED obrysu (FK) je podporov\\xE1no jen p\\u0159i \\xFApln\\u011B zadan\\xFDch bodech.","fk")}function In(s,n){let t=/^FN\\s*(\\d+)\\s*:?\\s*(.*)$/.exec(s);if(!t)return null;let o=+t[1],e=t[2];if(o<=8||o===13){let c=/^(Q[LR]?\\d+)\\s*=\\s*(.*)$/.exec(e);return c&&L.set(c[1],St(c[2],I)),null}if(o>=9&&o<=12)return Mn(e,n);if(o===14)return y(n,"FN 14: chybov\\xE9 hl\\xE1\\u0161en\\xED programu."),null;if(o===18){let c=/(Q[LR]?\\d+)\\s*=/.exec(e);return c&&L.set(c[1],0),y(n,"FN 18 SYSREAD \\u2013 syst\\xE9mov\\xE1 data nejsou k dispozici, pou\\u017Eita 0.","fn18"),null}return null}function Mn(s,n){let t=/IF\\s+(.+?)\\s+(EQU|EQ|NE|GT|LT)\\s+(.+?)\\s+GOTO\\s+(?:LBL\\s*)?"?([^"\\s]+)"?/.exec(s);if(!t)return y(n,"Nerozpoznan\\xE1 podm\\xEDnka."),null;let o=St(t[1],I),e=St(t[3],I),c=1e-9;if(!(t[2]==="EQU"||t[2]==="EQ"?Math.abs(o-e)<c:t[2]==="NE"?Math.abs(o-e)>=c:t[2]==="GT"?o>e:o<e))return null;let a=ot.get(t[4]);return a===void 0?(y(n,"N\\xE1v\\u011B\\u0161t\\xED LBL "+t[4]+" nenalezeno."),null):a+1}function Nn(s,n){let t=ht(s.replace(/^TOOL CALL\\s*/,"")),o=null,e=null,c=null,l=V(t.filter(a=>!/^[XYZ]$/.test(a)&&!/^"/.test(a)&&!/^D[LR]/.test(a)),n);for(let a of t)/^"/.test(a)?e=a.replace(/"/g,""):/^\\d+(\\.\\d+)?$/.test(a)&&o==null&&e==null&&c==null?o=a:/^Q[LR]?\\d+$/.test(a)&&o==null?o=String(I(a)):/^[XYZ]$/.test(a)&&(c=a);if(c&&c!==Zt&&(Zt=c,S=tn[c],dt()),l.f!=null&&(Vt=l.f),o!=null||e!=null){let a=e??o;Mt.push({id:a,s:l.s??null,f:l.f??null,axis:Zt,block:n,line:R[n].start}),Pt=Mt.length-1}else Pt>=0&&l.s!=null&&(Mt[Pt].s=Mt[Pt].s??l.s)}function kn(s,n){let t=/^BLK FORM 0\\.1\\s+([XYZ])\\s*(.*)$/.exec(s);if(t){let o=V(ht(t[2]),n),e=[0,0,0];for(let c=0;c<3;c++)o.abs[c]!=null&&(e[c]=o.abs[c]);O={type:"box",axis:t[1],min:e,max:e.slice(),block:n};return}if(t=/^BLK FORM 0\\.2\\s*(.*)$/.exec(s),t&&O&&O.type==="box"){let o=V(ht(t[1]),n);for(let e=0;e<3;e++)o.abs[e]!=null&&(O.max[e]=o.abs[e]),o.inc[e]!=null&&(O.max[e]=O.min[e]+o.inc[e]);for(let e=0;e<3;e++)if(O.min[e]>O.max[e]){let c=O.min[e];O.min[e]=O.max[e],O.max[e]=c}return}if(t=/^BLK FORM CYLINDER\\s+([XYZ])\\s*(.*)$/.exec(s),t){let o=/\\bR\\s*([+-]?[\\d.]+)/.exec(t[2]),e=/\\bL\\s*([+-]?[\\d.]+)/.exec(t[2]),c=/DIST\\s*([+-]?[\\d.]+)/.exec(t[2]),l=/RI\\s*([+-]?[\\d.]+)/.exec(t[2]),a=o?Math.abs(+o[1]):0,u=e?Math.abs(+e[1]):0,m=c?+c[1]:0,i=tn[t[1]],h=[0,0,0],f=[0,0,0];h[i[0]]=-a,f[i[0]]=a,h[i[1]]=-a,f[i[1]]=a,h[i[2]]=m-u,f[i[2]]=m,O={type:"cyl",axis:t[1],r:a,ri:l?Math.abs(+l[1]):0,min:h,max:f,block:n}}}pn(0,!1);let at=Float32Array.from(ct),Ut=Ct.length,j={min:[1/0,1/0,1/0],max:[-1/0,-1/0,-1/0]};for(let s=0;s<at.length;s+=3)for(let n=0;n<3;n++){let t=at[s+n];t<j.min[n]&&(j.min[n]=t),t>j.max[n]&&(j.max[n]=t)}let Dn={min:j.min.slice(),max:j.max.slice()};if(O)for(let s=0;s<3;s++)j.min[s]=Math.min(j.min[s],O.min[s]),j.max[s]=Math.max(j.max[s],O.max[s]);isFinite(j.min[0])||(j.min=[-50,-50,-50],j.max=[50,50,50]);let kt={rapidLen:0,feedLen:0,feedTime:0,rapidTime:0,segments:Ut,points:at.length/3,steps:ln},Dt=new Float32Array(Ut);for(let s=0;s<Ut;s++){let n=0,t=Ct[s]*3,o=Kt[s];for(let e=1;e<o;e++){let c=t+(e-1)*3,l=t+e*3;n+=Math.hypot(at[l]-at[c],at[l+1]-at[c+1],at[l+2]-at[c+2])}Dt[s]=n,Et[s]===0?(kt.rapidLen+=n,kt.rapidTime+=n/tt):(kt.feedLen+=n,xt[s]>0&&(kt.feedTime+=n/xt[s]))}for(let s of Mt)s.len=0,s.time=0;for(let s=0;s<Ut;s++){let n=Mt[Qt[s]];n&&(n.len+=Dt[s],Et[s]===0?n.time+=Dt[s]/tt:xt[s]>0&&(n.time+=Dt[s]/xt[s]))}return{lineCount:Y.length,blockStart:Int32Array.from(R.map(s=>s.start)),blockEnd:Int32Array.from(R.map(s=>s.end)),blockNum:Int32Array.from(R.map(s=>s.num==null?-1:s.num)),lineToBlock:G,pts:at,segStart:Uint32Array.from(Ct),segLen:Uint32Array.from(Kt),segKind:Uint8Array.from(Et),segBlock:Int32Array.from(en),segTool:Int16Array.from(Qt),segFeed:Float32Array.from(xt),segArc:Float32Array.from(lt),segLength:Dt,tools:Mt,stock:O,warnings:Gt,bounds:j,pathBounds:Dn,stats:kt,units:on,pgmName:cn,ms:Date.now()-k}}self.onmessage=d=>{let{id:g,text:k,opts:Y}=d.data,R;try{R=nn(k,Y)}catch(w){R=nn("",Y),R.warnings.push({block:0,line:0,msg:"Intern\\xED chyba interpretu: "+w.message})}let G=[R.pts,R.segStart,R.segLen,R.segKind,R.segBlock,R.segTool,R.segFeed,R.segArc,R.segLength,R.lineToBlock,R.blockStart,R.blockEnd,R.blockNum].map(w=>w.buffer);self.postMessage({id:g,result:R},G)};})();
 `],{type:"text/javascript"}));nn=new Worker(n),nn.onmessage=t=>{t.data.id===Ja&&zd(t.data.result)},nn.onerror=()=>{nn=null,Hs()}}catch{nn=null}function Td(){return{rapidRate:+X.rapidRate||1e4}}function Hs(){let n=++Ja,t=ih();$("#st-parse").textContent="po\u010D\xEDt\xE1m\u2026",nn?nn.postMessage({id:n,text:t,opts:Td()}):setTimeout(()=>{n===Ja&&zd(md(t,Td()))},0)}function zd(n){window.__kvLast=n;try{window.dispatchEvent(new CustomEvent("kv:parsed",{detail:n}))}catch(e){}let t=yo;yo=!0,U=n,Mt.setData(n,t);let e=n.segStart.length,i=$("#sim");i.max=e,!ui&&(Hn||+i.value>e)&&(i.value=e,Mt.setSim(-1)),Q1(),Ve>=n.blockStart.length&&(Ve=-1),Mt.setHighlightBlock(Ve),pt.dispatch({effects:Id.of([...new Set(n.warnings.map(r=>r.line+1))])}),G1(),Co(),ab(),$("#st-parse").textContent=`${n.blockStart.length} blok\u016F \xB7 ${e} drah \xB7 ${n.ms} ms`;let s=$("#st-warn");s.textContent=n.warnings.length?`\u26A0 ${n.warnings.length} varov\xE1n\xED`:"\u2713 bez varov\xE1n\xED",s.classList.toggle("bad",n.warnings.length>0)}function G1(){let n=$("#tool-list");n.innerHTML=U.tools.length?U.tools.map((t,e)=>`<option value="${t.line}">${e+1}. T${ti(t.id)}${t.s!=null?" S"+t.s:""}${t.f!=null?" F"+t.f:""} \xB7 \u0159. ${t.line+1}</option>`).join(""):'<option value="">\u017E\xE1dn\xFD TOOL CALL</option>'}var ui=!1,Hn=!0,Kt=new Float64Array(1),Di=0,th=0,Dd=-1;function Q1(){let n=U.segStart.length;Kt=new Float64Array(n+1);for(let t=0;t<n;t++)Kt[t+1]=Kt[t]+U.segLength[t]}function rn(n,t){if(!U)return;let e=U.segStart.length;if(n=Math.max(0,Math.min(e,n)),$("#sim").value=n,Hn=n>=e&&!t,Mt.simFrac=t||0,Mt.setSim(Hn?-1:n),!e)return;if(Hn){Is(e-1);return}let i=Math.min(n,e-1),s=U.segBlock[i];if(s!==Dd&&(Dd=s,So(s,!1)),t){let r=Mt.partial(i,t);Is(i,r[r.length-1],Kt[i]+U.segLength[i]*t)}else Is(n>0?n-1:0,n>0?null:Z1(),n>0?Kt[n]:0)}var Z1=()=>{let n=U.segStart[0]*3;return[U.pts[n],U.pts[n+1],U.pts[n+2]]};function nh(){let n=$("#b-play");n.innerHTML=eh(ui?"pause":"play"),n.classList.toggle("on",ui)}function Kd(){!U||!U.segStart.length||(Hn&&(Di=0,rn(0)),ui=!0,nh(),th=performance.now(),requestAnimationFrame($d))}function ei(){ui=!1,nh()}function $d(n){if(!ui||!U)return;let t=Math.min(.1,(n-th)/1e3);th=n;let e=Kt[Kt.length-1]||1;if(Di+=t*e/30*X.simSpeed,Di>=e){rn(U.segStart.length),ei();return}let i=0,s=Kt.length-1;for(;i<s-1;){let o=i+s>>1;Kt[o]<=Di?i=o:s=o}let r=Kt[i+1]>Kt[i]?(Di-Kt[i])/(Kt[i+1]-Kt[i]):0;rn(i,r),requestAnimationFrame($d)}function Ed(n){ei();let t=Math.max(0,Math.min(U?U.segStart.length:0,+$("#sim").value+n));Di=Kt[t]||0,rn(t)}function J1(n){let t=n instanceof Uint8Array?n:new Uint8Array(n);t[0]===239&&t[1]===187&&t[2]===191&&(t=t.subarray(3));try{return{text:new TextDecoder("utf-8",{fatal:!0}).decode(t),enc:"utf-8"}}catch{return{text:new TextDecoder("windows-1250").decode(t),enc:"windows-1250"}}}var mo=null;function tb(n,t){if(t!=="windows-1250")return new TextEncoder().encode(n);if(!mo){mo=new Map;let i=new TextDecoder("windows-1250");for(let s=128;s<256;s++){let r=i.decode(new Uint8Array([s]));r!=="\uFFFD"&&mo.set(r,s)}}let e=new Uint8Array(n.length);for(let i=0;i<n.length;i++){let s=n.charCodeAt(i);e[i]=s<128?s:mo.get(n[i])??63}return e}var Ud=()=>tb(pt.state.doc.toJSON().join(gt.eol),gt.enc);function Ws(n,t,e={}){setTimeout(()=>window.dispatchEvent(new CustomEvent("kv:loaded")),0);let{text:i,enc:s}=J1(n);gt.name=t||"PROGRAM.H",gt.handle=e.handle||null,gt.enc=s,gt.eol=/\r\n/.test(i)?`\r
 `:/\n/.test(i)?`
@@ -2312,6 +2317,8 @@ const ICON={
   rotate:'<path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4h-4"/><path d="M9 14l3-5 3 5z"/>',
   mirror:'<path d="M12 3v18" stroke-dasharray="2 2"/><path d="M9 7 4 17h5zM15 7l5 10h-5z"/>',
   shift:'<path d="M4 15l4-5 4 5z"/><path d="M12 9l4-5 4 5z" stroke-dasharray="2 1.5"/><path d="M9 12h6l-2-2M15 12l-2 2"/>',
+  folder:'<path d="M3 6h6l2 2h10v11H3z"/><path d="M3 10h18"/>',
+  isohh:'<path d="M13 6h7v12h-7z"/><path d="M4 9h6M4 13h6M4 17h4"/><path d="M13 12h-3l1.5-1.5M10 12l1.5 1.5"/>',
   iso:'<path d="M4 6h7v12H4z"/><path d="M14 9h6M14 13h6M14 17h4"/><path d="M11 12h3l-1.5-1.5M14 12l-1.5 1.5"/>',
   calc:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8v3H8zM8 14h.01M12 14h.01M16 14h.01M8 17.5h.01M12 17.5h.01M16 17.5h.01" stroke-width="2.2"/>',
   stats:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
@@ -2909,6 +2916,162 @@ function dlgIso(){
   const run=()=>{ const o={dialect:d.q('#is-d').value, numbers:d.q('#is-n').checked}; LS.set('ce.iso',o); const r=hhToIso(text(),o); d.q('#is-out').value=r.text; d.q('#is-w').innerHTML= r.warn.length? `<b>Ke kontrole (${r.warn.length}):</b><br>`+r.warn.slice(0,30).map(esc).join('<br>')+(r.warn.length>30?'<br>…':'') : 'Bez varování.'; d.sum('Převod je pomůcka – před spuštěním na stroji vždy zkontroluj.'); };
   d.q('#is-d').onchange=run; d.q('#is-n').onchange=run; run();
 }
+/* ================================================================ ISO / Sinumerik → Heidenhain Klartext */
+function isoToHh(src, o){
+  o=o||{};
+  const L=src.replace(/\r\n?/g,'\n').split('\n'), out=[], warn=[];
+  const W=(i,m)=>warn.push(`ř. ${i+1}: ${m}`);
+  const f=v=>fmtNum(v,{dec:3,trim:true,sign:true});
+  const fu=v=>fmtNum(v,{dec:3,trim:true});
+  const cm=t=>'; '+deaccent(String(t)).replace(/[;~]/g,' ').replace(/\s+/g,' ').trim();
+  let name=(o.name||'PROGRAM').replace(/\.[^.]*$/,''), inch=false;
+  const pos=[0,0,0]; let abs=true, motion=null, comp='R0', compOut=null, feed=null, lastF=null, plane=17;
+  let tool=null, toolS=null, pendTool=false, spin=null, lastMove=-1, cyc=null, ended=false;
+  const pendM=[]; const bb={x0:Infinity,x1:-Infinity,y0:Infinity,y1:-Infinity,z0:Infinity,cut:false};
+  const emit=s=>{ out.push(s); return out.length-1; };
+  const isMove=s=>/^(L|C|CR|CP|CC)\b/.test(s);
+  function flushTool(){ if(!pendTool) return; let s='TOOL CALL '+(tool!=null? (/^\d+$/.test(tool)? tool : '"'+tool+'"')+' ' : '')+'Z'+(toolS!=null?' S'+fu(toolS):''); emit(s); pendTool=false; toolS=null; }
+  function addM(s){ if(pendM.length){ s+=' '+pendM.join(' '); pendM.length=0; } return s; }
+  function track(p,cut){ if(!cut) return; bb.cut=true; bb.x0=Math.min(bb.x0,p[0]); bb.x1=Math.max(bb.x1,p[0]); bb.y0=Math.min(bb.y0,p[1]); bb.y1=Math.max(bb.y1,p[1]); bb.z0=Math.min(bb.z0,p[2]); }
+  // první řádky: jméno programu
+  if(!o.force) for(const l of L.slice(0,6)){ let m;
+    if(m=/^\s*%_N_([A-Z0-9_]+?)_(MPF|SPF)/i.exec(l)) { name=m[1]; break; }
+    if(m=/^\s*O\d+\s*\(\s*([^)]+)\)/i.exec(l)) { name=m[1]; break; }
+    if(m=/^\s*%\s*([A-Z_][A-Z0-9_]*)\s*$/i.exec(l)) { name=m[1]; break; } }
+  name=deaccent(name).toUpperCase().replace(/[^A-Z0-9_-]+/g,'_').replace(/^_+|_+$/g,'')||'PROGRAM';
+  if(/\bG20\b|\bG70\b/.test(src.replace(/\([^)]*\)|;.*$/gm,''))) inch=true;
+  const hasM6=/\bM0?6\b/i.test(src.replace(/\([^)]*\)|;.*$/gm,''));
+  const NUM='[+-]?(?:\\d+\\.?\\d*|\\.\\d+)';
+  const RX=new RegExp('(CR|RND|CHR|CHF|TURN|[A-Z])\\s*(=)?\\s*(?:(AC|IC)\\s*\\(\\s*('+NUM+')\\s*\\)|('+NUM+'))','g');
+  for(let i=0;i<L.length;i++){
+    let raw=L[i]; let comment=[];
+    raw=raw.replace(/(?<![A-Z_]{2}|[A-Z_]{2}\d+)\(([^)]*)\)/gi,(m,t)=>{ if(t.trim()) comment.push(t.trim()); return ' '; });
+    const sc=raw.indexOf(';'); if(sc>=0){ const t=raw.slice(sc+1).trim(); if(t) comment.push(t); raw=raw.slice(0,sc); }
+    raw=raw.replace(/MSG\s*\(\s*"([^"]*)"\s*\)/i,(m,t)=>{ if(t.trim()) comment.push(t.trim()); return ' '; });
+    let s=raw.trim().toUpperCase();
+    s=s.replace(/^\/\s*/,''); // přeskočení bloku – ztrácí se
+    if(/^%|^O\d+\s*$|^\$/.test(s)){ if(comment.length) emit(cm(comment.join(' '))); continue; }
+    s=s.replace(/^N\d+\s*/,'');
+    if(/^[A-Z_][A-Z0-9_]*:\s*$/.test(s)){ emit(cm('ZNACKA '+s)); W(i,'návěští '+s+' – skoky převeď ručně (LBL)'); continue; }
+    const cmt= comment.length? ' '+cm(comment.join(' ')) : '';
+    if(!s){ if(comment.length) emit(cm(comment.join(' '))); continue; }
+    // nástroj se jménem T="..."
+    let tName=null; s=s.replace(/\bT\s*=\s*"([^"]+)"/,(m,t)=>{ tName=t; return ' '; });
+    // Fanuc ,R ,C
+    let rnd=null, chf=null; s=s.replace(/,\s*R\s*([+-]?(?:\d+\.?\d*|\.\d+))/,(m,v)=>{ rnd=+v; return ' '; }).replace(/,\s*C\s*([+-]?(?:\d+\.?\d*|\.\d+))/,(m,v)=>{ chf=+v; return ' '; });
+    if(/\b(CYCLE\d+|POCKET\d|SLOT\d|HOLES\d|MCALL|CALL|IF|GOTO[FB]?|DEF|REPEAT|WHILE|FOR|TRANS|ATRANS|ROT|AROT|MIRROR|SCALE|SUPA|TRAORI|CYCLE800|L\d+\s*P)\b|#|\bM98\b|\bM99\b/.test(s)){
+      emit(cm('NEPREVEDENO: '+L[i].trim())); W(i,'nepřevedeno – '+L[i].trim().slice(0,50)); continue; }
+    const w={G:[],M:[]}; let left=s.replace(RX,(m,ad,eq,acic,v1,v2)=>{ const v=+(v1!=null?v1:v2); if(ad==='G') w.G.push(v); else if(ad==='M') w.M.push(v); else { w[ad]=v; if(acic) w[ad+'_'+acic]=1; } return ' '; }).trim();
+    if(left){ emit(cm('NEPREVEDENO: '+L[i].trim())); W(i,'nerozpoznaný zápis „'+left.slice(0,20)+'“ – blok nepřeveden'); continue; }
+    if(tName!=null) w.T=tName;
+    // G kódy
+    let dwell=null, refRet=false, cycNew=null;
+    for(const g of w.G){
+      if(g===0||g===1||g===2||g===3) motion=g;
+      else if(g===90) abs=true; else if(g===91) abs=false;
+      else if(g===40) comp='R0'; else if(g===41) comp='RL'; else if(g===42) comp='RR';
+      else if(g===17) plane=17; else if(g===18||g===19){ plane=g; W(i,'rovina G'+g+' – převod podporuje jen G17 (XY)'); }
+      else if(g===20||g===70||g===21||g===71||g===94||g===97||g===49||g===43||g===64||g===61||g===60||g===642||g===601||g===15) {}
+      else if(g===4) dwell=true;
+      else if(g>=54&&g<=59||g===505||(g>54&&g<60)){ emit(cm('G'+g+' - VZTAZNY BOD NASTAVIT NA STROJI')); W(i,'G'+g+' – nulový bod nastav na řízení (tabulka předvoleb / CYCL DEF 247)'); }
+      else if(g===53||g===28){ refRet=true; }
+      else if(g===80){ cyc=null; }
+      else if(g===98||g===99){ if(cyc) cyc.ret=g; else w._ret=g; }
+      else if(g===81||g===82||g===83||g===73){ cycNew=g; }
+      else if(g===95){ W(i,'G95 (posuv na otáčku) – Heidenhain: FU, zkontroluj'); }
+      else { W(i,'G'+g+' nepřevedeno'); }
+    }
+    if(dwell){ const t= w.P!=null? w.P/1000 : w.X!=null? w.X : w.F!=null? w.F : 0; emit('CYCL DEF 9.0 CASOVA PRODLEVA'); emit('CYCL DEF 9.1 V.CAS '+fu(t)+cmt); W(i,'prodleva G4 → cyklus 9 – zkontroluj jednotky (P = ms u Fanuc, F/X = s)'); continue; }
+    // nástroj, otáčky
+    if(w.T!=null){ tool=String(w.T); if(!hasM6) pendTool=true; }
+    if(w.M.includes(6)){ if(tool==null) W(i,'M6 bez čísla nástroje'); pendTool=true; }
+    if(w.S!=null){ if(pendTool) toolS=w.S; else { emit('TOOL CALL Z S'+fu(w.S)); } spin=w.S; }
+    if(w.F!=null) feed=w.F;
+    // M funkce
+    for(const m of w.M){
+      if(m===6) continue;
+      if(m===0||m===1){ flushTool(); emit('STOP M'+m+cmt); continue; }
+      if(m===30||m===2||m===5||m===9){ const s2='M'+m; if(m===30||m===2) ended=true;
+        if(w.X!=null||w.Y!=null||w.Z!=null){ pendM.push(m===2?'M30':s2); continue; }
+        if(lastMove>=0&&lastMove===out.length-1&&!/\bM\d+\b.*\bM\d+\b.*\bM\d+/.test(out[lastMove])) out[lastMove]+=' '+(m===2?'M30':s2); else pendM.push(m===2?'M30':s2); continue; }
+      pendM.push('M'+m);
+    }
+    // vrtací cykly G81/G82/G83/G73
+    if(cycNew){ const R=w.R!=null?w.R:(cyc&&cyc.R)||0, Z=w.Z!=null?w.Z:(cyc&&cyc.Z); const ret=w._ret||98;
+      if(Z==null){ W(i,'vrtací cyklus bez Z'); continue; }
+      const depth=Z-R, Q=w.Q!=null?Math.abs(w.Q):Math.abs(depth), dw=w.P!=null? (cycNew===82? w.P/1000 : 0) : 0, z0=pos[2];
+      cyc={g:cycNew, R, Z, ret}; flushTool();
+      const q=(n,v,t)=>`  Q${n}=${f(v)} ;${t}`;
+      emit(['CYCL DEF 200 VRTANI ~',q(200,0,'BEZPECNA VZDALENOST')+' ~',q(201,depth,'HLOUBKA')+' ~',q(206,feed||100,'POSUV PRISUVU DO HL.')+' ~',q(202,Q,'HLOUBKA PRISUVU')+' ~',q(210,0,'ZPOZDENI NAHORE')+' ~',q(203,R,'SOURADNICE POVRCHU')+' ~',q(204,ret===98?Math.max(0,z0-R):0,'2. BEZPECNA VZDALENOST')+' ~',q(211,dw,'ZPOZDENI DOLE')].join('\n')+cmt);
+      W(i,`G${cycNew} → CYCL DEF 200: Q203 = rovina R (${fu(R)}), Q200 = 0 – zkontroluj povrch a bezpečnou vzdálenost`);
+      if(cycNew===73) W(i,'G73 (lámání třísky) převeden jako 200 s přísuvem Q – případně použij cyklus 203');
+    }
+    if(cyc && !cycNew && (w.Z!=null||w.R!=null) && w.X==null && w.Y==null){ W(i,'změna Z/R ve vrtacím cyklu – nepřevedeno'); }
+    // pohyb
+    const hasXY=w.X!=null||w.Y!=null, hasZ=w.Z!=null;
+    if(cyc){ if(hasXY||cycNew){ const p=pos.slice(); if(w.X!=null) p[0]=abs?w.X:p[0]+w.X; if(w.Y!=null) p[1]=abs?w.Y:p[1]+w.Y;
+        flushTool(); lastMove=emit(addM('L X'+f(p[0])+' Y'+f(p[1])+' R0 FMAX M99')+cmt); pos[0]=p[0]; pos[1]=p[1]; track([p[0],p[1],cyc.Z],true); compOut='R0'; } continue; }
+    if(refRet){ flushTool(); lastMove=emit(addM('L Z'+f(w.Z!=null&&w.Z!==0?w.Z:0)+' R0 FMAX M91')+cmt); W(i,'G28/G53 → L … M91 (strojní souřadnice) – zkontroluj hodnotu Z'); compOut='R0'; continue; }
+    if(!(hasXY||hasZ)){
+      if(rnd!=null||w.RND!=null){ emit('RND R'+fu(rnd!=null?rnd:w.RND)); }
+      if(chf!=null||w.CHR!=null||w.CHF!=null){ emit('CHF '+fu(chf!=null?chf:(w.CHR!=null?w.CHR:w.CHF))); }
+      if(cmt) emit(cmt.trim());
+      continue;
+    }
+    if(motion==null){ motion=0; W(i,'pohyb bez G0/G1 – bráno jako G0'); }
+    flushTool();
+    const val=(a,k)=>{ if(w[a]==null) return pos[k]; if(w[a+'_AC']) return w[a]; if(w[a+'_IC']) return pos[k]+w[a]; return abs? w[a] : pos[k]+w[a]; };
+    const p=[val('X',0),val('Y',1),val('Z',2)];
+    const ax=['X','Y','Z'].filter((a,k)=>w[a]!=null).map(a=>a+f(p['XYZ'.indexOf(a)])).join(' ');
+    let cs=''; if(comp!==compOut){ cs=' '+comp; compOut=comp; }
+    const fs=()=>{ if(feed!=null&&feed!==lastF){ lastF=feed; return ' F'+fu(feed); } return ''; };
+    if(motion===0||motion===1){
+      const fast=motion===0; lastMove=emit(addM('L '+ax+cs+(fast?' FMAX':fs()))+cmt); track(p,!fast);
+    } else {
+      const cw=motion===2, R=w.CR!=null?w.CR:w.R;
+      if(R!=null){
+        if(p[2]!==pos[2]) W(i,'šroubovice s R – Z ignorováno, zkontroluj');
+        lastMove=emit(addM('CR X'+f(p[0])+' Y'+f(p[1])+' R'+f(R)+' DR'+(cw?'-':'+')+cs+fs())+cmt);
+      } else {
+        const cx= w.I_AC? w.I : pos[0]+(w.I||0), cy= w.J_AC? w.J : pos[1]+(w.J||0);
+        if(w.I==null&&w.J==null){ W(i,'kruhový pohyb bez I/J/R – nepřeveden'); emit(cm('NEPREVEDENO: '+L[i].trim())); continue; }
+        emit('CC X'+f(cx)+' Y'+f(cy));
+        if(p[2]!==pos[2]||w.TURN){ // šroubovice → CP
+          let a0=Math.atan2(pos[1]-cy,pos[0]-cx), a1=Math.atan2(p[1]-cy,p[0]-cx), da=(a1-a0)*180/Math.PI;
+          if(cw){ while(da>=0) da-=360; } else { while(da<=0) da+=360; }
+          if(w.TURN) da+= (cw?-360:360)*w.TURN;
+          lastMove=emit(addM('CP IPA'+f(da)+' IZ'+f(p[2]-pos[2])+' DR'+(cw?'-':'+')+cs+fs())+cmt);
+        } else lastMove=emit(addM('C X'+f(p[0])+' Y'+f(p[1])+' DR'+(cw?'-':'+')+cs+fs())+cmt);
+        if(Math.abs(Math.hypot(pos[0]-cx,pos[1]-cy)-Math.hypot(p[0]-cx,p[1]-cy))>0.01) W(i,'poloměr na začátku a na konci oblouku se liší o víc než 0,01 mm');
+      }
+      track(p,true);
+    }
+    pos[0]=p[0]; pos[1]=p[1]; pos[2]=p[2];
+    if(rnd!=null||w.RND!=null) emit('RND R'+fu(rnd!=null?rnd:w.RND));
+    if(chf!=null||w.CHR!=null||w.CHF!=null) emit('CHF '+fu(chf!=null?chf:(w.CHR!=null?w.CHR:w.CHF)));
+  }
+  flushTool();
+  if(pendM.length){ if(lastMove>=0&&lastMove===out.length-1) out[lastMove]+=' '+pendM.join(' '); else emit('L '+pendM.join(' ')); pendM.length=0; }
+  const unit=inch?'INCH':'MM', head=['BEGIN PGM '+name+' '+unit];
+  if(bb.cut&&isFinite(bb.x0)){ const m=o.margin!=null?o.margin:5; head.push('BLK FORM 0.1 Z X'+f(bb.x0-m)+' Y'+f(bb.y0-m)+' Z'+f(Math.min(bb.z0,0))); head.push('BLK FORM 0.2 X'+f(bb.x1+m)+' Y'+f(bb.y1+m)+' Z+0'); }
+  const all=head.concat(out); all.push('END PGM '+name+' '+unit);
+  if(!ended) warn.push('program nemá M30 / M2');
+  let n=0; const res=all.map(s=>{ const parts=s.split('\n'); parts[0]=(n++)+' '+parts[0]; return parts.join('\n'); });
+  return {text:res.join('\n'), warn, name};
+}
+function dlgIsoHh(){
+  if(isHH()){ toast('Program už je v Heidenhain Klartext – pro opačný směr použij „Na ISO“',true); return; }
+  const st=LS.get('ce.isohh',{margin:5});
+  const d=dialog('Převést ISO / Sinumerik → Heidenhain',`<div class="grid2"><label>Název programu<input id="ih-n" spellcheck="false"></label><label>Přídavek polotovaru BLK FORM [mm]<input id="ih-m" type="number" min="0" step="1" value="${st.margin}"></label></div>
+    <textarea id="ih-out" rows="16" spellcheck="false" style="width:100%;font-family:monospace;font-size:12px"></textarea><div id="ih-w" class="ce-warn"></div>`,
+    [{label:'Kopírovat',fn:()=>{ navigator.clipboard.writeText(d.q('#ih-out').value).then(()=>toast('Zkopírováno')); }},
+     {label:'Stáhnout .H',fn:()=>{ download(d.q('#ih-out').value.replace(/\n/g,'\r\n')+'\r\n', (r.name||'PROGRAM')+'.H','text/plain'); }},
+     {label:'Otevřít v editoru',primary:true,fn:()=>{ const ld=K()._load; const nm=(r.name||'PROGRAM')+'.H'; if(ld) ld(new TextEncoder().encode(d.q('#ih-out').value+'\n'), nm); else applyLines(d.q('#ih-out').value.split('\n')); d.closeDlg(); toast('Otevřeno jako '+nm); }}],{wide:true});
+  let r={}; const base=docName().replace(/\.[^.]*$/,'');
+  const run=n=>{ const m=Math.max(0,num(d,'#ih-m')||0); LS.set('ce.isohh',{margin:m}); r=isoToHh(text(),{name:n||base, force:!!n, margin:m}); if(n===undefined) d.q('#ih-n').value=r.name; d.q('#ih-out').value=r.text;
+    d.q('#ih-w').innerHTML= r.warn.length? `<b>Ke kontrole (${r.warn.length}):</b><br>`+r.warn.slice(0,40).map(esc).join('<br>')+(r.warn.length>40?'<br>…':'') : 'Bez varování.'; d.sum('Převod je pomůcka – před spuštěním na stroji vždy zkontroluj (simulace, test programu).'); };
+  d.q('#ih-n').oninput=()=>run(d.q('#ih-n').value); d.q('#ih-m').oninput=()=>run(d.q('#ih-n').value); run();
+}
 function download(data,name,type){ const b=new Blob([data],{type:type||'application/octet-stream'}); const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=name; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },500); }
 
 /* ================================================================ Backplot */
@@ -3076,63 +3239,331 @@ let original={name:'',text:''};
 async function compareFile(){ const f=await pickFile(); if(f) startCompare(f.text, f.name); }
 function compareOrig(){ if(!original.text){ toast('Původní verze není k dispozici'); return; } startCompare(original.text, docName()+' (při otevření)'); }
 
-/* ================================================================ DNC – přenos přes sériový port (Web Serial) */
-const DNC_DEF={baud:9600, dataBits:7, parity:'even', stopBits:2, flow:'xon', eol:'crlf', start:'', end:'', idle:5, upper:false, ascii:true};
-const dncCfg=()=>Object.assign({},DNC_DEF,LS.get('dnc',{}));
+/* ================================================================ DNC – přenos přes sériový port (Web Serial)
+   Port TNC Link: textový přenos EXT/ME (TextTransfer) a LSV-2 po RS-232 (Lsv2SerialTransport + Lsv2Client).
+   Hodnoty předvoleb = ověřené nastavení z TNC Link. */
+const A={NUL:0,STX:2,ETX:3,EOT:4,ENQ:5,LF:10,CR:13,DLE:0x10,DC1:0x11,DC2:0x12,DC3:0x13,NAK:0x15,ESC:0x1b};
+const DNC_PRESETS={
+  itnc_ext:{label:'iTNC 530 / TNC 4xx – text EXT/ME, 9600 7E2', mode:'text', baud:9600, dataBits:7, parity:'even', stopBits:2, hw:false,
+    waitDc1:true, xon:true, etx:true, eol:'crlf', lineDelay:0, startTimeout:120, rxDc1:true, idle:10, ascii:true, upper:false,
+    note:'Rozhraní TNC v režimu EXT1/EXT2 nebo ME (bez LSV-2), přenosová rychlost 9600, 7 datových bitů, sudá parita, 2 stop bity. TNC posílá DC1 při „načíst“, konec programu ETX.'},
+  tnc_lsv2:{label:'TNC 426/430 / iTNC 530 – LSV-2, 115200 8N1 (jako TNCremo)', mode:'lsv2', baud:115200, dataBits:8, parity:'none', stopBits:1, hw:false,
+    bcc:'data', t0:10000, t1:3000, retries:3, resp:20000, startTimeout:120, idle:10, ascii:true, upper:false,
+    note:'Rozhraní v režimu LSV-2 (FE1/LSV2), 115200 Bd, 8N1, bez handshaku. BCC = XOR dat + ETX. Ověřeno odposlechem TNCremo na TNC 426/430M.'}
+};
+const DNC_CUSTOM_DEF=Object.assign({},DNC_PRESETS.itnc_ext,{label:'Vlastní nastavení'});
+function dncState(){ const s=LS.get('dnc2',{}); return {preset:DNC_PRESETS[s.preset]||s.preset==='custom'? s.preset : 'itnc_ext', custom:Object.assign({},DNC_CUSTOM_DEF,s.custom||{}), dir:s.dir||''}; }
+function dncSave(p){ LS.set('dnc2',Object.assign(LS.get('dnc2',{}),p)); }
+function dncCfg(){ const s=dncState(); return s.preset==='custom'? s.custom : Object.assign({},DNC_PRESETS[s.preset]); }
+const latin1=s=>{ const b=new Uint8Array(s.length); for(let i=0;i<s.length;i++){ const c=s.charCodeAt(i); b[i]=c<256?c:63; } return b; };
+const fromLatin1=b=>{ let s=''; for(let i=0;i<b.length;i+=8192) s+=String.fromCharCode.apply(null,b.subarray(i,i+8192)); return s; };
+const hex=b=>[...b].map(x=>x>=32&&x<127&&x!==0x5c? String.fromCharCode(x) : '<'+({0:'NUL',2:'STX',3:'ETX',4:'EOT',5:'ENQ',10:'LF',13:'CR',16:'DLE',17:'DC1',18:'DC2',19:'DC3',21:'NAK',27:'ESC'}[x]||x.toString(16).padStart(2,'0'))+'>').join('');
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+
 let port=null;
-async function getPort(){
-  if(!('serial' in navigator)){ toast('Prohlížeč nepodporuje sériový port – použij Chrome nebo Edge na počítači (https)',true); return null; }
-  if(port) return port; const ps=await navigator.serial.getPorts(); port= ps[0] || await navigator.serial.requestPort().catch(()=>null); return port;
+async function getPort(ask){
+  if(!('serial' in navigator)){ toast('Prohlížeč nepodporuje sériový port – použij Chrome nebo Edge na počítači (stránka přes https)',true); return null; }
+  if(port&&!ask) return port;
+  if(!ask){ const ps=await navigator.serial.getPorts(); if(ps.length===1){ port=ps[0]; return port; } }
+  try{ port=await navigator.serial.requestPort(); }catch(e){ return null; } return port;
 }
-function ctrlChars(s){ return String(s||'').replace(/\\x([0-9a-f]{2})/gi,(m,h)=>String.fromCharCode(parseInt(h,16))).replace(/\bDC([1-4])\b/g,(m,n)=>String.fromCharCode(16+ +n)).replace(/\b%\b/g,'%'); }
-async function openPort(c){ const p=await getPort(); if(!p) return null; try{ await p.open({baudRate:+c.baud, dataBits:+c.dataBits, parity:c.parity, stopBits:+c.stopBits, flowControl:c.flow==='hw'?'hardware':'none', bufferSize:4096}); }catch(e){ if(!/already open/i.test(e.message)){ toast('Port nelze otevřít: '+e.message,true); return null; } } return p; }
-function progressDlg(title){ const d=dialog(title,`<div class="ce-prog"><div id="pg-bar"></div></div><p id="pg-t" class="muted">Připravuji…</p>`,[{label:'Stop',fn:()=>{ d.stop=true; }}],{small:true, noAutofocus:true}); d.stop=false; d.set=(t,f)=>{ d.q('#pg-t').textContent=t; if(f!=null) d.q('#pg-bar').style.width=(f*100).toFixed(1)+'%'; }; return d; }
+/** sériová linka: čtecí smyčka do fronty, čtení s timeoutem (jako ByteLink v TNC Link) */
+class SerialLink{
+  constructor(p,log){ this.p=p; this.q=[]; this.h=0; this.w=[]; this.closed=false; this.stopped=false; this.log=log||(()=>{}); }
+  async open(c){
+    try{ await this.p.open({baudRate:+c.baud, dataBits:+c.dataBits, parity:c.parity, stopBits:+c.stopBits, flowControl:c.hw?'hardware':'none', bufferSize:8192}); }
+    catch(e){ if(/already open/i.test(e.message)){ try{ await this.p.close(); }catch(e2){} await this.p.open({baudRate:+c.baud, dataBits:+c.dataBits, parity:c.parity, stopBits:+c.stopBits, flowControl:c.hw?'hardware':'none', bufferSize:8192}); } else throw e; }
+    this.reader=this.p.readable.getReader(); this.writer=this.p.writable.getWriter(); this.loop();
+    this.log('i',`Port otevřen: ${c.baud} Bd, ${c.dataBits}${{none:'N',even:'E',odd:'O'}[c.parity]}${c.stopBits}${c.hw?', RTS/CTS':''}`);
+    return this;
+  }
+  async loop(){ try{ for(;;){ const {value,done}=await this.reader.read(); if(done) break; if(value&&value.length){ for(const b of value) this.q.push(b); this.log('<',value); this.wake(); } } }catch(e){} this.closed=true; this.wake(); }
+  wake(){ const w=this.w; this.w=[]; w.forEach(f=>f()); }
+  get avail(){ return this.q.length-this.h; }
+  take(n){ const r=this.q.slice(this.h,this.h+n); this.h+=r.length; if(this.h>65536){ this.q=this.q.slice(this.h); this.h=0; } return r; }
+  waitData(ms){ if(this.avail||this.closed||this.stopped) return Promise.resolve(); return new Promise(r=>{ const f=()=>{ clearTimeout(t); r(); }; const t=setTimeout(()=>{ const i=this.w.indexOf(f); if(i>=0) this.w.splice(i,1); r(); },Math.max(1,ms)); this.w.push(f); }); }
+  chk(){ if(this.stopped) throw new Error('Přenos zrušen'); if(this.closed&&!this.avail) throw new Error('Sériový port byl odpojen nebo zavřen'); }
+  async readByte(ms){ if(!this.avail) await this.waitData(ms); this.chk(); return this.avail? this.take(1)[0] : -1; }
+  async readSome(ms){ if(!this.avail) await this.waitData(ms); this.chk(); return this.take(this.avail); }
+  drain(){ this.h=this.q.length; }
+  async write(b){ if(typeof b==='number') b=[b]; b=b instanceof Uint8Array? b : Uint8Array.from(b); this.log('>',b); await this.writer.write(b); }
+  stop(){ this.stopped=true; this.wake(); }
+  async close(){ try{ await this.reader.cancel(); }catch(e){} try{ this.reader.releaseLock(); }catch(e){} try{ this.writer.releaseLock(); }catch(e){} try{ await this.p.close(); }catch(e){} this.log('i','Port zavřen'); }
+}
+
+/* ---------- okno přenosu s protokolem komunikace ---------- */
+function xferDlg(title, extra){
+  const d=dialog(title,`${extra||''}<div class="ce-prog"><div id="pg-bar"></div></div><p id="pg-t" class="muted">Připravuji…</p>
+    <details class="ce-log"><summary>Protokol komunikace</summary><pre id="pg-log"></pre></details>`,
+    [{label:'Kopírovat protokol',fn:()=>{ navigator.clipboard.writeText(d.q('#pg-log').textContent).then(()=>toast('Protokol zkopírován')); }},{label:'Stop',fn:()=>{ d.stop=true; if(d.link) d.link.stop(); }}],{wide:true, noAutofocus:true, onClose:()=>{ d.stop=true; if(d.onEnd) d.onEnd(); else if(d.link) d.link.stop(); }});
+  d.stop=false; let n=0; const pre=d.q('#pg-log');
+  d.set=(t,f)=>{ d.q('#pg-t').textContent=t; if(f!=null) d.q('#pg-bar').style.width=(Math.min(1,f)*100).toFixed(1)+'%'; };
+  d.log=(dir,x)=>{ if(n>4000) return; n++; const t=new Date().toLocaleTimeString('cs-CZ'); const s= dir==='i'? '— '+x : (dir==='>'?'PC → ':'TNC → ')+(x.length>96? hex(x.slice(0,96))+` …(+${x.length-96} B)` : hex(x)); pre.textContent+=t+'  '+s+'\n'; pre.scrollTop=pre.scrollHeight; };
+  return d;
+}
+async function withLink(d, c, fn){
+  const p=await getPort(); if(!p){ d.set('Port nevybrán'); return; }
+  const link=new SerialLink(p,d.log); d.link=link;
+  try{ await link.open(c); return await fn(link); }
+  catch(e){ d.set('Chyba: '+e.message); d.log('i','CHYBA: '+e.message); d.q('.ce-log').open=true; return undefined; }
+  finally{ await link.close(); }
+}
+
+/* ---------- text EXT/ME (TextTransfer.kt) ---------- */
+function textPrepare(t,c){
+  if(c.upper) t=t.toUpperCase(); if(c.ascii) t=deaccent(t);
+  const eol={crlf:[13,10],lf:[10],cr:[13]}[c.eol]||[13,10];
+  let L=t.replace(/\r\n?/g,'\n').split('\n'); if(L.length&&L[L.length-1]==='') L.pop();
+  const out=[]; for(const l of L){ for(const ch of l){ const x=ch.charCodeAt(0); if(x===A.DC1||x===A.DC3||x===A.ETX||x===A.ESC||x===0) continue; out.push(x<256?x:63); } out.push(...eol); }
+  return Uint8Array.from(out);
+}
+function guessName(t){ const f=(t.split('\n').find(l=>l.trim())||''); let m=/^\s*0\s+BEGIN\s+PGM\s+(\S+)\s+(MM|INCH)/i.exec(f); if(m) return m[1]+'.H'; m=/^\s*%(\S+)\s+G7[01]/i.exec(f); if(m) return m[1]+'.I'; return null; }
+async function textSend(link,d,data,c){
+  if(c.waitDc1){
+    d.set('Čekám na DC1 (XON) z řízení – na TNC spusť načtení programu (EXT)…',0); link.log('i','Čekám na DC1');
+    const end=Date.now()+(+c.startTimeout||120)*1000;
+    for(;;){ if(Date.now()>end) throw new Error(`Řízení neposlalo DC1 do ${c.startTimeout} s`); const b=await link.readByte(250); if(b===A.DC1) break; }
+  } else link.drain();
+  let paused=false, i=0; const t0=Date.now();
+  while(i<data.length){
+    if(c.xon){ const inc=await link.readSome(paused?200:1); for(const b of inc){ if(b===A.DC3) paused=true; else if(b===A.DC1) paused=false; else if(b===A.ESC) throw new Error('Řízení přerušilo přenos (ESC)'); }
+      if(paused){ d.set(`Pozastaveno řízením (DC3) – ${i} / ${data.length} B`, i/data.length); continue; } }
+    let end=Math.min(i+64,data.length);
+    if(+c.lineDelay>0){ let j=i; while(j<data.length&&data[j]!==10&&data[j]!==13) j++; while(j<data.length&&(data[j]===10||data[j]===13)) j++; end=j; }
+    await link.write(data.subarray(i,end)); i=end;
+    d.set(`Odesláno ${i} / ${data.length} B`, i/data.length);
+    if(+c.lineDelay>0) await sleep(+c.lineDelay);
+    else { const ideal=i*(1+(+c.dataBits)+(c.parity==='none'?0:1)+(+c.stopBits))/(+c.baud)*1000-(Date.now()-t0); if(ideal>30) await sleep(ideal-15); }
+  }
+  if(c.etx) await link.write(A.ETX);
+  link.log('i','Odesláno '+data.length+' B'+(c.etx?' + ETX':''));
+}
+async function textRecv(link,d,c){
+  link.drain(); if(c.rxDc1) await link.write(A.DC1);
+  d.set('Čekám na data – na TNC spusť výstup programu (EXT)…',0);
+  const out=[]; const startEnd=Date.now()+(+c.startTimeout||120)*1000; let last=0, dc1=!!c.rxDc1; const idle=(+c.idle||0)*1000;
+  loop: for(;;){
+    const now=Date.now();
+    if(!out.length&&now>startEnd) throw new Error(`Řízení neposlalo data do ${c.startTimeout} s`);
+    if(out.length&&idle>0&&now-last>idle){ link.log('i',`Konec příjmu (nečinnost ${c.idle} s, bez ETX)`); break; }
+    const buf=await link.readSome(250); if(!buf.length) continue;
+    for(const b of buf){
+      if(b===A.ETX||b===A.EOT){ link.log('i','Přijat ETX – konec programu'); break loop; }
+      if(b===A.NUL){ if(!dc1||!out.length){ await link.write(A.DC1); dc1=true; } continue; }
+      if(b===A.DC1||b===A.DC3||b===A.DC2||b===A.STX) continue;
+      if(b===A.ESC) throw new Error('Řízení přerušilo přenos (ESC)');
+      out.push(b);
+    }
+    last=Date.now(); d.set('Přijato '+out.length+' B');
+  }
+  return Uint8Array.from(out);
+}
+
+/* ---------- LSV-2 po RS-232 (Lsv2SerialTransport.kt) ---------- */
+class Lsv2Serial{
+  constructor(link,c){ this.l=link; this.bcc=c.bcc||'data'; this.t0=+c.t0||10000; this.t1=+c.t1||3000; this.retries=+c.retries||3; this.resp=+c.resp||20000; this.bufferSize=256; }
+  static frame(data,mode){ const o=[A.DLE,A.STX]; let bs=0, bd=0; for(const b of data){ o.push(b); bs^=b; bd^=b; if(b===A.DLE){ o.push(b); bs^=b; } } o.push(A.DLE,A.ETX); bs^=A.DLE^A.ETX; bd^=A.ETX; if(mode==='stuffed') o.push(bs); else if(mode!=='none') o.push(bd); return Uint8Array.from(o); }
+  async waitAck(ms){ const end=Date.now()+ms; while(Date.now()<end){ const b=await this.l.readByte(Math.max(1,end-Date.now())); if(b===-1) return -1; if(b===A.NAK) return -2; if(b===A.DLE){ const c=await this.l.readByte(this.t1); if(c===48||c===49) return c; } } return -1; }
+  async sendBlock(data){
+    let ok=false; for(let a=0;a<this.retries&&!ok;a++){ await this.l.write(A.ENQ); ok=(await this.waitAck(this.t1))===48; }
+    if(!ok) throw new Error('Řízení neodpovědělo na ENQ (chybí DLE 0) – zkontroluj režim rozhraní LSV-2, rychlost a kabel');
+    const fr=Lsv2Serial.frame(data,this.bcc); ok=false;
+    for(let a=0;a<this.retries&&!ok;a++){ await this.l.write(fr); ok=(await this.waitAck(this.t1))===49; }
+    if(!ok) throw new Error('Řízení nepotvrdilo blok (NAK/timeout) – zkus jiný režim BCC');
+    await this.l.write(A.EOT);
+  }
+  async readFrame(){
+    let prev=-1, enq=0;
+    for(;;){ const b=await this.l.readByte(this.t0); if(b===-1) throw new Error('Timeout při čekání na DLE STX');
+      if(b===A.ENQ&&prev!==A.DLE){ if(++enq>5) throw new Error('Řízení opakuje ENQ, blok nepřichází'); await this.l.write([A.DLE,48]); prev=-1; continue; }
+      if(prev===A.DLE&&b===A.STX) break; prev=b; }
+    const data=[]; let bs=0, bd=0;
+    for(;;){ const b=await this.l.readByte(this.t0); if(b===-1) throw new Error('Timeout uprostřed bloku');
+      if(b===A.DLE){ const c=await this.l.readByte(this.t0); if(c===-1) throw new Error('Timeout uprostřed bloku');
+        if(c===A.DLE){ data.push(A.DLE); bd^=A.DLE; } else if(c===A.ETX){ bs^=A.DLE^A.ETX; bd^=A.ETX; break; } else this.l.log('i','Neočekávané DLE 0x'+c.toString(16)); }
+      else { data.push(b); bs^=b; bd^=b; } }
+    if(this.bcc!=='none'){ const got=await this.l.readByte(this.t1), exp=this.bcc==='stuffed'?bs:bd; if(got!==exp){ this.l.log('i',`BCC nesouhlasí: přijato 0x${(got&255).toString(16)}, očekáváno 0x${exp.toString(16)}`); return null; } }
+    return Uint8Array.from(data);
+  }
+  async receiveBlock(){
+    const end=Date.now()+this.resp;
+    for(;;){ const left=end-Date.now(); if(left<=0) throw new Error(`Řízení neposlalo odpověď (ENQ) do ${this.resp/1000} s`); if(await this.l.readByte(left)===A.ENQ) break; }
+    await this.l.write([A.DLE,48]);
+    for(let a=0;a<this.retries;a++){ const p=await this.readFrame();
+      if(p){ await this.l.write([A.DLE,49]); const e=Date.now()+this.t1; while(Date.now()<e){ const b=await this.l.readByte(this.t1); if(b===A.EOT||b===-1) break; } return p; }
+      await this.l.write(A.NAK); }
+    throw new Error('Opakovaně chybný blok od řízení (BCC)');
+  }
+  async exchange(cmd,payload,wait){
+    payload=payload||new Uint8Array(0); const raw=new Uint8Array(4+payload.length); for(let i=0;i<4;i++) raw[i]=cmd.charCodeAt(i); raw.set(payload,4);
+    if(raw.length>this.bufferSize) throw new Error(`Telegram ${cmd} je delší než buffer ${this.bufferSize} B`);
+    await this.sendBlock(raw); if(wait===false) return null;
+    const rx=await this.receiveBlock(); if(rx.length<4) throw new Error('Odpověď kratší než 4 bajty');
+    return {cmd:String.fromCharCode(rx[0],rx[1],rx[2],rx[3]), p:rx.subarray(4)};
+  }
+}
+const LSV_ERR={1:'timeout',2:'chybí ENQ',4:'chybný znak',5:'telegram příliš dlouhý',6:'chybné BCC',7:'chybí EOT',20:'chybný formát telegramu',21:'neočekávaný telegram',22:'neznámý telegram',23:'chybí oprávnění (login)',24:'chybný parametr',25:'přerušeno obsluhou',31:'chybný název souboru',32:'soubor neexistuje',33:'soubor nelze otevřít',34:'soubor již existuje',35:'nepovolený typ souboru',36:'soubor nelze smazat',37:'nelze vytvořit soubor',45:'soubor je používán (vybrán v provozu?)',47:'nelze změnit cestu',48:'nelze přejmenovat',49:'nepřihlášeno',53:'plná paměť',54:'adresář nelze smazat',55:'adresář neexistuje',56:'nevhodný provozní režim',59:'bez práva zápisu'};
+const lsvErrCode=p=>p.length<2?-1:p[1];
+const lsvErr=p=>p.length<2?'neznámá chyba':`${LSV_ERR[p[1]]||'kód '+p[1]} (T_ER ${p[0]}/${p[1]})`;
+const cstr=s=>{ const b=latin1(s); const o=new Uint8Array(b.length+1); o.set(b); return o; };
+const cat=(...a)=>{ const n=a.reduce((s,x)=>s+x.length,0), o=new Uint8Array(n); let i=0; a.forEach(x=>{ o.set(x,i); i+=x.length; }); return o; };
+const u32=(d,o)=>o+4>d.length?0:((d[o]<<24)>>>0)+(d[o+1]<<16)+(d[o+2]<<8)+d[o+3];
+const u16=(d,o)=>o+2>d.length?0:(d[o]<<8)+d[o+1];
+const zstr=(d,o)=>{ let e=o; while(e<d.length&&d[e]) e++; return fromLatin1(d.subarray(o,e)).trim(); };
+const LSV_BIN=['.ads','.bak','.bck','.bin','.bmp','.bmx','.chm','.cyc','.cy%','.dmp','.dll','.eak','.elf','.enc','.exe','.gds','.gif','.hbi','.he','.ioc','.iocp','.jpg','.jpeg','.map','.mds','.mo','.omf','.pdf','.png','.pyc','.s','.sds','.sk','.str','.xml','.xls','.xrs','.zip'];
+const isBin=n=>LSV_BIN.some(x=>n.toLowerCase().endsWith(x));
+const isOldControl=t=>{ t=(t||'').replace(/ /g,'').toUpperCase(); return !t || !['TNC128','TNC320','TNC620','TNC640','TNC7','CNCPILOT','MANUALPLUS'].some(x=>t.startsWith(x)); };
+const parentPath=p=>{ p=p.replace(/\//g,'\\').replace(/\\+$/,''); const i=p.lastIndexOf('\\'); return i<0?null:p.slice(0,i+1); };
+
+/** klient LSV-2 (Lsv2Client.kt) – stejné telegramy jako TNCremo */
+class Lsv2Client{
+  constructor(tr,log){ this.t=tr; this.log=log; this.logins=new Set(); this.old=true; this.info={}; }
+  async ex(cmd,p,w){ return this.t.exchange(cmd,p,w); }
+  async expect(cmd,p,exp){ const r=await this.ex(cmd,p); if(!r) throw new Error('Bez odpovědi na '+cmd); if(r.cmd===exp) return r; if(r.cmd==='T_ER'||r.cmd==='T_BD') throw new Error(cmd+': '+lsvErr(r.p)); throw new Error(cmd+': neočekávaná odpověď '+r.cmd); }
+  async tryExpect(cmd,p,exp){ try{ return await this.expect(cmd,p,exp); }catch(e){ if(/zrušen/.test(e.message)) throw e; this.log(e.message); return null; } }
+  async login(n){ if(this.logins.has(n)) return; await this.expect('A_LG',cstr(n),'T_OK'); this.logins.add(n); this.log('A_LG '+n+': T_OK'); }
+  async configure(){
+    await this.login('INSPECT');
+    const vr=await this.tryExpect('R_VR',null,'S_VR');
+    if(vr){ const s=fromLatin1(vr.p).split('\0').map(x=>x.trim()).filter(Boolean); this.info={control:s[0]||'', nc:s[1]||'', plc:s[2]||''}; this.old=isOldControl(this.info.control); this.log(`Řízení: ${this.info.control} NC: ${this.info.nc}`); }
+    const pr=await this.tryExpect('R_PR',null,'S_PR'); if(pr&&pr.p.length>=100){ this.info.maxBlock=u16(pr.p,98); this.log('Max. délka bloku: '+this.info.maxBlock+' B'); }
+    await this.login('FILE');
+  }
+  async logout(){ try{ await this.ex('A_LO',null); }catch(e){} this.logins.clear(); }
+  async pwd(){ const r=(await this.expect('R_DI',null,'S_DI')).p; if(r.length>164){ const p=zstr(r,164); if(p.includes(':')) return p.replace(/\//g,'\\'); } const m=/[A-Za-z]{2,6}:[\\/][\x20-\x7E]*/.exec(fromLatin1(r)); return m? m[0].trim().replace(/\//g,'\\') : ''; }
+  async cdOk(path){ let r=await this.ex('C_DC',cstr(path)); if(r&&r.cmd==='T_ER'&&lsvErrCode(r.p)===23){ this.logins.delete('FILE'); try{ await this.login('FILE'); r=await this.ex('C_DC',cstr(path)); }catch(e){} }
+    if(r&&r.cmd==='T_OK') return true; this.log('C_DC '+path+': '+(r? (r.cmd==='T_ER'||r.cmd==='T_BD'? lsvErr(r.p) : r.cmd) : 'bez odpovědi')); return false; }
+  async cd(path){ const p=path.replace(/\//g,'\\').trim(), bare=p.replace(/\\+$/,''); if(!bare) throw new Error('C_DC: prázdná cesta'); for(const v of [...new Set([bare,bare+'\\'])]) if(await this.cdOk(v)) return; throw new Error('Nelze přejít do '+path); }
+  async enter(cur,name){ const c=new Set([name]); if(cur){ const abs=/[\\:]$/.test(cur)? cur+name : cur+'\\'+name; c.add(abs); c.add(abs+'\\'); } for(const v of c) if(await this.cdOk(v)) return true; return false; }
+  async up(cur){ const p=parentPath(cur); if(p){ try{ await this.cd(p); return true; }catch(e){} } return this.cdOk('..'); }
+  async dirBlocks(mode){ let r=await this.ex('R_DR',Uint8Array.of(mode)); if(!r) return []; if(r.cmd==='T_ER') throw new Error('R_DR: '+lsvErr(r.p)); const out=[]; while(r&&r.cmd==='S_DR'){ out.push(r.p); r=await this.ex('T_OK',null); } if(r&&r.cmd==='T_ER') throw new Error('R_DR: '+lsvErr(r.p)); return out; }
+  async list(){
+    const ents=[];
+    if(this.old){ for(const b of await this.dirBlocks(1)){ let o=0; while(o+13<=b.length){ let e=o+12; while(e<b.length&&b[e]) e++; if(e===o+12) break; ents.push(b.subarray(o,Math.min(e+1,b.length))); o=e+1; } } }
+    else (await this.dirBlocks(0)).forEach(b=>ents.push(b));
+    return ents.map(d=>{ const at=u32(d,8), name=d.length>12?zstr(d,12):'?', fSub=this.old?0x40:0x20, fProt=this.old?0x20:0x40;
+      const drive=name.endsWith(':')||(!this.old&&(at&0x10)); const dir=!!(at&fSub)||(this.old&&!drive&&!name.includes('.')&&name!=='?');
+      return {name, size:dir?0:u32(d,0), time:u32(d,4), dir, drive:!!drive, prot:!dir&&!!(at&fProt), hidden:!!(at&8)}; }).filter(e=>e.name&&e.name!=='.'&&e.name!=='..');
+  }
+  async download(path,prog){
+    const bin=isBin(path); let r=await this.ex('R_FL',cat(cstr(path.replace(/\//g,'\\')),Uint8Array.of(bin?1:0))); const out=[]; let n=0;
+    for(;;){ if(!r) throw new Error('R_FL bez odpovědi');
+      if(r.cmd==='S_FL'){ const ch=bin? r.p : [].concat(...[...r.p].map(b=>b===0?[13,10]:[b])); out.push(Uint8Array.from(ch)); n+=ch.length; prog&&prog(n); r=await this.ex('T_OK',null); continue; }
+      if(r.cmd==='T_FD') return cat(...out);
+      if(r.cmd==='T_ER'||r.cmd==='T_BD') throw new Error('Čtení '+path+': '+lsvErr(r.p));
+      throw new Error('Neočekávaná odpověď '+r.cmd); }
+  }
+  async exists(path){ const r=await this.ex('R_FI',cstr(path)); return !!r&&r.cmd==='S_FI'; }
+  async upload(path,data,overwrite,prog){
+    path=path.replace(/\//g,'\\'); const bin=isBin(path);
+    if(await this.exists(path)){ if(!overwrite) throw new Error('Soubor '+path+' na řízení již existuje'); await this.expect('C_FD',cstr(path),'T_OK'); this.log('Smazán původní '+path); }
+    await this.expect('C_FL',cat(cstr(path),Uint8Array.of(bin?1:0)),'T_OK');
+    const cs=Math.max(16,this.t.bufferSize-10); let n=0;
+    for(let i=0;i<data.length;i+=cs){ const r=await this.ex('S_FL',data.subarray(i,i+cs)); if(!r||r.cmd!=='T_OK') throw new Error('Zápis: '+(r&&(r.cmd==='T_ER'||r.cmd==='T_BD')? lsvErr(r.p) : 'neočekávaná odpověď '+(r?r.cmd:'–'))); n=Math.min(data.length,i+cs); prog&&prog(n); }
+    await this.ex('T_FD',null,false);
+  }
+}
+/** text programu pro LSV-2: řádky oddělené CR LF (TNC je při ukládání převede samo), latin1 */
+function lsvText(c){ let t=text(); if(c.upper) t=t.toUpperCase(); if(c.ascii) t=deaccent(t); return latin1(t.replace(/\r\n?/g,'\n').replace(/\n+$/,'').replace(/\n/g,'\r\n')+'\r\n'); }
+function loadReceived(bytes,name){ let s=fromLatin1(bytes).replace(/\r\n?/g,'\n'); s=s.replace(/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/g,''); const ld=K()._load; if(ld) ld(new TextEncoder().encode(s), name); else applyLines(s.split('\n')); }
+
+/* ---------- příkazy ---------- */
+const presetLabel=()=>{ const s=dncState(); return s.preset==='custom'? 'Vlastní: '+s.custom.baud+' Bd' : DNC_PRESETS[s.preset].label; };
 async function dncSend(){
-  const c=dncCfg(); let t=text(); if(c.upper) t=t.toUpperCase(); if(c.ascii) t=deaccent(t);
-  t=t.replace(/\n/g, c.eol==='crlf'?'\r\n':c.eol==='cr'?'\r':'\n'); t=ctrlChars(c.start)+t+(t.endsWith('\n')||t.endsWith('\r')?'':(c.eol==='crlf'?'\r\n':'\n'))+ctrlChars(c.end);
-  const p=await openPort(c); if(!p) return; const d=progressDlg('Odesílání – '+docName());
-  const data=new TextEncoder().encode(t); let paused=false, reader=null;
-  try{
-    if(c.flow==='xon'&&p.readable){ reader=p.readable.getReader(); (async()=>{ try{ for(;;){ const {value,done}=await reader.read(); if(done) break; for(const b of value){ if(b===0x13) paused=true; else if(b===0x11) paused=false; } } }catch(e){} })(); }
-    const w=p.writable.getWriter(); const chunk=Math.max(16,Math.round(+c.baud/100)); let i=0; const t0=Date.now();
-    while(i<data.length&&!d.stop){ if(paused){ d.set('Pozastaveno strojem (XOFF)…'); await new Promise(r=>setTimeout(r,50)); continue; }
-      const part=data.subarray(i,i+chunk); await w.write(part); i+=part.length; d.set(`Odesláno ${i} / ${data.length} B`, i/data.length);
-      const ideal=(i*10)/(+c.baud)*1000; const ahead=ideal-(Date.now()-t0); if(ahead>20) await new Promise(r=>setTimeout(r,ahead)); }
-    w.releaseLock(); d.set(d.stop?'Přerušeno':'Hotovo – odesláno '+data.length+' B', 1);
-  }catch(e){ d.set('Chyba: '+e.message); }
-  finally{ try{ if(reader){ await reader.cancel(); reader.releaseLock(); } }catch(e){} try{ await p.close(); }catch(e){} }
+  const c=dncCfg(); if(c.mode==='lsv2') return lsvBrowser('send');
+  const data=textPrepare(text(),c); const d=xferDlg('Odeslat do stroje – '+docName(),`<p class="muted">${esc(presetLabel())}</p>`);
+  await withLink(d,c,async link=>{ await textSend(link,d,data,c); d.set('Hotovo – odesláno '+data.length+' B'+(c.etx?' + ETX':''),1); toast('Program odeslán do stroje'); });
 }
 async function dncRecv(){
-  const c=dncCfg(); const p=await openPort(c); if(!p) return; const d=progressDlg('Příjem programu');
-  const chunks=[]; let total=0, last=Date.now(), started=false; const reader=p.readable.getReader();
-  d.set('Čekám na data – spusť odesílání na stroji…');
-  const timer=setInterval(()=>{ if(started&&Date.now()-last>c.idle*1000) d.stop=true; if(d.stop) reader.cancel().catch(()=>{}); },200);
-  try{ for(;;){ const {value,done}=await reader.read(); if(done||d.stop) break; if(value&&value.length){ started=true; last=Date.now(); chunks.push(value); total+=value.length; d.set('Přijato '+total+' B'); } } }catch(e){}
-  clearInterval(timer); try{ reader.releaseLock(); await p.close(); }catch(e){}
-  if(!total){ d.set('Nic nepřijato'); return; }
-  const buf=new Uint8Array(total); let o=0; chunks.forEach(ch=>{ buf.set(ch,o); o+=ch.length; });
-  let s=decode(buf).replace(/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/g,'').replace(/\r\n?/g,'\n'); const m=/BEGIN\s+PGM\s+(\S+)/i.exec(s); const name=(m?m[1]:'PRIJEM')+(m?'.H':'.NC');
-  d.set('Přijato '+total+' B – otevírám jako '+name,1); setTimeout(()=>d.closeDlg(),600);
-  const ld=K()._load; if(ld) ld(new TextEncoder().encode(s), name); else applyLines(s.split('\n'));
+  const c=dncCfg(); if(c.mode==='lsv2') return lsvBrowser('recv');
+  const d=xferDlg('Přijmout ze stroje',`<p class="muted">${esc(presetLabel())}</p>`);
+  await withLink(d,c,async link=>{ const b=await textRecv(link,d,c); if(!b.length){ d.set('Nic nepřijato'); return; }
+    const s=fromLatin1(b).replace(/\r\n?/g,'\n'); const name=guessName(s)||'PRIJEM.H'; d.set('Přijato '+b.length+' B – otevírám jako '+name,1); loadReceived(b,name); setTimeout(()=>d.closeDlg(),900); });
+}
+/** správce souborů TNC přes LSV-2 */
+async function lsvBrowser(intent){
+  const c=dncCfg(); const lc=c.mode==='lsv2'? c : Object.assign({},DNC_PRESETS.tnc_lsv2);
+  const d=xferDlg('Soubory TNC (LSV-2)',`<p class="muted">${esc(c.mode==='lsv2'?presetLabel():DNC_PRESETS.tnc_lsv2.label)}</p>
+    <div class="ce-lsv"><div class="ce-lsv-bar"><button type="button" data-l="up" title="O úroveň výš">..</button><input id="lv-path" spellcheck="false" placeholder="TNC:\\"><button type="button" data-l="go">Přejít</button><button type="button" data-l="ref">Obnovit</button></div>
+    <div id="lv-list" class="ce-lsv-list"><p class="muted">Připojuji…</p></div>
+    <div class="ce-lsv-bar"><label>Jméno na TNC <input id="lv-name" spellcheck="false"></label><button type="button" data-l="put" class="primary">Odeslat program</button><button type="button" data-l="get">Otevřít vybraný</button><button type="button" data-l="del">Smazat</button></div></div>`);
+  const p=await getPort(); if(!p){ d.set('Port nevybrán'); return; }
+  const link=new SerialLink(p,d.log); d.link=link; let cl, cwd='', sel=null, busy=false;
+  const q=s=>d.q(s); q('#lv-name').value=(docName().replace(/\s*\*$/,''));
+  const run=async(fn)=>{ if(busy) return; busy=true; d.querySelectorAll('[data-l]').forEach(b=>b.disabled=true); try{ await fn(); }catch(e){ d.set('Chyba: '+e.message); d.log('i','CHYBA: '+e.message); if(/zrušen|ENQ|Timeout/.test(e.message)) d.q('.ce-log').open=true; } finally{ busy=false; d.querySelectorAll('[data-l]').forEach(b=>b.disabled=false); } };
+  const fmtT=t=>t? new Date(t*1000).toLocaleString('cs-CZ',{day:'2-digit',month:'2-digit',year:'2-digit',hour:'2-digit',minute:'2-digit'}) : '';
+  async function refresh(){ d.set('Načítám adresář…'); cwd=await cl.pwd(); q('#lv-path').value=cwd; const L=await cl.list(); L.sort((a,b)=>(b.dir-a.dir)||a.name.localeCompare(b.name)); sel=null;
+    q('#lv-list').innerHTML=`<table><thead><tr><th>Jméno</th><th>Velikost</th><th>Datum</th></tr></thead><tbody>${L.map((e,i)=>`<tr data-i="${i}" class="${e.dir?'dir':''}"><td>${e.dir?'📁 ':''}${esc(e.name)}${e.prot?' 🔒':''}</td><td>${e.dir?'':e.size}</td><td>${fmtT(e.time)}</td></tr>`).join('')||'<tr><td colspan="3" class="muted">prázdný adresář</td></tr>'}</tbody></table>`;
+    q('#lv-list').querySelectorAll('tr[data-i]').forEach(tr=>{ const e=L[+tr.dataset.i];
+      tr.onclick=()=>{ q('#lv-list').querySelectorAll('tr.on').forEach(x=>x.classList.remove('on')); tr.classList.add('on'); sel=e; if(!e.dir) q('#lv-name').value=e.name; };
+      tr.ondblclick=()=>run(async()=>{ if(e.dir){ if(!(await cl.enter(cwd,e.name))) throw new Error('Nelze vstoupit do '+e.name); await refresh(); } else await get(e); }); });
+    d.set(`${cwd}  –  ${L.length} položek`+(cl.info.control?`  ·  ${cl.info.control} ${cl.info.nc||''}`:'')); }
+  const full=n=>/:/.test(n)? n : (/[\\:]$/.test(cwd)? cwd+n : cwd+'\\'+n);
+  async function get(e){ const path=full(e.name); d.set('Stahuji '+path+'…',0); const b=await cl.download(path,n=>d.set(`Stahuji ${e.name}: ${n} B`, e.size? n/e.size : null)); d.set(`Staženo ${e.name} (${b.length} B) – otevřeno v editoru`,1); loadReceived(b,e.name); dncSave({dir:cwd}); }
+  async function put(){ let n=q('#lv-name').value.trim(); if(!n) throw new Error('Zadej jméno souboru'); if(!/\.[A-Za-z0-9%]+$/.test(n)) n+= isHH()? '.H' : '.I';
+    const data=lsvText(lc); const path=full(n); let ow=false;
+    if(await cl.exists(path)){ ow=confirm(`Soubor ${path} na řízení už existuje. Přepsat?`); if(!ow){ d.set('Odeslání zrušeno'); return; } }
+    d.set('Odesílám '+path+'…',0); await cl.upload(path,data,ow,k=>d.set(`Odesílám ${n}: ${k} / ${data.length} B`, k/data.length));
+    d.set(`Odesláno ${path} (${data.length} B)`,1); toast('Program odeslán do TNC: '+n); dncSave({dir:cwd}); await refresh(); }
+  d.addEventListener('click',ev=>{ const b=ev.target.closest('[data-l]'); if(!b||!cl) return; const a=b.dataset.l;
+    if(a==='up') run(async()=>{ if(!(await cl.up(cwd))) throw new Error('Nelze o úroveň výš'); await refresh(); });
+    if(a==='go') run(async()=>{ await cl.cd(q('#lv-path').value); await refresh(); });
+    if(a==='ref') run(refresh);
+    if(a==='get') run(async()=>{ if(!sel||sel.dir) throw new Error('Vyber soubor'); await get(sel); });
+    if(a==='put') run(put);
+    if(a==='del') run(async()=>{ if(!sel||sel.dir) throw new Error('Vyber soubor'); if(!confirm('Smazat '+full(sel.name)+' na řízení?')) return; await cl.expect('C_FD',cstr(full(sel.name)),'T_OK'); d.set('Smazáno '+sel.name); await refresh(); });
+  });
+  d.onEnd=()=>{ (async()=>{ if(cl&&!busy&&!link.stopped){ try{ await Promise.race([cl.logout(),sleep(4000)]); }catch(e){} } link.stop(); await link.close(); })(); };
+  busy=true;
+  try{ await link.open(lc); const tr=new Lsv2Serial(link,lc); cl=new Lsv2Client(tr,m=>d.log('i',m)); d.set('Přihlašuji (A_LG INSPECT / FILE)…');
+    await cl.configure(); const st=dncState(); if(st.dir){ try{ await cl.cd(st.dir); }catch(e){} } busy=false; await run(refresh);
+    if(intent==='send') q('#lv-name').focus(); }
+  catch(e){ busy=false; d.set('Chyba: '+e.message); d.log('i','CHYBA: '+e.message); d.q('.ce-log').open=true; }
 }
 function dlgDnc(){
-  const c=dncCfg();
-  const d=dialog('Nastavení přenosu (RS-232)',`<p class="muted">Přenos běží přímo z prohlížeče přes USB–RS232 převodník (Chrome/Edge na počítači, stránka přes https). Nastavení musí odpovídat stroji.</p>
-   <div class="grid2">
-    <label>Rychlost [Bd]<select id="dn-baud">${[1200,2400,4800,9600,19200,38400,57600,115200].map(b=>`<option${b==c.baud?' selected':''}>${b}</option>`).join('')}</select></label>
-    <label>Datové bity<select id="dn-db"><option${c.dataBits==7?' selected':''}>7</option><option${c.dataBits==8?' selected':''}>8</option></select></label>
-    <label>Parita<select id="dn-par"><option value="none">žádná</option><option value="even">sudá (even)</option><option value="odd">lichá (odd)</option></select></label>
-    <label>Stop bity<select id="dn-sb"><option${c.stopBits==1?' selected':''}>1</option><option${c.stopBits==2?' selected':''}>2</option></select></label>
-    <label>Řízení toku<select id="dn-flow"><option value="xon">XON/XOFF (software)</option><option value="hw">RTS/CTS (hardware)</option><option value="none">žádné</option></select></label>
+  const s=dncState(); const c=Object.assign({},s.preset==='custom'? s.custom : DNC_PRESETS[s.preset]);
+  const opts=Object.entries(DNC_PRESETS).map(([k,v])=>`<option value="${k}">${esc(v.label)}</option>`).join('')+'<option value="custom">Vlastní nastavení</option>';
+  const d=dialog('Nastavení přenosu (RS-232)',`<p class="muted">Přenos běží přímo z prohlížeče přes USB–RS232 převodník (Chrome/Edge na počítači, stránka přes https). Předvolby jsou ověřené hodnoty z TNC Link.</p>
+   <label>Stroj / předvolba<select id="dn-pre">${opts}</select></label><p id="dn-note" class="muted"></p>
+   <fieldset id="dn-fs"><div class="grid2">
+    <label>Protokol<select id="dn-mode"><option value="text">Text EXT/ME (blokový přenos)</option><option value="lsv2">LSV-2 (soubory, jako TNCremo)</option></select></label>
+    <label>Rychlost [Bd]<select id="dn-baud">${[1200,2400,4800,9600,19200,38400,57600,115200].map(b=>`<option>${b}</option>`).join('')}</select></label>
+    <label>Datové bity<select id="dn-db"><option>7</option><option>8</option></select></label>
+    <label>Parita<select id="dn-par"><option value="none">žádná (N)</option><option value="even">sudá (E)</option><option value="odd">lichá (O)</option></select></label>
+    <label>Stop bity<select id="dn-sb"><option>1</option><option>2</option></select></label>
     <label>Konec řádku<select id="dn-eol"><option value="crlf">CR LF</option><option value="lf">LF</option><option value="cr">CR</option></select></label>
-    <label>Znaky na začátek<input id="dn-st" value="${esc(c.start)}" placeholder="např. %  nebo \\x12"></label>
-    <label>Znaky na konec<input id="dn-en" value="${esc(c.end)}" placeholder="např. \\x03 nebo \\x14"></label>
-    <label>Konec příjmu po nečinnosti [s]<input id="dn-idle" type="number" min="1" max="120" value="${c.idle}"></label>
+    <label>Čekat na start [s]<input id="dn-st" type="number" min="5" max="600"></label>
+    <label>Konec příjmu po nečinnosti [s]<input id="dn-idle" type="number" min="0" max="120"></label>
+    <label>Pauza mezi řádky [ms]<input id="dn-ld" type="number" min="0" max="2000"></label>
+    <label>BCC (LSV-2)<select id="dn-bcc"><option value="data">XOR data + ETX (TNCremo)</option><option value="stuffed">XOR data + DLE ETX (DIN 66019)</option><option value="none">bez BCC</option></select></label>
    </div>
-   <div class="opts"><label><input type="checkbox" id="dn-asc"${c.ascii?' checked':''}> odeslat bez diakritiky</label><label><input type="checkbox" id="dn-up"${c.upper?' checked':''}> převést na velká písmena</label></div>`,
-   [{label:'Vybrat port…',fn:async()=>{ if(!('serial' in navigator)){ d.sum('Prohlížeč nepodporuje Web Serial'); return; } try{ port=await navigator.serial.requestPort(); const i=port.getInfo(); d.sum('Port vybrán'+(i.usbVendorId?` (USB ${i.usbVendorId.toString(16)}:${(i.usbProductId||0).toString(16)})`:'')); }catch(e){ d.sum('Port nevybrán'); } }},
-    {label:'Uložit',primary:true,fn:()=>{ LS.set('dnc',{baud:+d.q('#dn-baud').value, dataBits:+d.q('#dn-db').value, parity:d.q('#dn-par').value, stopBits:+d.q('#dn-sb').value, flow:d.q('#dn-flow').value, eol:d.q('#dn-eol').value, start:d.q('#dn-st').value, end:d.q('#dn-en').value, idle:Math.max(1,num(d,'#dn-idle')||5), ascii:d.q('#dn-asc').checked, upper:d.q('#dn-up').checked}); toast('Nastavení přenosu uloženo'); d.closeDlg(); }}],{wide:true});
-  d.q('#dn-par').value=c.parity; d.q('#dn-flow').value=c.flow; d.q('#dn-eol').value=c.eol;
+   <div class="opts"><label><input type="checkbox" id="dn-dc1"> čekat na DC1 před odesláním</label><label><input type="checkbox" id="dn-xon"> XON/XOFF (DC1/DC3)</label><label><input type="checkbox" id="dn-etx"> na konec ETX</label><label><input type="checkbox" id="dn-rx"> při příjmu poslat DC1</label><label><input type="checkbox" id="dn-hw"> RTS/CTS</label></div></fieldset>
+   <div class="opts"><label><input type="checkbox" id="dn-asc"> odeslat bez diakritiky</label><label><input type="checkbox" id="dn-up"> převést na velká písmena</label></div>`,
+   [{label:'Vybrat port…',fn:async()=>{ const p=await getPort(true); if(!p){ d.sum('Port nevybrán'); return; } const i=p.getInfo(); d.sum('Port vybrán'+(i.usbVendorId?` (USB ${i.usbVendorId.toString(16)}:${(i.usbProductId||0).toString(16)})`:'')); }},
+    {label:'Uložit',primary:true,fn:()=>{ const pre=q('#dn-pre').value; const o={preset:pre};
+      if(pre==='custom') o.custom=read(); else { const cur=read(); const po=Object.assign({},LS.get('dnc2',{}).presetOpts); po[pre]={ascii:cur.ascii,upper:cur.upper}; o.presetOpts=po; Object.assign(DNC_PRESETS[pre],po[pre]); }
+      dncSave(o); refreshDncLabel(); toast('Nastavení přenosu uloženo'); d.closeDlg(); }}],{wide:true});
+  const q=x=>d.q(x);
+  function fill(v){ q('#dn-mode').value=v.mode; q('#dn-baud').value=v.baud; q('#dn-db').value=v.dataBits; q('#dn-par').value=v.parity; q('#dn-sb').value=v.stopBits; q('#dn-eol').value=v.eol||'crlf';
+    q('#dn-st').value=v.startTimeout||120; q('#dn-idle').value=v.idle!=null?v.idle:10; q('#dn-ld').value=v.lineDelay||0; q('#dn-bcc').value=v.bcc||'data';
+    q('#dn-dc1').checked=!!v.waitDc1; q('#dn-xon').checked=!!v.xon; q('#dn-etx').checked=!!v.etx; q('#dn-rx').checked=!!v.rxDc1; q('#dn-hw').checked=!!v.hw; q('#dn-asc').checked=v.ascii!==false; q('#dn-up').checked=!!v.upper; vis(); }
+  function read(){ return {label:'Vlastní nastavení', mode:q('#dn-mode').value, baud:+q('#dn-baud').value, dataBits:+q('#dn-db').value, parity:q('#dn-par').value, stopBits:+q('#dn-sb').value, eol:q('#dn-eol').value,
+    startTimeout:Math.max(5,num(d,'#dn-st')||120), idle:Math.max(0,num(d,'#dn-idle')||0), lineDelay:Math.max(0,num(d,'#dn-ld')||0), bcc:q('#dn-bcc').value,
+    waitDc1:q('#dn-dc1').checked, xon:q('#dn-xon').checked, etx:q('#dn-etx').checked, rxDc1:q('#dn-rx').checked, hw:q('#dn-hw').checked, ascii:q('#dn-asc').checked, upper:q('#dn-up').checked}; }
+  function vis(){ const lsv=q('#dn-mode').value==='lsv2'; ['#dn-eol','#dn-ld','#dn-dc1','#dn-xon','#dn-etx','#dn-rx'].forEach(x=>q(x).closest('label').style.display=lsv?'none':''); q('#dn-bcc').closest('label').style.display=lsv?'':'none'; }
+  function pre(){ const k=q('#dn-pre').value; const v= k==='custom'? dncState().custom : DNC_PRESETS[k]; fill(v); q('#dn-fs').disabled= k!=='custom'; q('#dn-note').textContent= k==='custom'? 'Vlastní hodnoty – musí odpovídat nastavení rozhraní na stroji (MOD → nastavení datového rozhraní).' : v.note; }
+  q('#dn-pre').value=s.preset; q('#dn-pre').onchange=pre; q('#dn-mode').onchange=vis; pre();
+}
+function applyPresetOpts(){ const po=LS.get('dnc2',{}).presetOpts||{}; for(const k in po) if(DNC_PRESETS[k]) Object.assign(DNC_PRESETS[k],po[k]); }
+function refreshDncLabel(){ const s=$('#ce-dnc-pre'); if(s){ s.value=dncState().preset; const g=s.closest('.rgroup'); if(g&&g.refresh) g.refresh(); } }
+function dncPresetSelect(){
+  const g=document.createElement('div'); g.className='rgroup'; const s=dncState();
+  g.innerHTML=`<div class="rbtns ce-dncsel"><label>Stroj<select id="ce-dnc-pre" title="Předvolba přenosu">${Object.entries(DNC_PRESETS).map(([k,v])=>`<option value="${k}">${esc(v.label)}</option>`).join('')}<option value="custom">Vlastní nastavení</option></select></label>
+    <span class="muted" id="ce-dnc-info"></span></div><div class="rcap">Stroj</div>`;
+  const sel=g.querySelector('select'); sel.value=s.preset;
+  const info=()=>{ const c=dncCfg(); g.querySelector('#ce-dnc-info').textContent= c.mode==='lsv2'? `LSV-2 · ${c.baud} ${c.dataBits}${{none:'N',even:'E',odd:'O'}[c.parity]}${c.stopBits} · BCC ${c.bcc==='data'?'data+ETX':c.bcc}` : `Text · ${c.baud} ${c.dataBits}${{none:'N',even:'E',odd:'O'}[c.parity]}${c.stopBits}${c.waitDc1?' · DC1':''}${c.xon?' · XON/XOFF':''}${c.etx?' · ETX':''}`; };
+  sel.onchange=()=>{ dncSave({preset:sel.value}); info(); toast('Přenos: '+presetLabel()); };
+  g.refresh=info; info(); return g;
 }
 
 /* ================================================================ klávesové zkratky */
@@ -3176,7 +3607,7 @@ function build(){
   // NC funkce
   const ncFirst=pN.querySelector('.rgroup');
   pN.insertBefore(group('Vložit / vyjmout',[[{cmd:'ceSkip',icon:'skip',label:'Přeskočit bloky',title:'Vložit znak přeskočení / před vybrané bloky'},{cmd:'ceUnskip',icon:'unskip',label:'Zrušit přeskočení',title:'Odstranit znaky přeskočení bloku (výběr nebo celý program)'},{cmd:'ceBlank',icon:'blank',label:'Prázdné řádky',title:'Odstranit prázdné řádky'}],[{cmd:'ceNoComm',icon:'nocomm',label:'Vymazat komentáře',title:'Odstranit komentáře ; a řádky * -'},{cmd:'ceInsText',icon:'instext',label:'Vložit text',title:'Vložit text do řádků'},{cmd:'ceDelText',icon:'deltext',label:'Vymazat text',title:'Vymazat text z řádků'}],[{cmd:'ceUpper',icon:'upper',label:'VELKÁ',title:'Velká písmena (Ctrl+U)'},{cmd:'ceLower',icon:'lower',label:'malá',title:'Malá písmena (Ctrl+Shift+U)'}]]), ncFirst.nextSibling);
-  pN.appendChild(group('Změnit',[[{cmd:'ceMath',icon:'math',label:'Matematika',title:'Jednoduché matematické funkce (Ctrl+Shift+M)'},{cmd:'ceFeed',icon:'feed',label:'Posuv %',title:'Nastavení posuvu v procentech'},{cmd:'ceSpeed',icon:'spindle',label:'Otáčky %',title:'Upravit otáčky v procentech'}],[{cmd:'ceRot',icon:'rotate',label:'Natočení',title:'Natočit konturu kolem středu'},{cmd:'ceMir',icon:'mirror',label:'Zrcadlení',title:'Zrcadlit konturu podle osy'},{cmd:'ceShift',icon:'shift',label:'Posunutí',title:'Posunout konturu o X/Y/Z'}],[{cmd:'ceIso',icon:'iso',label:'Na ISO',title:'Převést program Heidenhain na Sinumerik / ISO'},{cmd:'ceCalc',icon:'calc',label:'Kalkulačka',title:'Kalkulačka (Ctrl+K)'}]]));
+  pN.appendChild(group('Změnit',[[{cmd:'ceMath',icon:'math',label:'Matematika',title:'Jednoduché matematické funkce (Ctrl+Shift+M)'},{cmd:'ceFeed',icon:'feed',label:'Posuv %',title:'Nastavení posuvu v procentech'},{cmd:'ceSpeed',icon:'spindle',label:'Otáčky %',title:'Upravit otáčky v procentech'}],[{cmd:'ceRot',icon:'rotate',label:'Natočení',title:'Natočit konturu kolem středu'},{cmd:'ceMir',icon:'mirror',label:'Zrcadlení',title:'Zrcadlit konturu podle osy'},{cmd:'ceShift',icon:'shift',label:'Posunutí',title:'Posunout konturu o X/Y/Z'}],[{cmd:'ceIso',icon:'iso',label:'Na ISO',title:'Převést program Heidenhain na Sinumerik / ISO'},{cmd:'ceIsoHh',icon:'isohh',label:'Na Heidenhain',title:'Převést program ISO / Sinumerik na Heidenhain Klartext'},{cmd:'ceCalc',icon:'calc',label:'Kalkulačka',title:'Kalkulačka (Ctrl+K)'}]]));
   pN.appendChild(group('Informace',[[{cmd:'info',icon:'stats',label:'Statistiky drah',title:'Rozsah X/Y/Z, čas obrábění, varování'},{cmd:'ceTools',icon:'toollist',label:'Seznam nástrojů',title:'Vytvořit seznam nástrojů (Ctrl+Shift+L)'}]]));
   const mg=group('Makra',[{cmd:'ceMacroIns',icon:'macroins',label:'Vložit makro',title:'Vložit vybrané makro (F2)'},[{cmd:'ceMacroNew',icon:'macronew',label:'Z textu',title:'Vytvořit makro z vybraného textu'},{cmd:'ceMacroFind',icon:'macrofind',label:'Vyhledat',title:'Vyhledat makro v programu'},{cmd:'ceMacroSet',icon:'macroset',label:'Nastavení',title:'Nastavení maker'}]]);
   const lab=document.createElement('label'); lab.className='rsel'; lab.title='Vybrané makro'; lab.innerHTML='<select id="ce-macro" aria-label="Makro"></select><span>Název makra</span>'; mg.querySelector('.rbtns').insertBefore(lab,mg.querySelector('.rbtns').firstChild);
@@ -3200,8 +3631,9 @@ function build(){
   pC.appendChild(group('Synchronizace',[{cmd:'ceCmpL',icon:'syncl',label:'Převzít zprava',title:'Převzít rozdíl z pravého souboru do programu (Ctrl+←)'},{cmd:'ceCmpR',icon:'syncr',label:'Přepsat vpravo',title:'Přepsat rozdíl v pravém souboru (Ctrl+→)'},{cmd:'ceCmpEnd',icon:'close',label:'Konec',title:'Konec porovnání (Esc)'}]));
   // Přenos
   const pT=addTab('dnc','Přenos');
-  pT.appendChild(group('Přenos RS-232',[{cmd:'ceSend',icon:'send',label:'Odeslat',title:'Odeslat program do stroje'},{cmd:'ceRecv',icon:'recv',label:'Přijmout',title:'Přijmout program ze stroje'},{cmd:'ceDncSet',icon:'port',label:'Nastavení',title:'Nastavení sériového přenosu'}]));
-  pT.appendChild(group('Převod',[{cmd:'ceIso',icon:'iso',label:'Heidenhain → ISO',title:'Převést program na Sinumerik / ISO'}]));
+  applyPresetOpts(); pT.appendChild(dncPresetSelect());
+  pT.appendChild(group('Přenos RS-232',[{cmd:'ceSend',icon:'send',label:'Odeslat',title:'Odeslat program do stroje (podle zvolené předvolby: text EXT/ME nebo LSV-2)'},{cmd:'ceRecv',icon:'recv',label:'Přijmout',title:'Přijmout program ze stroje'},{cmd:'ceLsv',icon:'folder',label:'Soubory TNC',title:'Správce souborů TNC přes LSV-2 (115200 8N1, jako TNCremo)'},{cmd:'ceDncSet',icon:'port',label:'Nastavení',title:'Nastavení sériového přenosu'}]));
+  pT.appendChild(group('Převod',[{cmd:'ceIso',icon:'iso',label:'Heidenhain → ISO',title:'Převést program Heidenhain na Sinumerik / ISO'},{cmd:'ceIsoHh',icon:'isohh',label:'ISO → Heidenhain',title:'Převést program ISO / Sinumerik na Heidenhain Klartext'}]));
   refreshMacroSel(); $('#ce-macro').addEventListener('change',e=>LS.set('ce.macro',+e.target.value));
   return true;
 }
@@ -3213,7 +3645,7 @@ function commands(){
     ceZoomIn:()=>zoom(1), ceZoomOut:()=>zoom(-1), ceFull:fullScreen, ceMeasure:toggleMeasure, ceBBox:toggleBBox, ceDxf:exportDXF, ceNMove:()=>stepTo('move'), ceNCut:()=>stepTo('cut'), ceNZ:()=>stepTo('z'), ceNTool:()=>stepTo('tool'), ceSimCtl:toggleSimCtl,
     ceToolVis:()=>{ toolHidden=!toolHidden; toolLook(); }, ceToolGlass:()=>{ toolGlass=!toolGlass; toolLook(); }, ceRegen:()=>{ const S=window.KlarViewSolid; if(S){ if(!solidOn()) S.setOn(true); S.rebuild(); toast('Solid přepočítán'); } }, ceStock:dlgStock,
     ceCmpFile:compareFile, ceCmpOrig:compareOrig, ceCmpFirst:()=>cmp&&cmp.go(0), ceCmpPrev:()=>cmp&&cmp.go(cmp.cur-1), ceCmpNext:()=>cmp&&cmp.go(cmp.cur+1), ceCmpLast:()=>cmp&&cmp.go(cmp.hunks.length-1), ceCmpL:()=>sync('L'), ceCmpR:()=>sync('R'), ceCmpEnd:endCompare,
-    ceKeys:dlgKeys, ceSend:dncSend, ceRecv:dncRecv, ceDncSet:dlgDnc});
+    ceKeys:dlgKeys, ceSend:dncSend, ceRecv:dncRecv, ceDncSet:dlgDnc, ceLsv:()=>lsvBrowser(''), ceIsoHh:dlgIsoHh});
 }
 function boot(){
   if(!window.__kvCmd||!ed()){ return setTimeout(boot,100); }
@@ -3230,7 +3662,7 @@ function boot(){
   // tlačítko krokování i v panelu simulace
   const sb=$('#simbar .simbtns'); if(sb){ [['ceNCut','ncut','Další řezný pohyb'],['ceNZ','nz','Další úroveň Z'],['ceNTool','ntool','Další nástroj']].forEach(([c,i,t])=>{ const b=document.createElement('button'); b.type='button'; b.dataset.cmd=c; b.title=t; b.className='ce-sb'; b.innerHTML=ic(ICON[i]); sb.insertBefore(b,$('#sim-speed')); }); }
 }
-window.CNCEdit={hhTransform, hhToIso, mathApply, diffLines, calcEval, macroExpand, splitHH, fmtNum};
+window.CNCEdit={hhTransform, hhToIso, isoToHh, Lsv2Serial, textPrepare, guessName, mathApply, diffLines, calcEval, macroExpand, splitHH, fmtNum};
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',()=>setTimeout(boot,0)); else setTimeout(boot,0);
 })();
 </script>

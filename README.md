@@ -26,3 +26,11 @@ cd /root/cnc-edit && git pull && src/deploy.sh                # další verze
   rozsah drah, export DXF, další pohyb/řez/úroveň Z/nástroj, nastavení obrobku, nástroj skrýt/průhledný.
 - Porovnání souborů (se souborem / s verzí při otevření), přenos RS-232 přes Web Serial (Chrome/Edge).
 - Přehled zkratek: F1.
+
+## Funkce 1.3
+- Přenos: předvolby strojů s ověřenými hodnotami z TNC Link
+  - iTNC 530 / TNC 4xx – text EXT/ME, 9600 7E2: čeká na DC1, XON/XOFF, ETX na konci, CR LF; příjem s DC1 výzvou, konec ETX nebo 10 s nečinnosti.
+  - TNC 426/430 / iTNC 530 – LSV-2, 115200 8N1, BCC XOR data + ETX (jako TNCremo): správce souborů TNC (výpis, otevřít, odeslat, smazat).
+  - Vlastní nastavení, protokol komunikace v okně přenosu.
+- Převod ISO (Fanuc) / Sinumerik → Heidenhain Klartext: G0–G3 (I/J, R, CR=, šroubovice → CP), G41/G42/G40, G90/G91, AC/IC,
+  ,R ,C / RND= CHR=, T/M6 → TOOL CALL, G81/G82/G83 → CYCL DEF 200, G4 → cyklus 9, BLK FORM z rozsahu drah; nepřevedené bloky jako komentář + seznam ke kontrole.
