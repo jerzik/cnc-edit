@@ -52,7 +52,7 @@ DLG = """<dialog id="dlg-kvs-tools" class="dlg">
 rep('<footer id="status">', DLG)
 # zpřístupnit výsledek parseru
 rep('function zd(n){', 'function zd(n){window.__kvLast=n;try{window.dispatchEvent(new CustomEvent("kv:parsed",{detail:n}))}catch(e){}')
-rep('Nd="1.0.0"', 'Nd="1.3.0"')
+rep('Nd="1.0.0"', 'Nd="1.3.1"')
 # zpřístupnit příkazy a interní funkce pro vrstvu ncfunc.js
 rep('var cb={new:ib,', 'var cb=window.__kvCmd={_tab:(n,u)=>Bd(n,u),_mt:()=>Mt,_load:(b,n)=>Ws(b,n),_toast:(m,b)=>jt(m,b),_simTo:n=>{ei();Di=Kt[n]||0;rn(n)},new:ib,')
 rep('"view-right":()=>Mt.setView("right"),', '"view-right":()=>Mt.setView("right"),"view-left":()=>Mt.setView("left"),"view-back":()=>Mt.setView("back"),"view-bottom":()=>Mt.setView("bottom"),')
@@ -60,6 +60,7 @@ rep('back:[180,90]}', 'back:[180,90],bottom:[0,180]}')
 rep('function Ws(n,t,e={}){', 'function Ws(n,t,e={}){setTimeout(()=>window.dispatchEvent(new CustomEvent("kv:loaded")),0);')
 # ---------------------------------------------------------------- CNC Edit
 rep('<title>KlarView</title>', '<title>CNC Edit</title>')
+rep('gt.name+" \\u2013 KlarView"', 'gt.name+" \\u2013 CNC Edit"')
 rep('<a class="brand" id="brand" title="KlarView"><span class="logo"></span>KlarView <small id="ver"></small></a>',
     '<a class="brand" id="brand" title="CNC Edit"><span class="logo"></span>CNC Edit <small id="ver"></small></a>')
 ICON_WIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 8h18M12 8v12"/><path d="M14.5 17l2-4 1.5 2 1-1.5" /></svg>'
@@ -126,6 +127,8 @@ table.ce-stock td, table.ce-stock th { padding: 3px 6px; } table.ce-stock input 
 .ce-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
 .ce-calc-out { font: 600 20px/1.4 monospace; margin: 8px 0; } .ce-calc-h { font: 12px monospace; color: var(--muted); max-height: 120px; overflow: auto; }
 .ce-warn { font-size: 12px; color: var(--muted); max-height: 110px; overflow: auto; margin-top: 6px; }
+.warns .ce-fix { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; } .warns .ce-fix-i { flex-basis: 100%; font-size: 11.5px; color: var(--muted); } .warns .ce-fix button, .ce-fixdlg button, .ce-fixall { font-size: 12px; padding: 2px 8px; border: 1px solid var(--line); border-radius: 4px; background: var(--panel); color: var(--fg); cursor: pointer; } .warns .ce-fix button.primary, .ce-fixdlg button.primary, .ce-fixall { background: var(--accent); border-color: var(--accent); color: #fff; } .ce-fixall { margin: 0 0 6px; padding: 4px 10px; }
+.ce-fixdlg { padding: 6px 0 10px; border-bottom: 1px solid var(--line); } .ce-fixdlg p { margin: 4px 0; font-size: 12px; } .ce-fixdlg div { display: flex; gap: 6px; flex-wrap: wrap; }
 .ce-log summary { cursor: pointer; font-size: 12px; color: var(--muted); margin-top: 6px; } .ce-log pre { max-height: 180px; overflow: auto; font: 11px/1.35 ui-monospace, Consolas, monospace; background: var(--panel2); padding: 6px 8px; border-radius: 4px; margin: 4px 0 0; white-space: pre-wrap; word-break: break-all; }
 .ce-lsv { display: flex; flex-direction: column; gap: 6px; margin-bottom: 8px; } .ce-lsv-bar { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; } .ce-lsv-bar input { flex: 1; min-width: 120px; font-family: ui-monospace, Consolas, monospace; } .ce-lsv-bar label { display: inline-flex !important; flex-direction: row !important; align-items: center; gap: 6px; flex: 1; }
 .ce-lsv-list { height: 240px; overflow: auto; border: 1px solid var(--line); border-radius: 4px; } .ce-lsv-list table { width: 100%; border-collapse: collapse; font-size: 12px; } .ce-lsv-list th { position: sticky; top: 0; background: var(--panel2); text-align: left; font-weight: 600; padding: 3px 8px; } .ce-lsv-list td { padding: 2px 8px; white-space: nowrap; cursor: default; } .ce-lsv-list td:nth-child(2) { text-align: right; } .ce-lsv-list tr.on td { background: var(--accent); color: #fff; } .ce-lsv-list tr.dir td:first-child { font-weight: 600; }

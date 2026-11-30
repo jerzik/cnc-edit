@@ -117,6 +117,7 @@ const ICON={
   rotate:'<path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4h-4"/><path d="M9 14l3-5 3 5z"/>',
   mirror:'<path d="M12 3v18" stroke-dasharray="2 2"/><path d="M9 7 4 17h5zM15 7l5 10h-5z"/>',
   shift:'<path d="M4 15l4-5 4 5z"/><path d="M12 9l4-5 4 5z" stroke-dasharray="2 1.5"/><path d="M9 12h6l-2-2M15 12l-2 2"/>',
+  win:'<path d="M3 5.5l7-1v7H3zM11 4.4 21 3v8.5H11zM3 12.5h7v7l-7-1zM11 12.5h10V21l-10-1.4z"/>',
   folder:'<path d="M3 6h6l2 2h10v11H3z"/><path d="M3 10h18"/>',
   isohh:'<path d="M13 6h7v12h-7z"/><path d="M4 9h6M4 13h6M4 17h4"/><path d="M13 12h-3l1.5-1.5M10 12l1.5 1.5"/>',
   iso:'<path d="M4 6h7v12H4z"/><path d="M14 9h6M14 13h6M14 17h4"/><path d="M11 12h3l-1.5-1.5M14 12l-1.5 1.5"/>',
@@ -1366,6 +1367,98 @@ function dncPresetSelect(){
   g.refresh=info; info(); return g;
 }
 
+/* ================================================================ Varování → návrhy oprav */
+const VIEW_ONLY=[/se zobrazuje jen/, /se nezobrazuje/, /^Starý cyklus/, /^Cyklus 19/, /^Funkce PLANE/, /CALL PGM/, /TRANS DATUM TABLE/, /tabulky \(#\)/, /^APPR je zobrazeno/, /^Volné programování obrysu/, /^FN 18/, /^Příliš mnoho bodů/, /PATTERN DEF: podporov/];
+function blockPts(b){
+  const P=window.__kvLast; if(!P||!P.segBlock) return null; const out=[];
+  for(let s=0;s<P.segBlock.length;s++){ if(P.segBlock[s]!==b) continue; const a=P.segStart[s], n=P.segLen[s]; for(let i=0;i<n;i++){ const k=(a+i)*3; out.push([P.pts[k],P.pts[k+1],P.pts[k+2]]); } }
+  return out.length? out : null;
+}
+function blockLength(b){ const P=window.__kvLast; let L=0; if(!P||!P.segLength) return 0; for(let s=0;s<P.segBlock.length;s++) if(P.segBlock[s]===b) L+=P.segLength[s]; return L; }
+/** nahradí kód bloku na řádku i (zachová číslo bloku a komentář) */
+function setCode(L,i,fn){ const h=splitHH(L[i]); const nc=fn(h.code.trim()); if(nc==null) return false; L[i]=(h.pre||(isHH()?'0 ':''))+nc+(h.comment?' '+h.comment:''); return true; }
+const fx=v=>fmtNum(v,{dec:3,trim:true,sign:true});
+const setAxis=(code,ax,v)=>{ const re=new RegExp('(^|\\s)I?'+ax+'[+-]?\\d*\\.?\\d+(?![\\d.])'); return re.test(code)? code.replace(re,'$1'+ax+fx(v)) : code.replace(/^(\S+)/,'$1 '+ax+fx(v)); };
+function lastCC(L,i){ for(let j=i-1;j>=0;j--){ const c=splitHH(L[j]).code.trim().toUpperCase(); if(/^CC\b/.test(c)){ const g=getCoords(c); return (g.X!=null&&g.Y!=null&&g.IX==null&&g.IY==null)? [g.X,g.Y] : null; } if(/^(TOOL\s+CALL|CYCL\s+DEF\s+(7|10|11|26)\b|LBL)/.test(c)) return null; } return null; }
+/** návrhy oprav pro jedno varování: [{label, run(L)→zpráva|false, hint}] */
+function fixesFor(w){
+  const m=w.msg||'', i=w.line, L0=lines(), code=(splitHH(L0[i]||'').code||'').trim(), C=code.toUpperCase(); let r;
+  const out=[]; const add=(label,run,title)=>out.push({label,run,title});
+  if(VIEW_ONLY.some(re=>re.test(m))) return {info:'Omezení náhledu – v programu nejde o chybu, na stroji proběhne normálně. Není co opravovat.', fixes:[]};
+  if(r=/^CR: poloměr R([\d.]+) je menší než polovina tětivy \(([\d.]+)\)/.exec(m)){
+    const half=+r[2], R=Math.ceil(half*1000-1e-6)/1000;
+    add(`Zvětšit R na ${fmtNum(R,{dec:3,trim:true})} (půlkruh)`, L=>setCode(L,i,c=>c.replace(/(^|\s)R([+-]?)\d*\.?\d+(?![\d.])/,(x,p,s)=>p+'R'+(s==='-'?'-':'+')+fmtNum(R,{dec:3,trim:true})))&&'Poloměr upraven na '+R, 'Nejmenší poloměr, který spojí start a konec – oblouk bude půlkruh');
+    add('Nahradit přímkou L', L=>setCode(L,i,c=>c.replace(/^CR\b/i,'L').replace(/\s+R[+-]?\d*\.?\d+(?![\d.])/,'').replace(/\s+DR[+-]/,''))&&'Oblouk nahrazen přímkou');
+    return {info:'Oblouk s tímto poloměrem nemůže spojit start a koncový bod – zkontroluj koncový bod nebo poloměr.', fixes:out};
+  }
+  if(r=/^Rozdíl poloměrů oblouku ([\d.]+) \(start R([\d.]+), konec R([\d.]+)\)/.exec(m)){
+    const d=+r[1], r0=+r[2], r1=+r[3]; const len=blockLength(w.block), th= len&&r0? len/((r0+r1)/2) : null; const sign= th!=null&&th>Math.PI? '-' : '+';
+    const cc=lastCC(L0,i), P=blockPts(w.block), g=getCoords(code);
+    const half= P&&P.length>1? Math.hypot(P[P.length-1][0]-P[0][0],P[P.length-1][1]-P[0][1])/2 : 0;
+    const Rn=Math.ceil(Math.max((r0+r1)/2,half)*1000-1e-6)/1000, Rs=fmtNum(Rn,{dec:3,trim:true});
+    add(`Převést na CR R${sign}${Rs}`, L=>setCode(L,i,c=>/^C\b/i.test(c)? c.replace(/^C\b/i,'CR').replace(/(\s+DR[+-])/,' R'+sign+Rs+'$1').replace(/^(CR(?:(?!\sR[+-]).)*)$/,'$1 R'+sign+Rs) : null)&&'Oblouk převeden na CR – start i konec zůstávají', 'Zachová start i koncový bod, poloměr = průměr startovního a koncového poloměru');
+    if(cc&&P&&g.IX==null&&g.IY==null){ const e=P[P.length-1], vx=e[0]-cc[0], vy=e[1]-cc[1], k=r0/Math.hypot(vx,vy), nx=cc[0]+vx*k, ny=cc[1]+vy*k;
+      add(`Posunout konec na kružnici (X${fx(nx)} Y${fx(ny)})`, L=>setCode(L,i,c=>setAxis(setAxis(c,'X',nx),'Y',ny))&&'Koncový bod posunut o '+fmtNum(d,{dec:3,trim:true})+' mm', 'Koncový bod se přesune na kružnici kolem CC – posune se tím i začátek dalšího prvku'); }
+    return {info:'Koncový bod neleží na kružnici kolem CC (rozdíl '+d+' mm). Řízení ohlásí chybu, pokud je rozdíl větší než jeho tolerance kružnice.', fixes:out};
+  }
+  if(/^CR: koncový bod je shodný se startem/.test(m)){ add('Smazat blok', L=>(L.splice(i,1),'Blok smazán')); return {info:'Oblouk CR nemůže začínat a končit ve stejném bodě – pro celý kruh použij CC + C.', fixes:out}; }
+  if(/^CT bez předchozího prvku/.test(m)){ add('Nahradit přímkou L', L=>setCode(L,i,c=>c.replace(/^CT\b/i,'L'))&&'CT nahrazeno přímkou'); return {info:'Tečný oblouk CT potřebuje předchozí prvek obrysu, ke kterému je tečný.', fixes:out}; }
+  if(r=/^Neznámý blok „(.*)“/.exec(m)){
+    add('Zakomentovat', L=>setCode(L,i,c=>'; '+deaccent(c).replace(/;/g,','))&&'Blok zakomentován', 'Řádek zůstane v programu jako komentář');
+    add('Smazat řádek', L=>(L.splice(i,1),'Řádek smazán'));
+    return {info:'Řízení tento zápis nezná – překlep, nebo blok z jiného systému.', fixes:out};
+  }
+  if(r=/^Návěští LBL (\S+) nenalezeno/.exec(m)){ const n=r[1]; const lbl=/^\d+$/.test(n)? n : '"'+n+'"';
+    add(`Doplnit prázdný podprogram LBL ${n}`, L=>{ let e=L.findIndex(l=>/^\s*\d*\s*END\s+PGM/i.test(l)); if(e<0) e=L.length; let at=e; for(let j=e-1;j>0;j--){ if(/^\s*\d*\s*LBL\s+0\b/i.test(L[j])){ at=j+1; break; } if(/M30|M2\b/.test(L[j])){ at=j+1; break; } } L.splice(at,0,'0 LBL '+lbl,'0 ; DOPLNIT PODPROGRAM','0 LBL 0'); return 'Podprogram LBL '+n+' doplněn na konec – doplň jeho obsah'; }, 'Vloží LBL … LBL 0 za konec hlavního programu');
+    return {info:'CALL LBL odkazuje na návěští, které v programu není.', fixes:out}; }
+  if(/^Kruh C bez středu CC/.test(m)) return {info:'Před blok C doplň střed kruhu CC X… Y… (nebo použij CR s poloměrem).', fixes:[]};
+  if(/^(LP|CP) bez pólu CC/.test(m)) return {info:'Před polární blok doplň pól CC X… Y….', fixes:[]};
+  if(/^CR bez poloměru R/.test(m)) return {info:'Doplň do bloku poloměr R+… (R+ = oblouk do 180°, R− = větší než 180°).', fixes:[]};
+  if(/bez definice CYCL DEF|bez definice cyklu/.test(m)) return {info:'Před volání (M99 / CYCL CALL) doplň definici cyklu CYCL DEF.', fixes:[]};
+  if(/bez PATTERN DEF/.test(m)) return {info:'Před CYCL CALL PAT doplň PATTERN DEF s polohami.', fixes:[]};
+  if(/^Nelze vyhodnotit/.test(m)) return {info:'Výraz nebo Q parametr nejde spočítat – zkontroluj závorky a jestli je Q parametr nastavený dřív.', fixes:[]};
+  if(/^FN 14/.test(m)) return {info:'Program sám hlásí chybu (FN 14) – zkontroluj podmínku, která na ni vede.', fixes:[]};
+  if(/nekonečná smyčka/.test(m)) return {info:'Zkontroluj skoky FN 9–12 / CALL LBL REP – podmínka možná nikdy neskončí.', fixes:[]};
+  if(/^Obrys LBL/.test(m)) return {info:'CYCL DEF 14 / CONTOUR DEF odkazuje na LBL, který v programu není.', fixes:[]};
+  return {info:'', fixes:[]};
+}
+const needRenum=(L,n0)=>isHH()&&(L.length!==n0||L.some((l,j)=>j>0&&/^0\s/.test(l)));
+function applyFix(f){
+  const L=lines(), hadNum=L.length; const msg=f.run(L); if(!msg) { toast('Opravu nelze použít',true); return false; }
+  applyLines(L,msg); if(needRenum(L,hadNum)) setTimeout(renumber,60); return true;
+}
+function decorateWarns(ul){
+  const W=(window.__kvLast&&window.__kvLast.warnings)||[];
+  ul.querySelectorAll('li[data-line]').forEach(li=>{
+    if(li.querySelector('.ce-fix')) return;
+    const line=+li.dataset.line, w=W.find(x=>x.line===line&&li.textContent.includes(String(x.msg).slice(0,20)))||W.find(x=>x.line===line); if(!w) return;
+    const r=fixesFor(w); const box=document.createElement('div'); box.className='ce-fix';
+    if(r.info){ const p=document.createElement('div'); p.className='ce-fix-i'; p.textContent=(r.fixes.length?'💡 ':'ℹ ')+r.info; box.appendChild(p); }
+    r.fixes.forEach((f,k)=>{ const b=document.createElement('button'); b.type='button'; b.textContent=f.label; if(f.title) b.title=f.title; if(!k) b.className='primary';
+      b.addEventListener('click',ev=>{ ev.stopPropagation(); ev.preventDefault(); applyFix(f); }); box.appendChild(b); });
+    if(box.childNodes.length) li.appendChild(box);
+  });
+  const sec=ul.parentElement; if(sec&&!sec.querySelector('.ce-fixall')){ const n=[...W].filter(w=>fixesFor(w).fixes.length).length; if(n>1){ const b=document.createElement('button'); b.type='button'; b.className='ce-fixall'; b.textContent=`Opravit vše doporučené (${n})`; b.title='U každého varování použije první (doporučenou) opravu'; b.onclick=ev=>{ ev.stopPropagation(); fixAll(); }; ul.before(b); } }
+}
+function fixAll(){
+  const W=((window.__kvLast&&window.__kvLast.warnings)||[]).slice().sort((a,b)=>b.line-a.line); const L=lines(); let n=0, del=false; const n0=L.length;
+  for(const w of W){ const r=fixesFor(w); if(!r.fixes.length) continue; if(r.fixes[0].run(L)) n++; }
+  if(!n){ toast('Není co opravit'); return; }
+  applyLines(L,'Opraveno varování: '+n); if(needRenum(L,n0)) setTimeout(renumber,60);
+}
+/** Ctrl+. – opravy pro varování na řádku s kurzorem */
+function dlgFixHere(){
+  const W=((window.__kvLast&&window.__kvLast.warnings)||[]); const c=curLine(); const ws=W.filter(w=>w.line===c);
+  if(!ws.length){ const nx=W.find(w=>w.line>c)||W[0]; if(!nx){ toast('Program je bez varování'); return; } gotoLine(nx.line); toast('Další varování: ř. '+(nx.line+1)+' – Ctrl+. pro opravu'); return; }
+  const parts=ws.map((w,j)=>{ const r=fixesFor(w); return `<div class="ce-fixdlg"><b>ř. ${w.line+1}</b> ${esc(w.msg)}${r.info?`<p class="muted">${esc(r.info)}</p>`:''}<div>${r.fixes.map((f,k)=>`<button type="button" data-w="${j}" data-f="${k}"${k?'':' class="primary"'} title="${esc(f.title||'')}">${esc(f.label)}</button>`).join('')}</div></div>`; }).join('');
+  const d=dialog('Oprava varování',parts,[],{wide:true});
+  d.addEventListener('click',ev=>{ const b=ev.target.closest('button[data-w]'); if(!b) return; ev.preventDefault(); const f=fixesFor(ws[+b.dataset.w]).fixes[+b.dataset.f]; if(f&&applyFix(f)) d.closeDlg(); });
+}
+function watchWarns(){
+  new MutationObserver(()=>{ document.querySelectorAll('ul.warns').forEach(decorateWarns); }).observe(document.body,{childList:true,subtree:true});
+  const sw=$('#st-warn'); if(sw) sw.title='Varování – klikni pro seznam s návrhy oprav (Ctrl+. na řádku s varováním)';
+}
+
 /* ================================================================ klávesové zkratky */
 function keys(e){
   const k=e.key, ctl=e.ctrlKey||e.metaKey, inDlg=e.target.closest&&e.target.closest('dialog');
@@ -1378,7 +1471,7 @@ function keys(e){
   const lk=k.length===1?k.toLowerCase():k;
   const map= ctl&&e.shiftKey ? {u:()=>setCase(false), p:()=>$('#ce-plotwin')&&$('#ce-plotwin').click(), l:dlgToolList, m:dlgMath}
            : ctl&&e.altKey ? {}
-           : ctl ? {p:doPrint, m:dlgRange, j:()=>K().goto&&K().goto(), u:()=>setCase(true), e:()=>renumber(), k:dlgCalc}
+           : ctl ? {p:doPrint, m:dlgRange, j:()=>K().goto&&K().goto(), u:()=>setCase(true), e:()=>renumber(), k:dlgCalc, '.':dlgFixHere}
            : e.altKey ? {}
            : {F1:dlgKeys, F2:dlgMacroInsertCur, F9:()=>$('#ce-plotwin')&&$('#ce-plotwin').click()};
   const f=map[lk]; if(f){ e.preventDefault(); e.stopPropagation(); f(); }
@@ -1388,7 +1481,7 @@ function dlgKeys(){
   const K=[['Soubor',[['Ctrl+O','Otevřít'],['Ctrl+S','Uložit'],['Ctrl+Shift+S','Uložit jako'],['Ctrl+P','Tisk programu / výběru'],['F1','Tento přehled']]],
     ['Editace',[['Ctrl+Z / Ctrl+Y','Zpět / znovu'],['Ctrl+C / X / V','Kopírovat / vyjmout / vložit'],['Ctrl+A','Vybrat vše'],['Ctrl+M','Označit / smazat rozsah'],['Ctrl+U','VELKÁ písmena'],['Ctrl+Shift+U','malá písmena']]],
     ['Hledání',[['Ctrl+F','Najít'],['F3 / Shift+F3','Další / předchozí výskyt'],['Ctrl+H','Nahradit'],['Ctrl+Shift+H','Hromadné nahrazení'],['Ctrl+G / Ctrl+J','Přejít na řádek / blok N'],['Alt+PgDn / Alt+PgUp','Další / předchozí TOOL CALL']]],
-    ['NC funkce',[['Ctrl+E','Přečíslovat bloky (Ctrl+T si prohlížeč nechává pro novou záložku)'],['Ctrl+Shift+M','Matematické funkce'],['Ctrl+Shift+L','Seznam nástrojů'],['Ctrl+K','Kalkulačka'],['F2','Vložit vybrané makro']]],
+    ['NC funkce',[['Ctrl+E','Přečíslovat bloky (Ctrl+T si prohlížeč nechává pro novou záložku)'],['Ctrl+Shift+M','Matematické funkce'],['Ctrl+Shift+L','Seznam nástrojů'],['Ctrl+K','Kalkulačka'],['Ctrl+.','Oprava varování na řádku (nebo skok na další varování)'],['F2','Vložit vybrané makro']]],
     ['Backplot',[['F9 / Ctrl+Shift+P','Okno backplotu zobrazit / skrýt'],['Mezerník','Spustit / zastavit simulaci'],['F, dvojklik','Celý program do okna'],['Kolečko myši','Přiblížit / oddálit']]],
     ['Porovnání',[['Ctrl+↓ / Ctrl+↑','Další / předchozí rozdíl'],['Ctrl+←','Převzít rozdíl zprava do programu'],['Ctrl+→','Přepsat rozdíl vpravo'],['Esc','Konec porovnání']]]];
   dialog('Klávesové zkratky',`<div class="ce-keys">${K.map(([h,r])=>`<div><h3>${h}</h3><table>${r.map(([k,t])=>`<tr><td><kbd>${esc(k)}</kbd></td><td>${esc(t)}</td></tr>`).join('')}</table></div>`).join('')}</div>`,[],{wide:true,noAutofocus:true});
@@ -1399,7 +1492,7 @@ function build(){
   const pE=panel('edit'), pN=panel('nc'), pP=panel('plot'), pF=panel('file');
   if(!pE||!pN||!pP) return false;
   // Soubor
-  pF.appendChild(group('Nápověda',[{cmd:'ceKeys',icon:'keys',label:'Zkratky',title:'Přehled klávesových zkratek (F1)'}]));
+  pF.appendChild(group('Nápověda',[{cmd:'ceKeys',icon:'keys',label:'Zkratky',title:'Přehled klávesových zkratek (F1)'}].concat(/Electron/.test(navigator.userAgent)?[]:[{cmd:'ceWin',icon:'win',label:'Pro Windows',title:'Stáhnout CNC Edit pro Windows 7–11 (bez instalace nebo s instalátorem)'}])));
   pF.insertBefore(group('Tisk a vložení',[[{cmd:'cePrint',icon:'print',label:'Tisk',title:'Tisk programu nebo výběru (Ctrl+P)'},{cmd:'ceInsFile',icon:'fileins',label:'Vložit soubor',title:'Vložit soubor na pozici kurzoru'},{cmd:'ceAppFile',icon:'fileapp',label:'Připojit soubor',title:'Připojit soubor na konec programu'}]]), pF.lastChild);
   // Editor
   const first=pE.querySelector('.rgroup');
@@ -1445,7 +1538,7 @@ function commands(){
     ceZoomIn:()=>zoom(1), ceZoomOut:()=>zoom(-1), ceFull:fullScreen, ceMeasure:toggleMeasure, ceBBox:toggleBBox, ceDxf:exportDXF, ceNMove:()=>stepTo('move'), ceNCut:()=>stepTo('cut'), ceNZ:()=>stepTo('z'), ceNTool:()=>stepTo('tool'), ceSimCtl:toggleSimCtl,
     ceToolVis:()=>{ toolHidden=!toolHidden; toolLook(); }, ceToolGlass:()=>{ toolGlass=!toolGlass; toolLook(); }, ceRegen:()=>{ const S=window.KlarViewSolid; if(S){ if(!solidOn()) S.setOn(true); S.rebuild(); toast('Solid přepočítán'); } }, ceStock:dlgStock,
     ceCmpFile:compareFile, ceCmpOrig:compareOrig, ceCmpFirst:()=>cmp&&cmp.go(0), ceCmpPrev:()=>cmp&&cmp.go(cmp.cur-1), ceCmpNext:()=>cmp&&cmp.go(cmp.cur+1), ceCmpLast:()=>cmp&&cmp.go(cmp.hunks.length-1), ceCmpL:()=>sync('L'), ceCmpR:()=>sync('R'), ceCmpEnd:endCompare,
-    ceKeys:dlgKeys, ceSend:dncSend, ceRecv:dncRecv, ceDncSet:dlgDnc, ceLsv:()=>lsvBrowser(''), ceIsoHh:dlgIsoHh});
+    ceKeys:dlgKeys, ceSend:dncSend, ceRecv:dncRecv, ceDncSet:dlgDnc, ceLsv:()=>lsvBrowser(''), ceWin:()=>window.open('https://jerzik.cz/cnc/nc-editor/download/','_blank'), ceIsoHh:dlgIsoHh});
 }
 function boot(){
   if(!window.__kvCmd||!ed()){ return setTimeout(boot,100); }
@@ -1456,12 +1549,12 @@ function boot(){
   const snap=()=>{ original={name:docName(), text:text()}; };
   snap(); window.addEventListener('kv:loaded',()=>setTimeout(snap,30));
   window.addEventListener('kv:parsed',()=>{ if(bboxOn) showBBox(); setTimeout(onPickWrap,0); });
-  onPickWrap();
+  onPickWrap(); watchWarns();
   const tl=LS.get('ce.toollook',[false,false]); toolHidden=!!tl[0]; toolGlass=!!tl[1]; setTimeout(toolLook,500);
   if(!$('.rpanel.on')) K()._tab&&K()._tab('edit');
   // tlačítko krokování i v panelu simulace
   const sb=$('#simbar .simbtns'); if(sb){ [['ceNCut','ncut','Další řezný pohyb'],['ceNZ','nz','Další úroveň Z'],['ceNTool','ntool','Další nástroj']].forEach(([c,i,t])=>{ const b=document.createElement('button'); b.type='button'; b.dataset.cmd=c; b.title=t; b.className='ce-sb'; b.innerHTML=ic(ICON[i]); sb.insertBefore(b,$('#sim-speed')); }); }
 }
-window.CNCEdit={hhTransform, hhToIso, isoToHh, Lsv2Serial, textPrepare, guessName, mathApply, diffLines, calcEval, macroExpand, splitHH, fmtNum};
+window.CNCEdit={fixesFor, fixAll, hhTransform, hhToIso, isoToHh, Lsv2Serial, textPrepare, guessName, mathApply, diffLines, calcEval, macroExpand, splitHH, fmtNum};
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',()=>setTimeout(boot,0)); else setTimeout(boot,0);
 })();

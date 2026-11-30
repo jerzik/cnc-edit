@@ -34,3 +34,13 @@ cd /root/cnc-edit && git pull && src/deploy.sh                # další verze
   - Vlastní nastavení, protokol komunikace v okně přenosu.
 - Převod ISO (Fanuc) / Sinumerik → Heidenhain Klartext: G0–G3 (I/J, R, CR=, šroubovice → CP), G41/G42/G40, G90/G91, AC/IC,
   ,R ,C / RND= CHR=, T/M6 → TOOL CALL, G81/G82/G83 → CYCL DEF 200, G4 → cyklus 9, BLK FORM z rozsahu drah; nepřevedené bloky jako komentář + seznam ke kontrole.
+
+## Funkce 1.3.1
+- Varování (vpravo dole / panel Informace) mají návrhy oprav: oprava jedním klikem, „Opravit vše doporučené“, Ctrl+. na řádku.
+  Např. CR s malým poloměrem → zvětšit R nebo nahradit přímkou, nestejný poloměr C → převést na CR nebo posunout koncový bod,
+  neznámý blok → zakomentovat/smazat, chybějící LBL → doplnit podprogram. Omezení náhledu se označí jako „není co opravovat“.
+
+## Windows (7 SP1 až 11)
+`src/build-win.sh <index.html> <výstup>` sestaví z webové verze aplikaci (Electron 22.3.27 ia32 – poslední s podporou Win 7):
+přenosný ZIP a instalátor NSIS (bez práv správce). RS-232 přes Web Serial s výběrem portu. `deploy.sh` ji staví při každém
+nasazení do `/cnc/nc-editor/download/`, takže web i Windows mají vždy stejnou verzi.

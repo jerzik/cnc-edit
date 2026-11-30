@@ -24,4 +24,36 @@ else:
     s=s[:i]+card+s[i:]; print('karta pridana')
 open(p,'w',encoding='utf-8').write(s)
 PY
-ls -l $D; echo HOTOVO
+# ---------------------------------------------------------------- Windows verze (stejná verze jako web)
+W=$D/download
+./build-win.sh index.html $W
+python3 - "$W" <<'PY'
+import sys, json, os, html
+W=sys.argv[1]; j=json.load(open(os.path.join(W,'latest.json'))); v=j['version']
+def sz(f):
+    p=os.path.join(W,f); return '%.0f MB'%(os.path.getsize(p)/1048576) if os.path.exists(p) else None
+rows=''
+for key,title,desc in [('setup','Instalátor','Nainstaluje CNC Edit do profilu uživatele (bez práv správce), vytvoří zástupce na ploše a v nabídce Start a přidá „Otevřít v programu“ pro .H, .I, .NC a .MPF.'),
+                       ('portable','Přenosná verze (ZIP)','Bez instalace – rozbal kamkoli (i na flash disk) a spusť <b>CNC Edit.exe</b>.')]:
+    f=j[key]; s=sz(f)
+    if s: rows+='<a class="dl" href="%s" download><b>%s</b><span>%s · %s</span><p>%s</p></a>'%(html.escape(f),title,html.escape(f),s,desc)
+css='body{font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;margin:0;background:#f4f6f9;color:#1d2330}main{max-width:760px;margin:0 auto;padding:32px 16px}h1{margin:0 0 4px;font-size:26px}.v{color:#5b6576;margin:0 0 24px}.dl{display:block;background:#fff;border:1px solid #d9dee7;border-radius:10px;padding:16px 18px;margin:0 0 12px;text-decoration:none;color:inherit}.dl:hover{border-color:#2b6cc4;box-shadow:0 2px 10px rgba(43,108,196,.15)}.dl b{font-size:17px;color:#2b6cc4}.dl span{display:block;color:#5b6576;font-size:13px}.dl p{margin:6px 0 0}ul{padding-left:20px}a{color:#2b6cc4}.logo{display:inline-block;width:22px;height:22px;border-radius:5px;background:linear-gradient(135deg,#d62828 0 50%,#2b6cc4 50%);vertical-align:-3px;margin-right:8px}'
+page=('<!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CNC Edit pro Windows</title><style>'+css+'</style></head>'
+ '<body><main><h1><span class="logo"></span>CNC Edit pro Windows</h1><p class="v">Verze '+html.escape(v)+' – stejná jako <a href="/cnc/nc-editor/">webová verze</a>.</p>'+rows+
+ '<h3>Požadavky</h3><ul><li>Windows 7 SP1, 8.1, 10 nebo 11 (32 i 64 bit).</li><li>Přenos RS-232 do stroje (záložka Přenos): USB–RS232 převodník s nainstalovaným ovladačem.</li><li>Windows 7 musí mít Service Pack 1 a nainstalované aktualizace systému.</li></ul>'
+ '<p>Při prvním spuštění staženého souboru může Windows SmartScreen zobrazit upozornění – klikni na „Další informace“ → „Přesto spustit“.</p></main></body></html>')
+open(os.path.join(W,'index.html'),'w',encoding='utf-8').write(page); print('stranka ke stazeni', v)
+PY
+# karta „CNC Edit pro Windows“ na /cnc/
+python3 - "$C" <<'PY'
+import sys, re
+p=sys.argv[1]; s=open(p,encoding='utf-8').read()
+card='<a class="card" href="/cnc/nc-editor/download/"><div class="content"><div class="icon">⊞</div><h2>CNC Edit pro Windows</h2><p>Stejný editor jako aplikace pro Windows 7 až 11 – instalátor nebo přenosná verze bez instalace, včetně přenosu RS-232 do stroje.</p><span class="action">Stáhnout →</span></div></a>'
+m=re.search(r'<a class="card" href="/cnc/nc-editor/download/">.*?</a>', s, re.S)
+if m: s=s[:m.start()]+card+s[m.end():]; print('karta Windows prepsana')
+else:
+    m=re.search(r'<a class="card" href="/cnc/nc-editor/">.*?</a>', s, re.S); assert m
+    s=s[:m.end()]+card+s[m.end():]; print('karta Windows pridana')
+open(p,'w',encoding='utf-8').write(s)
+PY
+ls -l $D $W; echo HOTOVO
