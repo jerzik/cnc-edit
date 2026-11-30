@@ -58,6 +58,7 @@ Section "CNC Edit" SecMain
   WriteRegStr HKCU "Software\Classes\.nc\OpenWithList\CNC Edit.exe" "" ""
   WriteRegStr HKCU "Software\Classes\.mpf\OpenWithList\CNC Edit.exe" "" ""
   WriteRegStr HKCU "Software\Classes\.i\OpenWithList\CNC Edit.exe" "" ""
+  WriteRegStr HKCU "Software\Classes\.gcode\OpenWithList\CNC Edit.exe" "" ""
 SectionEnd
 
 Section "Uninstall"
@@ -73,4 +74,5 @@ Section "Uninstall"
   DeleteRegKey HKCU "Software\Classes\.nc\OpenWithList\CNC Edit.exe"
   DeleteRegKey HKCU "Software\Classes\.mpf\OpenWithList\CNC Edit.exe"
   DeleteRegKey HKCU "Software\Classes\.i\OpenWithList\CNC Edit.exe"
+  DeleteRegKey HKCU "Software\Classes\.gcode\OpenWithList\CNC Edit.exe"
 SectionEnd

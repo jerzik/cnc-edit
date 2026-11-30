@@ -44,3 +44,9 @@ cd /root/cnc-edit && git pull && src/deploy.sh                # další verze
 `src/build-win.sh <index.html> <výstup>` sestaví z webové verze aplikaci (Electron 22.3.27 ia32 – poslední s podporou Win 7):
 přenosný ZIP a instalátor NSIS (bez práv správce). RS-232 přes Web Serial s výběrem portu. `deploy.sh` ji staví při každém
 nasazení do `/cnc/nc-editor/download/`, takže web i Windows mají vždy stejnou verzi.
+
+## Funkce 1.4
+- Náhled G-code pro 3D tiskárny (PrusaSlicer, Cura, Orca/Bambu, Simplify3D, Marlin/Klipper) – `print3d.js`:
+  soubor s extruzí E se pozná sám, zobrazí se celý model po vrstvách (objem nebo čáry), barvy podle typu čáry / vrstvy /
+  rychlosti / šířky, skrývání typů, posuvník vrstvy a průběhu vrstvy, přejezdy, podložka, filament, čas, rozměr,
+  klik na dráhu = řádek v kódu, kurzor v kódu = poloha trysky. Tlačítko „Jako CNC“ vrátí frézovací backplot.

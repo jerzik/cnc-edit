@@ -5,7 +5,7 @@ cd "$(dirname "$0")"
 if [ ! -f three/package/build/three.min.js ]; then
   mkdir -p three && curl -fsSL https://registry.npmjs.org/three/-/three-0.128.0.tgz | tar -xz -C three
 fi
-python3 build.py klarview-1.0.0.html three/package/build/three.min.js three/package/examples/js/controls/OrbitControls.js kvsolid.js cncedit.js ncfunc.js index.html
+python3 build.py klarview-1.0.0.html three/package/build/three.min.js three/package/examples/js/controls/OrbitControls.js kvsolid.js cncedit.js ncfunc.js print3d.js index.html
 D=/var/www/cnc/nc-editor
 mkdir -p $D
 [ -f $D/index.html ] && cp $D/index.html $D/index.html.bak-$(date +%Y%m%d%H%M)
@@ -15,7 +15,7 @@ C=/var/www/cnc/index.html
 python3 - "$C" <<'PY'
 import sys, re
 p=sys.argv[1]; s=open(p,encoding='utf-8').read()
-card='<a class="card" href="/cnc/nc-editor/download/"><div class="content"><div class="icon">▤</div><h2>CNC Edit</h2><p>NC editor a backplot pro Heidenhain Klartext s ovládáním jako Cimco Edit: barevný kód, 3D dráha nástroje, simulace a solid model, převod ISO ↔ Heidenhain, přenos RS-232 do stroje. Webová verze nebo aplikace pro Windows 7–11.</p><span class="action">Vybrat verzi →</span></div></a>'
+card='<a class="card" href="/cnc/nc-editor/download/"><div class="content"><div class="icon">▤</div><h2>CNC Edit</h2><p>NC editor a backplot pro Heidenhain Klartext s ovládáním jako Cimco Edit: barevný kód, 3D dráha nástroje, simulace a solid model, převod ISO ↔ Heidenhain, přenos RS-232 do stroje a náhled G-code pro 3D tiskárny. Webová verze nebo aplikace pro Windows 7–11.</p><span class="action">Vybrat verzi →</span></div></a>'
 open(p+'.bak-nc','w',encoding='utf-8').write(s)
 m=re.search(r'<a class="card" href="/cnc/nc-editor/(?:download/)?">(?:(?!</a>).)*?<h2>CNC Edit</h2>.*?</a>', s, re.S)
 if m: s=s[:m.start()]+card+s[m.end():]; print('karta prepsana')
@@ -33,7 +33,7 @@ W=sys.argv[1]; j=json.load(open(os.path.join(W,'latest.json'))); v=j['version']
 def sz(f):
     p=os.path.join(W,f); return '%.0f MB'%(os.path.getsize(p)/1048576) if os.path.exists(p) else None
 rows='<a class="dl web" href="/cnc/nc-editor/"><b>Webová verze</b><span>v prohlížeči · nic se neinstaluje</span><p>Otevře editor rovnou v prohlížeči (Chrome, Edge, Firefox). Přenos RS-232 funguje v Chrome a Edge na počítači.</p></a><h3>Aplikace pro Windows 7–11</h3>'
-for key,title,desc in [('setup','Instalátor','Nainstaluje CNC Edit do profilu uživatele (bez práv správce), vytvoří zástupce na ploše a v nabídce Start a přidá „Otevřít v programu“ pro .H, .I, .NC a .MPF.'),
+for key,title,desc in [('setup','Instalátor','Nainstaluje CNC Edit do profilu uživatele (bez práv správce), vytvoří zástupce na ploše a v nabídce Start a přidá „Otevřít v programu“ pro .H, .I, .NC, .MPF a .GCODE.'),
                        ('portable','Přenosná verze (ZIP)','Bez instalace – rozbal kamkoli (i na flash disk) a spusť „CNC Edit.exe“.')]:
     f=j[key]; s=sz(f)
     if s: rows+='<a class="dl" href="%s" download><b>%s</b><span>%s · %s</span><p>%s</p></a>'%(html.escape(f),title,html.escape(f),s,desc)

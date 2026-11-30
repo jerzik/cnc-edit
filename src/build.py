@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Sestaví CNC Edit: vezme sestavený KlarView index.html, přejmenuje ho na CNC Edit,
 přidá vzhled ve stylu CIMCO (titulkový pruh, ribbon, okno backplotu) a modul Solid (úběr materiálu).
-Použití: build.py <vstup index.html> <three.min.js> <OrbitControls.js> <kvsolid.js> <cncedit.js> <ncfunc.js> <výstup>"""
+Použití: build.py <vstup index.html> <three.min.js> <OrbitControls.js> <vrstva.js>... <výstup>"""
 import sys
-src, three, orbit, mod, ce, ncf, out = sys.argv[1:8]
+src, three, orbit = sys.argv[1:4]; layers = sys.argv[4:-1]; out = sys.argv[-1]
 s = open(src, encoding='utf-8').read()
 def rep(a, b, cnt=1):
     global s
@@ -52,7 +52,7 @@ DLG = """<dialog id="dlg-kvs-tools" class="dlg">
 rep('<footer id="status">', DLG)
 # zpřístupnit výsledek parseru
 rep('function zd(n){', 'function zd(n){window.__kvLast=n;try{window.dispatchEvent(new CustomEvent("kv:parsed",{detail:n}))}catch(e){}')
-rep('Nd="1.0.0"', 'Nd="1.3.1"')
+rep('Nd="1.0.0"', 'Nd="1.4.0"')
 # zpřístupnit příkazy a interní funkce pro vrstvu ncfunc.js
 rep('var cb={new:ib,', 'var cb=window.__kvCmd={_tab:(n,u)=>Bd(n,u),_mt:()=>Mt,_load:(b,n)=>Ws(b,n),_toast:(m,b)=>jt(m,b),_simTo:n=>{ei();Di=Kt[n]||0;rn(n)},new:ib,')
 rep('"view-right":()=>Mt.setView("right"),', '"view-right":()=>Mt.setView("right"),"view-left":()=>Mt.setView("left"),"view-back":()=>Mt.setView("back"),"view-bottom":()=>Mt.setView("bottom"),')
@@ -152,8 +152,8 @@ body.ce-noplot #editorPane { flex: 1 1 auto; }
 @media (max-width: 760px) { #ce-title .ce-qa:nth-of-type(n+4), #ce-clock { display: none; } #ce-title-text { max-width: calc(100% - 170px); } }
 """
 rep('</style>\n</head>', CE_CSS + '</style>\n</head>')
-t = open(three, encoding='utf-8').read(); o = open(orbit, encoding='utf-8').read(); m = open(mod, encoding='utf-8').read(); c = open(ce, encoding='utf-8').read(); nf = open(ncf, encoding='utf-8').read()
-for x in (t, o, m, c, nf): assert '</script' not in x
-rep('</body>', f'<script>/* three.js r128, MIT licence (c) 2010-2021 three.js authors */\n{t}</script>\n<script>{o}</script>\n<script>{m}</script>\n<script>{c}</script>\n<script>{nf}</script>\n</body>')
+t = open(three, encoding='utf-8').read(); o = open(orbit, encoding='utf-8').read(); L = [open(f, encoding='utf-8').read() for f in layers]
+for x in [t, o] + L: assert '</script' not in x
+rep('</body>', f'<script>/* three.js r128, MIT licence (c) 2010-2021 three.js authors */\n{t}</script>\n<script>{o}</script>\n' + ''.join(f'<script>{x}</script>\n' for x in L) + '</body>')
 open(out, 'w', encoding='utf-8').write(s)
 print('OK', len(s))
