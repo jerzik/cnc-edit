@@ -27,21 +27,31 @@ PY
 # ---------------------------------------------------------------- Windows verze (stejná verze jako web)
 W=$D/download
 ./build-win.sh index.html $W
-python3 - "$W" <<'PY'
-import sys, json, os, html
-W=sys.argv[1]; j=json.load(open(os.path.join(W,'latest.json'))); v=j['version']
+python3 - "$W" "$C" <<'PY'
+import sys, json, os, html, re
+W,C=sys.argv[1],sys.argv[2]; j=json.load(open(os.path.join(W,'latest.json'))); v=html.escape(j['version'])
+site=open(C,encoding='utf-8').read() if os.path.exists(C) else ''
+def grab(tag,dflt):
+    m=re.search(r'<%s\b.*?</%s>'%(tag,tag),site,re.S); return m.group(0) if m else dflt
+header=grab('header','<header><a class="brand" href="/">JERZIKOVA <span>DÍLNA</span></a><nav aria-label="Hlavní menu"><a href="/">Domů</a><a class="active" href="/cnc/">CNC</a></nav></header>')
+footer=grab('footer','<footer><span>jerzik.cz · CNC</span><span>MCFW1060 · Heidenhain</span></footer>')
 def sz(f):
     p=os.path.join(W,f); return '%.0f MB'%(os.path.getsize(p)/1048576) if os.path.exists(p) else None
-rows='<a class="dl web" href="/cnc/nc-editor/"><b>Webová verze</b><span>v prohlížeči · nic se neinstaluje</span><p>Otevře editor rovnou v prohlížeči (Chrome, Edge, Firefox). Přenos RS-232 funguje v Chrome a Edge na počítači.</p></a><h3>Aplikace pro Windows 7–11</h3>'
-for key,title,desc in [('setup','Instalátor','Nainstaluje CNC Edit do profilu uživatele (bez práv správce), vytvoří zástupce na ploše a v nabídce Start a přidá „Otevřít v programu“ pro .H, .I, .NC, .MPF a .GCODE.'),
-                       ('portable','Přenosná verze (ZIP)','Bez instalace – rozbal kamkoli (i na flash disk) a spusť „CNC Edit.exe“.')]:
+def card(href,icon,title,desc,action,dl=False):
+    return '<a class="card" href="%s"%s><div class="content"><div class="icon">%s</div><h2>%s</h2><p>%s</p><span class="action">%s →</span></div></a>'%(href,' download' if dl else '',icon,title,desc,action)
+cards=card('/cnc/nc-editor/','◫','Webová verze','Otevře editor rovnou v prohlížeči (Chrome, Edge, Firefox), nic se neinstaluje. Přenos RS-232 do stroje funguje v Chrome a Edge na počítači.','Spustit v prohlížeči')
+for key,icon,title,desc in [('setup','⬇','Instalátor pro Windows','Nainstaluje CNC Edit do profilu uživatele (bez práv správce), vytvoří zástupce na ploše a v nabídce Start a přidá „Otevřít v programu“ pro .H, .I, .NC, .MPF a .GCODE.'),
+                            ('portable','▣','Přenosná verze (ZIP)','Bez instalace. Rozbal kamkoli (i na flash disk) a spusť „CNC Edit.exe“.')]:
     f=j[key]; s=sz(f)
-    if s: rows+='<a class="dl" href="%s" download><b>%s</b><span>%s · %s</span><p>%s</p></a>'%(html.escape(f),title,html.escape(f),s,desc)
-css='body{font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;margin:0;background:#f4f6f9;color:#1d2330}main{max-width:760px;margin:0 auto;padding:32px 16px}h1{margin:0 0 4px;font-size:26px}.v{color:#5b6576;margin:0 0 24px}.dl{display:block;background:#fff;border:1px solid #d9dee7;border-radius:10px;padding:16px 18px;margin:0 0 12px;text-decoration:none;color:inherit}.dl:hover{border-color:#2b6cc4;box-shadow:0 2px 10px rgba(43,108,196,.15)}.dl b{font-size:17px;color:#2b6cc4}.dl span{display:block;color:#5b6576;font-size:13px}.dl p{margin:6px 0 0}.dl.web{border-color:#2b6cc4}h3{margin:22px 0 10px}ul{padding-left:20px}a{color:#2b6cc4}.logo{display:inline-block;width:22px;height:22px;border-radius:5px;background:linear-gradient(135deg,#d62828 0 50%,#2b6cc4 50%);vertical-align:-3px;margin-right:8px}'
-page=('<!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CNC Edit – vyber verzi</title><style>'+css+'</style></head>'
- '<body><main><h1><span class="logo"></span>CNC Edit</h1><p class="v">Verze '+html.escape(v)+' – web i Windows mají stejnou verzi. Vyber, jak chceš editor používat:</p>'+rows+
- '<h3>Požadavky pro Windows</h3><ul><li>Windows 7 SP1, 8.1, 10 nebo 11 (32 i 64 bit).</li><li>Přenos RS-232 do stroje (záložka Přenos): USB–RS232 převodník s nainstalovaným ovladačem.</li><li>Windows 7 musí mít Service Pack 1 a nainstalované aktualizace systému.</li></ul>'
- '<p>Při prvním spuštění staženého souboru může Windows SmartScreen zobrazit upozornění – klikni na „Další informace“ → „Přesto spustit“.</p></main></body></html>')
+    if s: cards+=card(html.escape(f),icon,title,desc+'<br><span class="ver">'+html.escape(f)+' · '+s+'</span>','Stáhnout',True)
+css='.ver{opacity:.75;font-size:.9rem}.req{max-width:760px;margin-top:36px}.req h2{margin:0 0 8px}.req ul{line-height:1.6;padding-left:20px}'
+page=('<!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101923">'
+ '<title>CNC Edit — Jerzikova dílna</title><link rel="stylesheet" href="/hry/portal.css"><link rel="icon" href="/hry/incredible_machine/icon.svg"><style>'+css+'</style></head><body>'+header+
+ '<main><span class="eyebrow">CNC · EDITOR · HEIDENHAIN / ISO / 3D TISK</span><h1>CNC Edit<span>.</span></h1>'
+ '<p class="lead">Verze '+v+'. Web i aplikace pro Windows mají stejnou verzi. Vyber, jak chceš editor používat.</p><div class="cards">'+cards+'</div>'
+ '<section class="req"><h2>Požadavky pro Windows</h2><ul><li>Windows 7 SP1, 8.1, 10 nebo 11 (32 i 64 bit).</li><li>Windows 7 musí mít Service Pack 1 a nainstalované aktualizace systému.</li>'
+ '<li>Přenos RS-232 do stroje (Přenos): USB–RS232 převodník s nainstalovaným ovladačem.</li>'
+ '<li>Při prvním spuštění může Windows SmartScreen zobrazit upozornění. Klikni na „Další informace“ a pak „Přesto spustit“.</li></ul></section></main>'+footer+'</body></html>')
 open(os.path.join(W,'index.html'),'w',encoding='utf-8').write(page); print('stranka ke stazeni', v)
 PY
 # samostatnou kartu „CNC Edit pro Windows“ zrušit (výběr verze je na stránce download/)
