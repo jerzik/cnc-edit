@@ -50,3 +50,13 @@ nasazení do `/cnc/nc-editor/download/`, takže web i Windows mají vždy stejno
   soubor s extruzí E se pozná sám, zobrazí se celý model po vrstvách (objem nebo čáry), barvy podle typu čáry / vrstvy /
   rychlosti / šířky, skrývání typů, posuvník vrstvy a průběhu vrstvy, přejezdy, podložka, filament, čas, rozměr,
   klik na dráhu = řádek v kódu, kurzor v kódu = poloha trysky. Tlačítko „Jako CNC“ vrátí frézovací backplot.
+
+## Funkce 1.5
+- Náhled G-code pro GRBL laser (LaserGRBL, LightBurn, Inkscape, ručně psané programy) – `laser.js`:
+  soubor s M3/M4 + S a bez osy Z se pozná sám a zobrazí se ve 2D pohledu shora (osy X a Y).
+  - G0 = přejezd (čárkovaně), G1/G2/G3 = pálení, pokud je laser zapnutý (M3/M4) a S > 0; M5 / M2 / M30 laser vypne.
+  - Výkon S / S max (výchozí 1000 = GRBL `$30`), tedy S100–S1000 = 10–100 %; barvy podle výkonu, „pálení na dřevo“ (sytost podle výkonu) nebo jednobarevně, skrývání jednotlivých výkonů v legendě.
+  - G92 nastaví aktuální polohu (výchozí bod), G90/G91, G20/G21 (palce), G17, G91.1/G90.1, oblouky I/J i R, znaménka `X+15.698`, modální G/S/F, komentáře `( )` i `;`.
+  - Šířka paprsku v měřítku, průběh / simulace (mezerník, šipky), zoom kolečkem / dvěma prsty, posun tažením, klik na dráhu = řádek v kódu, kurzor v kódu = poloha hlavy.
+  - Rozměr, délka pálení a přejezdů, odhad času (G0 rychlostí `$110`), upozornění (neznámé G/M, oblouk mimo kružnici, pálení bez F).
+  - V panelu Informace se místo varování Heidenhainu ukáže souhrn laseru; „Opravit vše“ se na G-code nepoužije. Tlačítko „Jako CNC“ vrátí frézovací backplot.
