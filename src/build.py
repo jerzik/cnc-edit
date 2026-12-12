@@ -52,7 +52,7 @@ DLG = """<dialog id="dlg-kvs-tools" class="dlg">
 rep('<footer id="status">', DLG)
 # zpřístupnit výsledek parseru
 rep('function zd(n){', 'function zd(n){window.__kvLast=n;try{window.dispatchEvent(new CustomEvent("kv:parsed",{detail:n}))}catch(e){}')
-rep('Nd="1.0.0"', 'Nd="1.4.0"')
+rep('Nd="1.0.0"', 'Nd="1.5.0"')
 # zpřístupnit příkazy a interní funkce pro vrstvu ncfunc.js
 rep('var cb={new:ib,', 'var cb=window.__kvCmd={_tab:(n,u)=>Bd(n,u),_mt:()=>Mt,_load:(b,n)=>Ws(b,n),_toast:(m,b)=>jt(m,b),_simTo:n=>{ei();Di=Kt[n]||0;rn(n)},new:ib,')
 rep('"view-right":()=>Mt.setView("right"),', '"view-right":()=>Mt.setView("right"),"view-left":()=>Mt.setView("left"),"view-back":()=>Mt.setView("back"),"view-bottom":()=>Mt.setView("bottom"),')

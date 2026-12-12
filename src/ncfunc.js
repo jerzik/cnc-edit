@@ -1428,6 +1428,7 @@ function applyFix(f){
   applyLines(L,msg); if(needRenum(L,hadNum)) setTimeout(renumber,60); return true;
 }
 function decorateWarns(ul){
+  if(ul.closest('.lsr-panel')||(window.CNCLaser&&CNCLaser.on)) return;
   const W=(window.__kvLast&&window.__kvLast.warnings)||[];
   ul.querySelectorAll('li[data-line]').forEach(li=>{
     if(li.querySelector('.ce-fix')) return;
@@ -1441,6 +1442,7 @@ function decorateWarns(ul){
   const sec=ul.parentElement; if(sec&&!sec.querySelector('.ce-fixall')){ const n=[...W].filter(w=>fixesFor(w).fixes.length).length; if(n>1){ const b=document.createElement('button'); b.type='button'; b.className='ce-fixall'; b.textContent=`Opravit vše doporučené (${n})`; b.title='U každého varování použije první (doporučenou) opravu'; b.onclick=ev=>{ ev.stopPropagation(); fixAll(); }; ul.before(b); } }
 }
 function fixAll(){
+  if((window.CNCLaser&&CNCLaser.on)||(window.CNCPrint3D&&CNCPrint3D.on)){ toast('G-code – opravy pro Heidenhain se nepoužijí'); return; }
   const W=((window.__kvLast&&window.__kvLast.warnings)||[]).slice().sort((a,b)=>b.line-a.line); const L=lines(); let n=0, del=false; const n0=L.length;
   for(const w of W){ const r=fixesFor(w); if(!r.fixes.length) continue; if(r.fixes[0].run(L)) n++; }
   if(!n){ toast('Není co opravit'); return; }
