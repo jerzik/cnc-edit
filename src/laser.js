@@ -17,6 +17,7 @@ function isLaser(t){
   const h=t.slice(0,300000);
   if(/BEGIN\s+PGM/i.test(h.slice(0,3000))) return false;
   if(window.CNCPrint3D&&CNCPrint3D.is3dPrint(t)) return false;
+  if(window.CNCLathe&&CNCLathe.isLathe(t)) return false;
   const lines=h.split('\n'); let mv=0, z=0, m34=0, sw=0, smax=0, e=0;
   for(const raw of lines){
     const s=raw.replace(/\([^)]*\)|;.*$/g,'').toUpperCase(); if(!s.trim()) continue;

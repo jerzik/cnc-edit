@@ -5,7 +5,7 @@ cd "$(dirname "$0")"
 if [ ! -f three/package/build/three.min.js ]; then
   mkdir -p three && curl -fsSL https://registry.npmjs.org/three/-/three-0.128.0.tgz | tar -xz -C three
 fi
-python3 build.py klarview-1.0.0.html three/package/build/three.min.js three/package/examples/js/controls/OrbitControls.js kvsolid.js cncedit.js ncfunc.js print3d.js laser.js index.html
+python3 build.py klarview-1.0.0.html three/package/build/three.min.js three/package/examples/js/controls/OrbitControls.js kvsolid.js cncedit.js ncfunc.js print3d.js laser.js lathe.js index.html
 D=/var/www/cnc/nc-editor
 mkdir -p $D
 [ -f $D/index.html ] && cp $D/index.html $D/index.html.bak-$(date +%Y%m%d%H%M)
@@ -15,7 +15,7 @@ C=/var/www/cnc/index.html
 python3 - "$C" <<'PY'
 import sys, re
 p=sys.argv[1]; s=open(p,encoding='utf-8').read()
-card='<a class="card" href="/cnc/nc-editor/download/"><div class="content"><div class="icon">▤</div><h2>CNC Edit</h2><p>NC editor a backplot pro Heidenhain Klartext s ovládáním jako Cimco Edit: barevný kód, 3D dráha nástroje, simulace a solid model, převod ISO ↔ Heidenhain, přenos RS-232 do stroje náhled G-code pro 3D tiskárny a GRBL laser. Webová verze nebo aplikace pro Windows 7–11.</p><span class="action">Vybrat verzi →</span></div></a>'
+card='<a class="card" href="/cnc/nc-editor/download/"><div class="content"><div class="icon">▤</div><h2>CNC Edit</h2><p>NC editor a backplot pro Heidenhain Klartext s ovládáním jako Cimco Edit: barevný kód, 3D dráha nástroje, simulace a solid model, převod ISO ↔ Heidenhain, přenos RS-232 do stroje náhled G-code pro 3D tiskárny, GRBL laser a soustruh. Webová verze nebo aplikace pro Windows 7–11.</p><span class="action">Vybrat verzi →</span></div></a>'
 open(p+'.bak-nc','w',encoding='utf-8').write(s)
 m=re.search(r'<a class="card" href="/cnc/nc-editor/(?:download/)?">(?:(?!</a>).)*?<h2>CNC Edit</h2>.*?</a>', s, re.S)
 if m: s=s[:m.start()]+card+s[m.end():]; print('karta prepsana')

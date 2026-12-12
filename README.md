@@ -60,3 +60,14 @@ nasazení do `/cnc/nc-editor/download/`, takže web i Windows mají vždy stejno
   - Šířka paprsku v měřítku, průběh / simulace (mezerník, šipky), zoom kolečkem / dvěma prsty, posun tažením, klik na dráhu = řádek v kódu, kurzor v kódu = poloha hlavy.
   - Rozměr, délka pálení a přejezdů, odhad času (G0 rychlostí `$110`), upozornění (neznámé G/M, oblouk mimo kružnici, pálení bez F).
   - V panelu Informace se místo varování Heidenhainu ukáže souhrn laseru; „Opravit vše“ se na G-code nepoužije. Tlačítko „Jako CNC“ vrátí frézovací backplot.
+
+## Funkce 1.6
+- Náhled programu pro soustruh (2 osy X/Z) – `lathe.js`:
+  soubor bez osy Y s G96/G95 (nebo s hlavičkou postprocesoru `<!$~…~$>`, G20 X Z B, G18, DIAMON) se pozná sám a zobrazí se jako řez dílem
+  (Z vodorovně, X nahoru, osa rotace čerchovaně, volitelně i dolní polovina).
+  - Dialekt MT/H4110 (`.GPP`): hlavička `<!$~…~$>` a `%11.nc` se přeskočí, komentáře v `[ ]`, `G20 X80 Z118 B10 J1` = polotovar,
+    komentář `[ Pol.: povrch X: 80 horni Z: 2 ]` / `[ otvor X: 0 dolni Z: -108 ]` = přesný rozměr polotovaru, `G14 Q0` = výměnné místo, `M06 M15`.
+  - X = průměr (přepínatelné), G0/G1/G2/G3 v rovině XZ (R i I/K), U/W přírůstkově, G90/G91, G96/G97, G95/G94, T01/T0101.
+  - Rádius špičky z komentáře nástroje (`[T1 HRUBOVACI R0.8, R0.8 ]`); úběr materiálu tvarem nože (špička R + destička), souřadnice jako teoretický hrot.
+  - Simulace (mezerník, šipky), klik na dráhu = řádek, kurzor v kódu = poloha nože, skrývání nástrojů, délky, odhad času (G96 s omezením n max),
+    tlačítko „3D díl“ = rotační model hotového dílu. „Jako CNC“ vrátí frézovací backplot.
